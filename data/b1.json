@@ -1,0 +1,370 @@
+{
+  "book": "b1",
+  "title": "必修第一册",
+  "words": [
+    {
+      "id": "b1-u1-001",
+      "book": "b1",
+      "unit": 1,
+      "word": "senior",
+      "phoneticUK": "/ˈsiːniə(r)/",
+      "phoneticUS": "/ˈsiːniər/",
+      "syllables": "se·ni·or",
+      "pos": "adj.",
+      "meaning": "（地位、水平或级别）高的，高级的；年长的",
+      "forms": [
+        "seniority n. 年长；资历",
+        "反义词：junior adj. 初级的；年少的"
+      ],
+      "collocations": [
+        "senior high (school) 高中",
+        "be senior to sb. 比某人年长/职位高",
+        "senior citizen 老年人"
+      ],
+      "example": "My first day at senior high finally arrived after I had pictured it over and over again.",
+      "exampleCn": "在我反复想象之后，高中的第一天终于到来了。",
+      "mnemonic": "词根 sen（老、年长）+ -ior（比较级后缀）→ 更年长的、高级的；对比 junior（年少的）。",
+      "isKey": true
+    },
+    {
+      "id": "b1-u1-002",
+      "book": "b1",
+      "unit": 1,
+      "word": "curious",
+      "phoneticUK": "/ˈkjʊəriəs/",
+      "phoneticUS": "/ˈkjʊriəs/",
+      "syllables": "cu·ri·ous",
+      "pos": "adj.",
+      "meaning": "好奇的；求知欲强的",
+      "forms": [
+        "curiosity n. 好奇心",
+        "curiously adv. 好奇地"
+      ],
+      "collocations": [
+        "be curious about 对……感到好奇",
+        "be curious to do sth. 很想做某事",
+        "out of curiosity 出于好奇"
+      ],
+      "example": "I woke up early and rushed out of the door in my eagerness to get to know my new school, feeling curious about everything.",
+      "exampleCn": "我早早醒来，急切地冲出家门想去了解新学校，对一切都充满好奇。",
+      "mnemonic": "词根 cur（关心、在意）+ -ious（形容词后缀）→ 很在意想知道 → 好奇的。",
+      "isKey": true
+    },
+    {
+      "id": "b1-u1-003",
+      "book": "b1",
+      "unit": 1,
+      "word": "impression",
+      "phoneticUK": "/ɪmˈpreʃn/",
+      "phoneticUS": "/ɪmˈpreʃn/",
+      "syllables": "im·pres·sion",
+      "pos": "n.",
+      "meaning": "印象，感想",
+      "forms": [
+        "impress v. 给……留下深刻印象",
+        "impressive adj. 令人钦佩的，印象深刻的",
+        "impressed adj. 印象深刻的"
+      ],
+      "collocations": [
+        "make/leave a good impression on sb. 给某人留下好印象",
+        "first impression 第一印象",
+        "be under the impression that... 认为/以为……"
+      ],
+      "example": "I wanted to make a good first impression on my new teachers and classmates.",
+      "exampleCn": "我想给新老师和新同学们留下一个良好的第一印象。",
+      "mnemonic": "im-（进入）+ press（压）+ -ion（名词）→ 压进脑海里的痕迹 → 印象。",
+      "isKey": true
+    },
+    {
+      "id": "b1-u1-004",
+      "book": "b1",
+      "unit": 1,
+      "word": "campus",
+      "phoneticUK": "/ˈkæmpəs/",
+      "phoneticUS": "/ˈkæmpəs/",
+      "syllables": "cam·pus",
+      "pos": "n.",
+      "meaning": "校园，校区",
+      "forms": [
+        "复数：campuses"
+      ],
+      "collocations": [
+        "on campus 在校园内",
+        "off campus 在校外",
+        "campus life 校园生活"
+      ],
+      "example": "The campus was still quiet when I arrived, so I decided to explore a bit.",
+      "exampleCn": "我到达时校园还很安静，所以我决定四处逛逛。",
+      "mnemonic": "camp（营地、场地）+ -us → 学生们聚集学习的大场地 → 校园。",
+      "isKey": false
+    },
+    {
+      "id": "b1-u1-005",
+      "book": "b1",
+      "unit": 1,
+      "word": "tradition",
+      "phoneticUK": "/trəˈdɪʃn/",
+      "phoneticUS": "/trəˈdɪʃn/",
+      "syllables": "tra·di·tion",
+      "pos": "n.",
+      "meaning": "传统；风俗",
+      "forms": [
+        "traditional adj. 传统的",
+        "traditionally adv. 传统上"
+      ],
+      "collocations": [
+        "by tradition 按照传统",
+        "follow a tradition 遵循传统",
+        "break with tradition 打破传统"
+      ],
+      "example": "Our school has a long tradition of encouraging students to join various clubs.",
+      "exampleCn": "我们学校素有鼓励学生参加各类社团的悠久传统。",
+      "mnemonic": "tra-（传递）+ dit（给）+ -ion → 代代相传下来的东西 → 传统。",
+      "isKey": true
+    },
+    {
+      "id": "b1-u1-006",
+      "book": "b1",
+      "unit": 1,
+      "word": "facility",
+      "phoneticUK": "/fəˈsɪləti/",
+      "phoneticUS": "/fəˈsɪləti/",
+      "syllables": "fa·cil·i·ty",
+      "pos": "n.",
+      "meaning": "设施，设备（常用复数 facilities）",
+      "forms": [
+        "复数：facilities",
+        "facilitate v. 促进；使便利"
+      ],
+      "collocations": [
+        "sports facilities 体育设施",
+        "public facilities 公共设施",
+        "medical facilities 医疗设备"
+      ],
+      "example": "The new senior high school provides modern teaching buildings and excellent sports facilities.",
+      "exampleCn": "这所新高中配备了现代化教学楼和一流的体育设施。",
+      "mnemonic": "词根 facil（容易的）+ -ity → 让生活学习变得更容易的东西 → 设施。",
+      "isKey": true
+    },
+    {
+      "id": "b1-u1-007",
+      "book": "b1",
+      "unit": 1,
+      "word": "impressive",
+      "phoneticUK": "/ɪmˈpresɪv/",
+      "phoneticUS": "/ɪmˈpresɪv/",
+      "syllables": "im·pres·sive",
+      "pos": "adj.",
+      "meaning": "令人钦佩的，给人深刻印象的",
+      "forms": [
+        "impress v. 使钦佩；给……留下深刻印象",
+        "impression n. 印象",
+        "impressively adv. 令人印象深刻地"
+      ],
+      "collocations": [
+        "an impressive performance 令人赞叹的表现",
+        "an impressive achievement 卓越的成就",
+        "look really impressive 看起来非常壮观/出色"
+      ],
+      "example": "Her confident self-introduction in fluent English was truly impressive.",
+      "exampleCn": "她用流利英语所做的自信自我介绍实在令人印象深刻。",
+      "mnemonic": "impress（留下印象）+ -ive（形容词后缀，有……性质的）→ 给人深刻印象的。",
+      "isKey": true
+    },
+    {
+      "id": "b1-u1-008",
+      "book": "b1",
+      "unit": 1,
+      "word": "eagerness",
+      "phoneticUK": "/ˈiːɡənəs/",
+      "phoneticUS": "/ˈiːɡərnəs/",
+      "syllables": "ea·ger·ness",
+      "pos": "n.",
+      "meaning": "热切，渴望",
+      "forms": [
+        "eager adj. 热切的，渴望的",
+        "eagerly adv. 渴望地，热切地"
+      ],
+      "collocations": [
+        "in one's eagerness to do sth. 急切地想做某事",
+        "be eager for sth. 渴望得到某物",
+        "be eager to do sth. 渴望做某事"
+      ],
+      "example": "I rushed out of the door in my eagerness to get to know my new school.",
+      "exampleCn": "我迫不及待地冲出家门，急切地想要了解我的新学校。",
+      "mnemonic": "eager（渴望的）+ -ness（名词后缀）→ 热切、渴望；注意课文原句搭配 in one's eagerness to do。",
+      "isKey": true
+    },
+    {
+      "id": "b1-u1-009",
+      "book": "b1",
+      "unit": 1,
+      "word": "explore",
+      "phoneticUK": "/ɪkˈsplɔː(r)/",
+      "phoneticUS": "/ɪkˈsplɔːr/",
+      "syllables": "ex·plore",
+      "pos": "v.",
+      "meaning": "考察，探险；探索",
+      "forms": [
+        "exploration n. 探索，勘探",
+        "explorer n. 探险家"
+      ],
+      "collocations": [
+        "explore the campus 探索校园",
+        "explore new possibilities 探索新的可能性",
+        "space exploration 太空探索"
+      ],
+      "example": "Students are encouraged to explore their interests and discover hidden talents.",
+      "exampleCn": "学校鼓励学生探索自己的兴趣，发掘潜在的才能。",
+      "mnemonic": "ex-（向外）+ plore（喊叫、搜寻）→ 走出去边呼唤边寻找 → 探索、考察。",
+      "isKey": true
+    },
+    {
+      "id": "b1-u1-010",
+      "book": "b1",
+      "unit": 1,
+      "word": "collection",
+      "phoneticUK": "/kəˈlekʃn/",
+      "phoneticUS": "/kəˈlekʃn/",
+      "syllables": "col·lec·tion",
+      "pos": "n.",
+      "meaning": "（一批）收藏品；收集，采集",
+      "forms": [
+        "collect v. 收集，收藏",
+        "collector n. 收藏家",
+        "collective adj. 集体的"
+      ],
+      "collocations": [
+        "a collection of 一批/一系列……",
+        "insect collection 昆虫标本收藏",
+        "stamp collection 集邮"
+      ],
+      "example": "To my surprise, my deskmate shares the same hobby of building an insect collection.",
+      "exampleCn": "令我惊讶的是，我的同桌和我一样喜欢制作昆虫标本收藏。",
+      "mnemonic": "col-（共同）+ lect（挑选）+ -ion（名词）→ 挑在一起的东西 → 收藏品。",
+      "isKey": false
+    },
+    {
+      "id": "b1-u1-011",
+      "book": "b1",
+      "unit": 1,
+      "word": "organise",
+      "phoneticUK": "/ˈɔːɡənaɪz/",
+      "phoneticUS": "/ˈɔːrɡənaɪz/",
+      "syllables": "or·gan·ise",
+      "pos": "v.",
+      "meaning": "组织，筹备；整理（美式拼写为 organize）",
+      "forms": [
+        "organisation / organization n. 组织，机构",
+        "organised / organized adj. 有条理的",
+        "organiser / organizer n. 组织者"
+      ],
+      "collocations": [
+        "organise one's thoughts 整理思绪",
+        "organise an activity 组织一次活动",
+        "well-organised 井然有序的"
+      ],
+      "example": "I was trying to organise my words in my head when the girl next to me gave me a nudge.",
+      "exampleCn": "我正在脑海里努力组织语言，这时旁边的女孩轻轻推了我一下。",
+      "mnemonic": "organ（器官、机构）+ -ise（动词后缀，使……化）→ 像器官一样有条理地配合 → 组织。",
+      "isKey": true
+    },
+    {
+      "id": "b1-u1-012",
+      "book": "b1",
+      "unit": 1,
+      "word": "breathe",
+      "phoneticUK": "/briːð/",
+      "phoneticUS": "/briːð/",
+      "syllables": "breathe",
+      "pos": "v.",
+      "meaning": "呼吸",
+      "forms": [
+        "breath n. 呼吸，气息",
+        "breathless adj. 气喘吁吁的",
+        "过去式/过去分词：breathed"
+      ],
+      "collocations": [
+        "breathe deeply 深呼吸",
+        "breathe in / out 吸气 / 呼气",
+        "take a deep breath 深吸一口气"
+      ],
+      "example": "With butterflies in my stomach, I breathed deeply and walked up to the front.",
+      "exampleCn": "我心里七上八下，深吸了一口气走上前去。",
+      "mnemonic": "名词 breath（呼吸，末尾无 e）加字母 e 变成动词 breathe（读 /briːð/，长元音）。",
+      "isKey": true
+    },
+    {
+      "id": "b1-u1-013",
+      "book": "b1",
+      "unit": 1,
+      "word": "panic",
+      "phoneticUK": "/ˈpænɪk/",
+      "phoneticUS": "/ˈpænɪk/",
+      "syllables": "pan·ic",
+      "pos": "n. & v.",
+      "meaning": "惊恐，惊慌；（使）惊慌失措",
+      "forms": [
+        "过去式/过去分词：panicked",
+        "现在分词：panicking"
+      ],
+      "collocations": [
+        "in panic 惊慌地",
+        "get into a panic 陷入恐慌",
+        "panic sb. into doing sth. 使某人惊慌地做某事"
+      ],
+      "example": "Everyone started laughing and I looked at them in panic, unsure what I had said wrong.",
+      "exampleCn": "大家都笑了起来，我惊慌地看着他们，不确定自己说错了什么。",
+      "mnemonic": "源自希腊神话牧神 Pan（潘神）突然现身令人惊恐；注意变形需先加 k：panicked / panicking（高频考点！）。",
+      "isKey": true
+    },
+    {
+      "id": "b1-u1-014",
+      "book": "b1",
+      "unit": 1,
+      "word": "challenge",
+      "phoneticUK": "/ˈtʃælɪndʒ/",
+      "phoneticUS": "/ˈtʃælɪndʒ/",
+      "syllables": "chal·lenge",
+      "pos": "n. & v.",
+      "meaning": "挑战，艰巨任务；向……挑战，质疑",
+      "forms": [
+        "challenging adj. 富有挑战性的",
+        "challenger n. 挑战者"
+      ],
+      "collocations": [
+        "face / meet a challenge 面对/迎接挑战",
+        "take on / accept a challenge 接受挑战",
+        "challenge sb. to do sth. 向某人挑战做某事"
+      ],
+      "example": "Challenges like this might sometimes put you under pressure, but it all depends on what you do.",
+      "exampleCn": "像这样的挑战有时可能会给你带来压力，但这完全取决于你如何应对。",
+      "mnemonic": "谐音联想“拆棱角”→ 磨练自己、迎接挑战；注意形容词 challenging（有挑战性的）。",
+      "isKey": true
+    },
+    {
+      "id": "b1-u1-015",
+      "book": "b1",
+      "unit": 1,
+      "word": "confident",
+      "phoneticUK": "/ˈkɒnfɪdənt/",
+      "phoneticUS": "/ˈkɑːnfɪdənt/",
+      "syllables": "con·fi·dent",
+      "pos": "adj.",
+      "meaning": "有信心的，自信的",
+      "forms": [
+        "confidence n. 信心，自信",
+        "confidently adv. 自信地"
+      ],
+      "collocations": [
+        "be confident about / of 对……有信心",
+        "be confident that... 确信……",
+        "with confidence 自信地"
+      ],
+      "example": "Keep calm and be prepared, and you will feel much more confident at senior high.",
+      "exampleCn": "保持冷静并做好准备，你在高中就会感到更加自信。",
+      "mnemonic": "con-（完全）+ fid（相信）+ -ent（形容词）→ 完全相信自己 → 自信的。",
+      "isKey": true
+    }
+  ]
+}

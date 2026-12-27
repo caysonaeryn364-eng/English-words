@@ -1,0 +1,112 @@
+{
+  "edition": "山东外研社 2019 新版高中英语",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-27",
+  "books": [
+    {
+      "id": "b1",
+      "title": "必修第一册",
+      "shortTitle": "必修一",
+      "subtitle": "Compulsory Book 1",
+      "dataFile": "data/b1.json",
+      "units": [
+        { "unit": 1, "title": "A new start", "titleCn": "全新起点" },
+        { "unit": 2, "title": "Exploring English", "titleCn": "探索英语" },
+        { "unit": 3, "title": "Family matters", "titleCn": "家庭关系" },
+        { "unit": 4, "title": "Friends forever", "titleCn": "永远的朋友" },
+        { "unit": 5, "title": "Into the wild", "titleCn": "走进自然" },
+        { "unit": 6, "title": "At one with nature", "titleCn": "与自然和谐共生" }
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "必修第二册",
+      "shortTitle": "必修二",
+      "subtitle": "Compulsory Book 2",
+      "dataFile": "data/b2.json",
+      "units": [
+        { "unit": 1, "title": "Food for thought", "titleCn": "舌尖上的思考" },
+        { "unit": 2, "title": "Let's celebrate!", "titleCn": "欢庆佳节" },
+        { "unit": 3, "title": "On the move", "titleCn": "运动不停" },
+        { "unit": 4, "title": "Stage and screen", "titleCn": "舞台与银幕" },
+        { "unit": 5, "title": "On the road", "titleCn": "在路上" },
+        { "unit": 6, "title": "Earth first", "titleCn": "地球优先" }
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "必修第三册",
+      "shortTitle": "必修三",
+      "subtitle": "Compulsory Book 3",
+      "dataFile": "data/b3.json",
+      "units": [
+        { "unit": 1, "title": "Knowing me, knowing you", "titleCn": "知己知彼" },
+        { "unit": 2, "title": "Making a difference", "titleCn": "有所作为" },
+        { "unit": 3, "title": "The world of science", "titleCn": "科学世界" },
+        { "unit": 4, "title": "Amazing art", "titleCn": "神奇艺术" },
+        { "unit": 5, "title": "What an adventure!", "titleCn": "精彩探险" },
+        { "unit": 6, "title": "Disaster and hope", "titleCn": "灾难与希望" }
+      ]
+    },
+    {
+      "id": "xb1",
+      "title": "选择性必修第一册",
+      "shortTitle": "选必一",
+      "subtitle": "Selective Compulsory 1",
+      "dataFile": "data/xb1.json",
+      "units": [
+        { "unit": 1, "title": "Laugh out loud!", "titleCn": "放声大笑" },
+        { "unit": 2, "title": "Onwards and upwards", "titleCn": "勇往直前" },
+        { "unit": 3, "title": "Faster, higher, stronger", "titleCn": "更快、更高、更强" },
+        { "unit": 4, "title": "Meeting the muse", "titleCn": "邂逅灵感" },
+        { "unit": 5, "title": "Revealing nature", "titleCn": "揭示自然" },
+        { "unit": 6, "title": "Nurturing nature", "titleCn": "呵护自然" }
+      ]
+    },
+    {
+      "id": "xb2",
+      "title": "选择性必修第二册",
+      "shortTitle": "选必二",
+      "subtitle": "Selective Compulsory 2",
+      "dataFile": "data/xb2.json",
+      "units": [
+        { "unit": 1, "title": "Growing up", "titleCn": "成长之路" },
+        { "unit": 2, "title": "Improving yourself", "titleCn": "自我提升" },
+        { "unit": 3, "title": "Times change!", "titleCn": "时代变迁" },
+        { "unit": 4, "title": "Breaking boundaries", "titleCn": "打破界限" },
+        { "unit": 5, "title": "A delicate world", "titleCn": "脆弱的生态" },
+        { "unit": 6, "title": "Survival", "titleCn": "生存之道" }
+      ]
+    },
+    {
+      "id": "xb3",
+      "title": "选择性必修第三册",
+      "shortTitle": "选必三",
+      "subtitle": "Selective Compulsory 3",
+      "dataFile": "data/xb3.json",
+      "units": [
+        { "unit": 1, "title": "Face values", "titleCn": "颜值与价值" },
+        { "unit": 2, "title": "A life's work", "titleCn": "毕生事业" },
+        { "unit": 3, "title": "War and peace", "titleCn": "战争与和平" },
+        { "unit": 4, "title": "A glimpse of the future", "titleCn": "未来一瞥" },
+        { "unit": 5, "title": "Learning from nature", "titleCn": "向自然学习" },
+        { "unit": 6, "title": "Nature in words", "titleCn": "文字中的自然" }
+      ]
+    },
+    {
+      "id": "xb4",
+      "title": "选择性必修第四册",
+      "shortTitle": "选必四",
+      "subtitle": "Selective Compulsory 4",
+      "dataFile": "data/xb4.json",
+      "units": [
+        { "unit": 1, "title": "Looking forwards", "titleCn": "展望未来" },
+        { "unit": 2, "title": "Lessons in life", "titleCn": "人生启迪" },
+        { "unit": 3, "title": "The world meets China", "titleCn": "世界遇见中国" },
+        { "unit": 4, "title": "Everyday economics", "titleCn": "日常经济学" },
+        { "unit": 5, "title": "Into the unknown", "titleCn": "探索未知" },
+        { "unit": 6, "title": "Space and beyond", "titleCn": "太空与彼岸" }
+      ]
+    }
+  ]
+}
