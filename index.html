@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="山东外研社 2019 新版高中英语专用背词网站：极光毛玻璃美学、7册立体精装书封、有道与浏览器双引擎英美发音、随身磨耳朵循环连播、3D闪卡记忆、星光连击拼写特训与艾宾浩斯复习调度。" />
+  <meta name="description" content="山东外研社 2019 新版高中英语专用背词网站：全端适配手机与 iPad/安卓平板，极光毛玻璃美学、7册立体精装书封、有道与浏览器双引擎英美发音、3D闪卡、连击拼写特训与艾宾浩斯复习调度。" />
   <meta name="theme-color" content="#f3f5fc" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#090d1a" media="(prefers-color-scheme: dark)" />
   <title>外研词伴 · 山东外研社2019高中英语背词</title>
@@ -22,10 +22,10 @@
   <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
 
   <div class="app-shell">
-    <!-- 顶部毛玻璃导航栏 -->
+    <!-- 顶部毛玻璃导航栏（平板端整合今日学习进度与快捷开关） -->
     <header class="app-header">
       <div class="header-top-row">
-        <div class="brand">
+        <div class="brand header-brand">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
@@ -35,6 +35,21 @@
           <div class="brand-text">
             <h1 class="brand-title">外研词伴</h1>
             <span class="brand-sub">外研社 2019 新版</span>
+          </div>
+        </div>
+
+        <!-- 今日打卡热力进度条（手机端占第二行，平板端居左与快捷开关同行整合） -->
+        <div id="daily-checkin-bar" class="daily-checkin-bar" aria-label="今日学习打卡进度">
+          <div class="checkin-meta">
+            <span class="checkin-title">
+              <span class="checkin-flame-dot" aria-hidden="true"></span>
+              今日打卡
+              <strong id="daily-count-text" class="tabular-num">0 / 20</strong>
+            </span>
+            <span id="daily-streak-pill" class="streak-pill tabular-num">连续 1 天</span>
+          </div>
+          <div class="thermal-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="daily-thermal-track">
+            <div id="daily-thermal-fill" class="thermal-fill" style="width: 0%"></div>
           </div>
         </div>
 
@@ -67,21 +82,6 @@
           </button>
         </div>
       </div>
-
-      <!-- 顶部今日打卡热力进度条 -->
-      <div id="daily-checkin-bar" class="daily-checkin-bar" aria-label="今日学习打卡进度">
-        <div class="checkin-meta">
-          <span class="checkin-title">
-            <span class="checkin-flame-dot" aria-hidden="true"></span>
-            今日打卡
-            <strong id="daily-count-text" class="tabular-num">0 / 20</strong>
-          </span>
-          <span id="daily-streak-pill" class="streak-pill tabular-num">连续 1 天</span>
-        </div>
-        <div class="thermal-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="daily-thermal-track">
-          <div id="daily-thermal-fill" class="thermal-fill" style="width: 0%"></div>
-        </div>
-      </div>
     </header>
 
     <!-- 主内容区域 -->
@@ -89,11 +89,11 @@
       <!-- ==================== 页面 1：选书 / 选单元 ==================== -->
       <section id="view-books" class="view active" aria-labelledby="books-heading">
         <div class="shelf-section-head">
-          <span class="shelf-eyebrow">精装教材书架 · 滑动选册</span>
+          <span class="shelf-eyebrow">外研社 2019 精装教材书架</span>
           <span id="shelf-total-stat" class="shelf-total-stat tabular-num">全 7 册 · 840 词</span>
         </div>
 
-        <!-- 外研社 7 册立体精装书封横向书架 -->
+        <!-- 外研社 7 册立体精装书封（手机横滑 / 平板竖屏 3 列 / 平板横屏 4 列） -->
         <div class="book-shelf-wrap">
           <div id="book-selector" class="hardcover-shelf" role="tablist" aria-label="外研社7册精装教材选择"></div>
         </div>
@@ -122,370 +122,521 @@
           </div>
         </div>
 
-        <div id="unit-list" class="unit-list" aria-live="polite"></div>
+        <!-- 平板横屏 (>=1024px) Master-Detail 左右分栏容器 -->
+        <div class="books-master-detail">
+          <div id="unit-list" class="unit-list" aria-live="polite"></div>
+
+          <!-- 右侧：当前选中单元词汇表预览与一键学习入口（平板横屏展示） -->
+          <aside id="unit-detail-panel" class="unit-detail-panel glass-card" aria-label="当前单元词汇预览">
+            <div class="ud-header">
+              <div>
+                <div class="ud-badges">
+                  <span id="ud-unit-badge" class="unit-num-badge">Unit 1</span>
+                  <span id="ud-cn-title" class="unit-cn-title">全新起点</span>
+                </div>
+                <h3 id="ud-en-title" class="ud-title">A new start</h3>
+              </div>
+              <span id="ud-progress-pill" class="unit-count-pill tabular-num">掌握 0/20</span>
+            </div>
+
+            <div class="ud-cta-row">
+              <button type="button" id="ud-start-fc" class="btn btn-primary ud-cta-btn">一键闪卡</button>
+              <button type="button" id="ud-start-sp" class="btn btn-secondary ud-cta-btn">拼写特训</button>
+              <button type="button" id="ud-start-ear" class="btn btn-warm ud-cta-btn">🎧 磨耳朵</button>
+            </div>
+
+            <div class="ud-list-head">
+              <span>单元词汇清单（点击喇叭试听）</span>
+              <span id="ud-key-count" class="tabular-num">高频重点 -- 词</span>
+            </div>
+
+            <div id="ud-word-list" class="ud-word-list"></div>
+          </aside>
+        </div>
       </section>
 
       <!-- ==================== 页面 2：闪卡记忆 ==================== -->
       <section id="view-flashcard" class="view" aria-label="闪卡记忆">
-        <div class="session-toolbar">
-          <div class="session-meta">
-            <span id="fc-context-badge" class="context-pill">必修一 · Unit 1</span>
-            <span id="fc-counter" class="session-counter tabular-num">0 / 0</span>
-          </div>
-          <div class="session-actions">
-            <button type="button" id="fc-filter-key" class="mini-pill-btn" aria-pressed="false">仅重点</button>
-            <button type="button" id="fc-shuffle-btn" class="mini-pill-btn" title="打乱顺序">乱序</button>
-          </div>
-        </div>
-
-        <div class="session-progress-bar">
-          <div id="fc-progress-fill" class="session-progress-fill" style="width: 0%"></div>
-        </div>
-
-        <!-- 空状态 -->
-        <div id="fc-empty" class="empty-state glass-card hidden">
-          <div class="empty-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect width="18" height="14" x="3" y="5" rx="2"/>
-              <path d="M7 10h10M7 14h6"/>
-            </svg>
-          </div>
-          <h3 id="fc-empty-title">当前单元暂无词条</h3>
-          <p id="fc-empty-desc">请前往「选书单元」选择教材单元开始学习。</p>
-          <button type="button" id="fc-go-books" class="btn btn-primary">去选书选单元</button>
-        </div>
-
-        <!-- 3D 闪卡主体 -->
-        <div id="fc-stage" class="fc-stage">
-          <div class="fc-card-perspective">
-            <div id="flashcard" class="flashcard" role="button" tabindex="0" aria-label="点击翻转闪卡">
-              <!-- 正面 -->
-              <div class="fc-face fc-front glass-card">
-                <div class="fc-face-top">
-                  <span id="fc-key-badge" class="key-badge hidden">★ 高频重点</span>
-                  <button type="button" id="fc-syllable-toggle" class="mini-pill-btn active" aria-pressed="true">音节胶囊</button>
-                </div>
-
-                <div class="fc-front-center">
-                  <div id="fc-word" class="fc-word">senior</div>
-                  <div id="fc-syllables" class="fc-syllables" aria-label="音节拆分"></div>
-                  <div class="fc-phonetic-row">
-                    <span id="fc-phonetic" class="fc-phonetic">/ˈsiːniə(r)/</span>
-                    <button type="button" id="fc-play-word" class="audio-circle-btn" aria-label="播放单词发音">
-                      <span class="sound-ripple" aria-hidden="true"></span>
-                      <span class="sound-ripple ripple-2" aria-hidden="true"></span>
-                      <svg class="audio-speaker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
-                      </svg>
-                      <span class="eq-bars" aria-hidden="true">
-                        <i></i><i></i><i></i><i></i>
-                      </span>
-                    </button>
-                  </div>
-                  <span id="fc-audio-source" class="audio-source-hint" aria-live="polite"></span>
-                </div>
-
-                <div class="fc-flip-hint">轻触卡片 3D 翻面查看解析与考点</div>
+        <div class="fc-workspace">
+          <!-- 左侧主学习区 -->
+          <div class="fc-primary-col">
+            <div class="session-toolbar">
+              <div class="session-meta">
+                <span id="fc-context-badge" class="context-pill">必修一 · Unit 1</span>
+                <span id="fc-counter" class="session-counter tabular-num">0 / 0</span>
               </div>
+              <div class="session-actions">
+                <button type="button" id="fc-filter-key" class="mini-pill-btn" aria-pressed="false">仅重点</button>
+                <button type="button" id="fc-shuffle-btn" class="mini-pill-btn" title="打乱顺序">乱序</button>
+              </div>
+            </div>
 
-              <!-- 背面 -->
-              <div class="fc-face fc-back glass-card">
-                <div class="fc-back-header">
-                  <div class="fc-back-word-row">
-                    <span id="fc-back-word" class="fc-back-word">senior</span>
-                    <span id="fc-back-pos" class="pos-tag">adj.</span>
+            <div class="session-progress-bar">
+              <div id="fc-progress-fill" class="session-progress-fill" style="width: 0%"></div>
+            </div>
+
+            <!-- 空状态 -->
+            <div id="fc-empty" class="empty-state glass-card hidden">
+              <div class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="14" x="3" y="5" rx="2"/>
+                  <path d="M7 10h10M7 14h6"/>
+                </svg>
+              </div>
+              <h3 id="fc-empty-title">当前单元暂无词条</h3>
+              <p id="fc-empty-desc">请前往「选书单元」选择教材单元开始学习。</p>
+              <button type="button" id="fc-go-books" class="btn btn-primary">去选书选单元</button>
+            </div>
+
+            <!-- 3D 闪卡主体 -->
+            <div id="fc-stage" class="fc-stage">
+              <div class="fc-card-perspective">
+                <div id="flashcard" class="flashcard" role="button" tabindex="0" aria-label="点击翻转闪卡">
+                  <!-- 正面 -->
+                  <div class="fc-face fc-front glass-card">
+                    <div class="fc-face-top">
+                      <span id="fc-key-badge" class="key-badge hidden">★ 高频重点</span>
+                      <button type="button" id="fc-syllable-toggle" class="mini-pill-btn active" aria-pressed="true">音节胶囊</button>
+                    </div>
+
+                    <div class="fc-front-center">
+                      <div id="fc-word" class="fc-word">senior</div>
+                      <div id="fc-syllables" class="fc-syllables" aria-label="音节拆分"></div>
+                      <div class="fc-phonetic-row">
+                        <span id="fc-phonetic" class="fc-phonetic">/ˈsiːniə(r)/</span>
+                        <button type="button" id="fc-play-word" class="audio-circle-btn" aria-label="播放单词发音">
+                          <span class="sound-ripple" aria-hidden="true"></span>
+                          <span class="sound-ripple ripple-2" aria-hidden="true"></span>
+                          <svg class="audio-speaker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                          </svg>
+                          <span class="eq-bars" aria-hidden="true">
+                            <i></i><i></i><i></i><i></i>
+                          </span>
+                        </button>
+                      </div>
+                      <span id="fc-audio-source" class="audio-source-hint" aria-live="polite"></span>
+                    </div>
+
+                    <div class="fc-flip-hint">轻触卡片或按 Space 3D 翻面</div>
                   </div>
-                  <button type="button" id="fc-back-play-word" class="audio-mini-btn" aria-label="播放单词发音">
-                    <span class="sound-ripple" aria-hidden="true"></span>
-                    <svg class="audio-speaker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-                    </svg>
-                    <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-                  </button>
-                </div>
 
-                <p id="fc-meaning" class="fc-meaning">（地位、水平或级别）高的，高级的；年长的</p>
-
-                <div class="fc-back-scroll">
-                  <div class="detail-block" id="fc-forms-block">
-                    <div class="detail-label">词形变化 / 派生词</div>
-                    <ul id="fc-forms-list" class="chip-list"></ul>
-                  </div>
-
-                  <div class="detail-block" id="fc-collocations-block">
-                    <div class="detail-label">高频搭配</div>
-                    <ul id="fc-collocations-list" class="collocation-list"></ul>
-                  </div>
-
-                  <div class="detail-block">
-                    <div class="detail-label-row">
-                      <span class="detail-label">语境例句</span>
-                      <button type="button" id="fc-play-sentence" class="sentence-play-btn">
-                        <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <polygon points="5 3 19 12 5 21 5 3"/>
+                  <!-- 背面 -->
+                  <div class="fc-face fc-back glass-card">
+                    <div class="fc-back-header">
+                      <div class="fc-back-word-row">
+                        <span id="fc-back-word" class="fc-back-word">senior</span>
+                        <span id="fc-back-pos" class="pos-tag">adj.</span>
+                      </div>
+                      <button type="button" id="fc-back-play-word" class="audio-mini-btn" aria-label="播放单词发音">
+                        <span class="sound-ripple" aria-hidden="true"></span>
+                        <svg class="audio-speaker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
                         </svg>
-                        <span>朗读例句</span>
-                        <span class="eq-bars eq-inline" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
                       </button>
                     </div>
-                    <p id="fc-example" class="example-en"></p>
-                    <p id="fc-example-cn" class="example-cn"></p>
-                  </div>
 
-                  <div class="mnemonic-box">
-                    <div class="mnemonic-title">高效助记</div>
-                    <p id="fc-mnemonic" class="mnemonic-text"></p>
+                    <p id="fc-meaning" class="fc-meaning">（地位、水平或级别）高的，高级的；年长的</p>
+
+                    <div class="fc-back-scroll">
+                      <div class="detail-block" id="fc-forms-block">
+                        <div class="detail-label">词形变化 / 派生词</div>
+                        <ul id="fc-forms-list" class="chip-list"></ul>
+                      </div>
+
+                      <div class="detail-block" id="fc-collocations-block">
+                        <div class="detail-label">高频搭配</div>
+                        <ul id="fc-collocations-list" class="collocation-list"></ul>
+                      </div>
+
+                      <div class="detail-block">
+                        <div class="detail-label-row">
+                          <span class="detail-label">语境例句</span>
+                          <button type="button" id="fc-play-sentence" class="sentence-play-btn">
+                            <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <polygon points="5 3 19 12 5 21 5 3"/>
+                            </svg>
+                            <span>朗读例句</span>
+                            <span class="eq-bars eq-inline" aria-hidden="true"><i></i><i></i><i></i></span>
+                          </button>
+                        </div>
+                        <p id="fc-example" class="example-en"></p>
+                        <p id="fc-example-cn" class="example-cn"></p>
+                      </div>
+
+                      <div class="mnemonic-box">
+                        <div class="mnemonic-title">高效助记</div>
+                        <p id="fc-mnemonic" class="mnemonic-text"></p>
+                      </div>
+                    </div>
+
+                    <div class="fc-flip-hint">点击卡片空白处或按 Space 翻回正面</div>
                   </div>
                 </div>
+              </div>
 
-                <div class="fc-flip-hint">点击卡片空白处翻回正面</div>
+              <!-- 三档记忆反馈（支持键盘 1 / 2 / 3） -->
+              <div id="fc-rating-bar" class="rating-bar" role="group" aria-label="记忆掌握反馈">
+                <button type="button" class="rate-btn rate-again" data-rate="again">
+                  <span class="rate-title">不认识 <kbd class="kbd-hint">1</kbd></span>
+                  <span class="rate-sub">加入错词 · 今日重现</span>
+                </button>
+                <button type="button" class="rate-btn rate-hard" data-rate="hard">
+                  <span class="rate-title">模糊 <kbd class="kbd-hint">2</kbd></span>
+                  <span class="rate-sub">1 天后复习</span>
+                </button>
+                <button type="button" class="rate-btn rate-good" data-rate="good">
+                  <span class="rate-title">秒杀 <kbd class="kbd-hint">3</kbd></span>
+                  <span id="fc-next-interval" class="rate-sub tabular-num">1 天后复习</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 完成本轮 -->
+            <div id="fc-complete" class="complete-card glass-card hidden">
+              <div class="complete-badge" aria-hidden="true">✓</div>
+              <h3>本轮闪卡学习完成！</h3>
+              <p id="fc-complete-stats" class="complete-stats tabular-num">本次共学习 20 词。</p>
+              <div class="complete-actions">
+                <button type="button" id="fc-to-spelling" class="btn btn-primary">进入拼写特训</button>
+                <button type="button" id="fc-restart" class="btn btn-secondary">再刷一轮</button>
               </div>
             </div>
           </div>
 
-          <!-- 三档记忆反馈 -->
-          <div id="fc-rating-bar" class="rating-bar" role="group" aria-label="记忆掌握反馈">
-            <button type="button" class="rate-btn rate-again" data-rate="again">
-              <span class="rate-title">不认识</span>
-              <span class="rate-sub">加入错词 · 今日重现</span>
-            </button>
-            <button type="button" class="rate-btn rate-hard" data-rate="hard">
-              <span class="rate-title">模糊</span>
-              <span class="rate-sub">1 天后复习</span>
-            </button>
-            <button type="button" class="rate-btn rate-good" data-rate="good">
-              <span class="rate-title">认识</span>
-              <span id="fc-next-interval" class="rate-sub tabular-num">1 天后复习</span>
-            </button>
-          </div>
-        </div>
+          <!-- 右侧实时伴学面板（平板横屏 >= 1024px 展示） -->
+          <aside id="fc-side-panel" class="companion-panel glass-card" aria-label="闪卡实时伴学详情">
+            <div class="companion-head">
+              <h3>单元学习实况</h3>
+              <button type="button" id="fc-side-reveal-toggle" class="mini-pill-btn" aria-pressed="false" title="开启后无需翻卡直接预览右侧释义与搭配">常驻解析</button>
+            </div>
 
-        <!-- 完成本轮 -->
-        <div id="fc-complete" class="complete-card glass-card hidden">
-          <div class="complete-badge" aria-hidden="true">✓</div>
-          <h3>本轮闪卡学习完成！</h3>
-          <p id="fc-complete-stats" class="complete-stats tabular-num">本次共学习 20 词。</p>
-          <div class="complete-actions">
-            <button type="button" id="fc-to-spelling" class="btn btn-primary">进入拼写特训</button>
-            <button type="button" id="fc-restart" class="btn btn-secondary">再刷一轮</button>
-          </div>
+            <div class="companion-stats-grid">
+              <div class="c-stat"><strong id="fc-side-good" class="tabular-num accent">0</strong><span>秒杀</span></div>
+              <div class="c-stat"><strong id="fc-side-hard" class="tabular-num warm">0</strong><span>模糊</span></div>
+              <div class="c-stat"><strong id="fc-side-again" class="tabular-num danger">0</strong><span>不认识</span></div>
+            </div>
+
+            <div class="companion-progress-wrap">
+              <div class="companion-progress-row">
+                <span id="fc-side-progress-label">本轮进度</span>
+                <span id="fc-side-progress-pct" class="tabular-num">0%</span>
+              </div>
+              <div class="progress-track">
+                <div id="fc-side-progress-fill" class="progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="companion-divider"></div>
+
+            <div class="companion-detail-section">
+              <div class="detail-label">当前音节拆解</div>
+              <div id="fc-side-syllables" class="fc-syllables fc-side-syllables"></div>
+
+              <div id="fc-side-answer-wrap" class="companion-answer-wrap">
+                <div class="companion-locked-tip" id="fc-side-locked-tip">
+                  翻面或开启右上角「常驻解析」查看完整释义、高频搭配与例句
+                </div>
+                <div id="fc-side-answer-body" class="companion-answer-body">
+                  <div class="companion-meaning-row">
+                    <span id="fc-side-pos" class="pos-tag">adj.</span>
+                    <span id="fc-side-meaning" class="companion-meaning"></span>
+                  </div>
+                  <div class="detail-block">
+                    <div class="detail-label">高频搭配</div>
+                    <ul id="fc-side-collocations" class="collocation-list"></ul>
+                  </div>
+                  <div class="detail-block">
+                    <div class="detail-label-row">
+                      <span class="detail-label">语境例句</span>
+                      <button type="button" id="fc-side-play-sentence" class="sentence-play-btn">
+                        <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polygon points="5 3 19 12 5 21 5 3"/>
+                        </svg>
+                        <span>朗读</span>
+                      </button>
+                    </div>
+                    <p id="fc-side-example" class="example-en"></p>
+                    <p id="fc-side-example-cn" class="example-cn"></p>
+                  </div>
+                  <div class="mnemonic-box">
+                    <div class="mnemonic-title">高效助记</div>
+                    <p id="fc-side-mnemonic" class="mnemonic-text"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="kbd-legend">
+              <span><kbd>Space</kbd> 翻卡</span>
+              <span><kbd>R</kbd> 发音</span>
+              <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 记忆反馈</span>
+            </div>
+          </aside>
         </div>
       </section>
 
       <!-- ==================== 页面 3：拼写特训 ==================== -->
       <section id="view-spelling" class="view" aria-label="拼写特训">
-        <div class="session-toolbar">
-          <div class="session-meta">
-            <span id="sp-context-badge" class="context-pill">必修一 · Unit 1</span>
-            <span id="sp-counter" class="session-counter tabular-num">0 / 0</span>
-          </div>
-          <div class="session-actions">
-            <!-- 连击 Combo 火焰徽章 -->
-            <span id="sp-combo-badge" class="combo-badge" aria-live="polite" title="连续拼对连击">
-              <svg class="combo-flame-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12.7 2.3a.8.8 0 0 0-1.3.4c-.5 2.4-2.1 4-3.7 5.6C6.1 10 5 11.7 5 14a7 7 0 0 0 14 0c0-3.4-1.8-6.4-3.9-8.8a.8.8 0 0 0-1.4.4c-.1 1-.5 1.8-1.1 2.4-.1-1.9-.6-3.9.1-5.7Zm-.7 16.2a3 3 0 0 1-3-3c0-1.3.7-2.4 1.8-3.4.5-.5 1-1 1.3-1.7.7 1.1 1.3 2 1.8 2.9.7 1 1.1 1.6 1.1 2.2a3 3 0 0 1-3 3Z"/>
-              </svg>
-              <span id="sp-combo-text" class="tabular-num">×0</span>
-            </span>
-            <span id="sp-accuracy" class="accuracy-pill tabular-num">--</span>
-          </div>
-        </div>
-
-        <div class="mode-segment glass-pill" role="tablist" aria-label="拼写模式选择">
-          <button type="button" id="sp-mode-listen" class="mode-seg-btn active" data-mode="listen" role="tab" aria-selected="true">听音拼写</button>
-          <button type="button" id="sp-mode-meaning" class="mode-seg-btn" data-mode="meaning" role="tab" aria-selected="false">看义拼写</button>
-        </div>
-
-        <div class="session-progress-bar">
-          <div id="sp-progress-fill" class="session-progress-fill" style="width: 0%"></div>
-        </div>
-
-        <!-- 空状态 -->
-        <div id="sp-empty" class="empty-state glass-card hidden">
-          <div class="empty-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 20h9"/>
-              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
-            </svg>
-          </div>
-          <h3 id="sp-empty-title">暂无待拼写词条</h3>
-          <p id="sp-empty-desc">先到「选书单元」选择一个单元，或前往错词本开启重拼。</p>
-          <button type="button" id="sp-go-books" class="btn btn-primary">去选书选单元</button>
-        </div>
-
-        <!-- 拼写主卡片 -->
-        <div id="sp-stage" class="sp-stage">
-          <div class="sp-card glass-card">
-            <!-- 听音模式展示区 -->
-            <div id="sp-prompt-listen" class="sp-prompt-listen">
-              <button type="button" id="sp-play-audio" class="audio-hero-btn" aria-label="点击听发音">
-                <span class="sound-ripple" aria-hidden="true"></span>
-                <span class="sound-ripple ripple-2" aria-hidden="true"></span>
-                <svg class="audio-speaker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
-                </svg>
-                <span class="eq-bars eq-hero" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                <span>点击重播读音</span>
-              </button>
-              <div class="sp-listen-meta">
-                <span id="sp-listen-pos" class="pos-tag">adj.</span>
-                <button type="button" id="sp-peek-meaning" class="link-btn">查看中文释义</button>
+        <div class="sp-workspace">
+          <!-- 左侧主拼写区 -->
+          <div class="sp-primary-col">
+            <div class="session-toolbar">
+              <div class="session-meta">
+                <span id="sp-context-badge" class="context-pill">必修一 · Unit 1</span>
+                <span id="sp-counter" class="session-counter tabular-num">0 / 0</span>
               </div>
-              <p id="sp-listen-meaning" class="sp-peek-text hidden"></p>
-            </div>
-
-            <!-- 看义模式展示区 -->
-            <div id="sp-prompt-meaning" class="sp-prompt-meaning hidden">
-              <div class="sp-meaning-head">
-                <span id="sp-meaning-pos" class="pos-tag">adj.</span>
-                <button type="button" id="sp-meaning-audio" class="audio-mini-btn" aria-label="听发音辅助" title="听发音辅助">
-                  <span class="sound-ripple" aria-hidden="true"></span>
-                  <svg class="audio-speaker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              <div class="session-actions">
+                <!-- 连击 Combo 火焰徽章 -->
+                <span id="sp-combo-badge" class="combo-badge" aria-live="polite" title="连续拼对连击">
+                  <svg class="combo-flame-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.7 2.3a.8.8 0 0 0-1.3.4c-.5 2.4-2.1 4-3.7 5.6C6.1 10 5 11.7 5 14a7 7 0 0 0 14 0c0-3.4-1.8-6.4-3.9-8.8a.8.8 0 0 0-1.4.4c-.1 1-.5 1.8-1.1 2.4-.1-1.9-.6-3.9.1-5.7Zm-.7 16.2a3 3 0 0 1-3-3c0-1.3.7-2.4 1.8-3.4.5-.5 1-1 1.3-1.7.7 1.1 1.3 2 1.8 2.9.7 1 1.1 1.6 1.1 2.2a3 3 0 0 1-3 3Z"/>
                   </svg>
-                  <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-                </button>
+                  <span id="sp-combo-text" class="tabular-num">×0</span>
+                </span>
+                <span id="sp-accuracy" class="accuracy-pill tabular-num">--</span>
               </div>
-              <p id="sp-meaning-text" class="sp-meaning-text"></p>
-              <p id="sp-cloze-text" class="sp-cloze-text"></p>
             </div>
 
-            <!-- 提示按钮区：首尾字母 / 音节提示 -->
-            <div class="sp-hint-row">
-              <button type="button" id="sp-hint-edges" class="hint-chip">首尾字母提示</button>
-              <button type="button" id="sp-hint-syllables" class="hint-chip">音节拆分提示</button>
+            <div class="mode-segment glass-pill" role="tablist" aria-label="拼写模式选择">
+              <button type="button" id="sp-mode-listen" class="mode-seg-btn active" data-mode="listen" role="tab" aria-selected="true">听音拼写</button>
+              <button type="button" id="sp-mode-meaning" class="mode-seg-btn" data-mode="meaning" role="tab" aria-selected="false">看义拼写</button>
             </div>
-            <div id="sp-hint-output" class="sp-hint-output hidden" aria-live="polite"></div>
 
-            <!-- 拼写输入表单（支持移动端软键盘回车快速提交 + 错词抖动反馈） -->
-            <form id="spelling-form" class="spelling-form" novalidate>
-              <div id="spelling-input-wrap" class="spelling-input-wrap">
-                <input
-                  id="spelling-input"
-                  type="text"
-                  inputmode="latin"
-                  enterkeyhint="done"
-                  autocomplete="off"
-                  autocorrect="off"
-                  autocapitalize="off"
-                  spellcheck="false"
-                  placeholder="输入英文单词，回车提交"
-                  aria-label="输入英文单词拼写"
-                />
-                <button type="submit" id="sp-submit-btn" class="btn btn-primary sp-submit-btn">提交</button>
-              </div>
-            </form>
+            <div class="session-progress-bar">
+              <div id="sp-progress-fill" class="session-progress-fill" style="width: 0%"></div>
+            </div>
 
-            <!-- 逐字母高亮绿/红胶囊比对纠错区 -->
-            <div id="spelling-feedback" class="spelling-feedback hidden" aria-live="polite">
-              <div id="sp-feedback-banner" class="sp-feedback-banner"></div>
-              <div class="diff-section">
-                <div class="diff-label">逐字母胶囊比对</div>
-                <div id="sp-diff-tiles" class="diff-tiles"></div>
+            <!-- 空状态 -->
+            <div id="sp-empty" class="empty-state glass-card hidden">
+              <div class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9"/>
+                  <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                </svg>
               </div>
-              <div class="sp-answer-card">
-                <div class="sp-answer-top">
-                  <div>
-                    <span id="sp-answer-word" class="sp-answer-word"></span>
-                    <span id="sp-answer-syllables" class="sp-answer-syllables"></span>
-                  </div>
-                  <button type="button" id="sp-answer-play" class="audio-mini-btn" aria-label="播放标准读音">
+              <h3 id="sp-empty-title">暂无待拼写词条</h3>
+              <p id="sp-empty-desc">先到「选书单元」选择一个单元，或前往错词本开启重拼。</p>
+              <button type="button" id="sp-go-books" class="btn btn-primary">去选书选单元</button>
+            </div>
+
+            <!-- 拼写主卡片 -->
+            <div id="sp-stage" class="sp-stage">
+              <div class="sp-card glass-card">
+                <!-- 听音模式展示区 -->
+                <div id="sp-prompt-listen" class="sp-prompt-listen">
+                  <button type="button" id="sp-play-audio" class="audio-hero-btn" aria-label="点击听发音">
                     <span class="sound-ripple" aria-hidden="true"></span>
+                    <span class="sound-ripple ripple-2" aria-hidden="true"></span>
                     <svg class="audio-speaker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
                       <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
                     </svg>
-                    <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="eq-bars eq-hero" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                    <span>点击重播读音</span>
                   </button>
+                  <div class="sp-listen-meta">
+                    <span id="sp-listen-pos" class="pos-tag">adj.</span>
+                    <button type="button" id="sp-peek-meaning" class="link-btn">查看中文释义</button>
+                  </div>
+                  <p id="sp-listen-meaning" class="sp-peek-text hidden"></p>
                 </div>
-                <p id="sp-answer-meaning" class="sp-answer-meaning"></p>
+
+                <!-- 看义模式展示区 -->
+                <div id="sp-prompt-meaning" class="sp-prompt-meaning hidden">
+                  <div class="sp-meaning-head">
+                    <span id="sp-meaning-pos" class="pos-tag">adj.</span>
+                    <button type="button" id="sp-meaning-audio" class="audio-mini-btn" aria-label="听发音辅助" title="听发音辅助">
+                      <span class="sound-ripple" aria-hidden="true"></span>
+                      <svg class="audio-speaker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                      </svg>
+                      <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                    </button>
+                  </div>
+                  <p id="sp-meaning-text" class="sp-meaning-text"></p>
+                  <p id="sp-cloze-text" class="sp-cloze-text"></p>
+                </div>
+
+                <!-- 提示按钮区：首尾字母 / 音节提示（Tab 快捷触发） -->
+                <div class="sp-hint-row">
+                  <button type="button" id="sp-hint-edges" class="hint-chip">首尾字母提示</button>
+                  <button type="button" id="sp-hint-syllables" class="hint-chip">音节拆分提示 <kbd class="kbd-hint">Tab</kbd></button>
+                </div>
+                <div id="sp-hint-output" class="sp-hint-output hidden" aria-live="polite"></div>
+
+                <!-- 拼写输入表单 -->
+                <form id="spelling-form" class="spelling-form" novalidate>
+                  <div id="spelling-input-wrap" class="spelling-input-wrap">
+                    <input
+                      id="spelling-input"
+                      type="text"
+                      inputmode="latin"
+                      enterkeyhint="done"
+                      autocomplete="off"
+                      autocorrect="off"
+                      autocapitalize="off"
+                      spellcheck="false"
+                      placeholder="输入英文单词，回车提交"
+                      aria-label="输入英文单词拼写"
+                    />
+                    <button type="submit" id="sp-submit-btn" class="btn btn-primary sp-submit-btn">提交</button>
+                  </div>
+                </form>
+
+                <!-- 逐字母高亮绿/红胶囊比对纠错区 -->
+                <div id="spelling-feedback" class="spelling-feedback hidden" aria-live="polite">
+                  <div id="sp-feedback-banner" class="sp-feedback-banner"></div>
+                  <div class="diff-section">
+                    <div class="diff-label">逐字母胶囊比对</div>
+                    <div id="sp-diff-tiles" class="diff-tiles"></div>
+                  </div>
+                  <div class="sp-answer-card">
+                    <div class="sp-answer-top">
+                      <div>
+                        <span id="sp-answer-word" class="sp-answer-word"></span>
+                        <span id="sp-answer-syllables" class="sp-answer-syllables"></span>
+                      </div>
+                      <button type="button" id="sp-answer-play" class="audio-mini-btn" aria-label="播放标准读音">
+                        <span class="sound-ripple" aria-hidden="true"></span>
+                        <svg class="audio-speaker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                        </svg>
+                        <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                      </button>
+                    </div>
+                    <p id="sp-answer-meaning" class="sp-answer-meaning"></p>
+                  </div>
+                  <div class="sp-feedback-actions">
+                    <button type="button" id="sp-retry-btn" class="btn btn-secondary hidden">重写一遍</button>
+                    <button type="button" id="sp-next-btn" class="btn btn-primary">下一个 (回车)</button>
+                  </div>
+                </div>
               </div>
-              <div class="sp-feedback-actions">
-                <button type="button" id="sp-retry-btn" class="btn btn-secondary hidden">重写一遍</button>
-                <button type="button" id="sp-next-btn" class="btn btn-primary">下一个 (回车)</button>
+            </div>
+
+            <!-- 拼写完成 -->
+            <div id="sp-complete" class="complete-card glass-card hidden">
+              <div class="complete-badge" aria-hidden="true">★</div>
+              <h3>拼写特训完成！</h3>
+              <p id="sp-complete-stats" class="complete-stats tabular-num"></p>
+              <div class="complete-actions">
+                <button type="button" id="sp-retry-wrong" class="btn btn-primary hidden">错词立刻重拼</button>
+                <button type="button" id="sp-restart" class="btn btn-secondary">再练一轮</button>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- 拼写完成 -->
-        <div id="sp-complete" class="complete-card glass-card hidden">
-          <div class="complete-badge" aria-hidden="true">★</div>
-          <h3>拼写特训完成！</h3>
-          <p id="sp-complete-stats" class="complete-stats tabular-num"></p>
-          <div class="complete-actions">
-            <button type="button" id="sp-retry-wrong" class="btn btn-primary hidden">错词立刻重拼</button>
-            <button type="button" id="sp-restart" class="btn btn-secondary">再练一轮</button>
-          </div>
+          <!-- 右侧实时拼写伴学面板（平板横屏 >= 1024px 展示） -->
+          <aside id="sp-side-panel" class="companion-panel glass-card" aria-label="拼写实时统计与本轮错词">
+            <div class="companion-head">
+              <h3>拼写实况</h3>
+              <span id="sp-side-max-combo" class="streak-pill tabular-num">最高连击 ×0</span>
+            </div>
+
+            <div class="companion-progress-wrap">
+              <div class="companion-progress-row">
+                <span>本轮完成度</span>
+                <span id="sp-side-progress-pct" class="tabular-num">0%</span>
+              </div>
+              <div class="progress-track">
+                <div id="sp-side-progress-fill" class="progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="companion-divider"></div>
+
+            <div class="companion-head compact">
+              <span class="detail-label">本轮错词实时列表</span>
+              <span id="sp-side-wrong-count" class="wrong-count-tag tabular-num">0 词</span>
+            </div>
+
+            <div id="sp-session-wrong-list" class="sp-session-wrong-list">
+              <div class="wrong-empty">本轮目前零失误，继续冲击高连击！</div>
+            </div>
+
+            <button type="button" id="sp-side-retry-wrong" class="btn btn-warm btn-sm sp-side-retry-btn hidden">集中重拼本轮错词</button>
+
+            <div class="kbd-legend">
+              <span><kbd>Enter</kbd> 提交/下一题</span>
+              <span><kbd>Tab</kbd> 音节提示</span>
+              <span><kbd>Ctrl</kbd>+<kbd>R</kbd> 重播发音</span>
+            </div>
+          </aside>
         </div>
       </section>
 
       <!-- ==================== 页面 4：复习与错词本 ==================== -->
       <section id="view-review" class="view" aria-label="复习与错词本">
-        <!-- 艾宾浩斯概览卡片 -->
-        <div class="review-overview-card glass-card">
-          <div class="section-header-row">
-            <h2>艾宾浩斯复习调度</h2>
-            <span class="schedule-badge tabular-num">1·2·4·7·15 天</span>
-          </div>
+        <div class="review-layout-grid">
+          <div class="review-left-col">
+            <!-- 艾宾浩斯概览卡片 -->
+            <div class="review-overview-card glass-card">
+              <div class="section-header-row">
+                <h2>艾宾浩斯复习调度</h2>
+                <span class="schedule-badge tabular-num">1·2·4·7·15 天</span>
+              </div>
 
-          <div class="metric-strip">
-            <div class="metric-item">
-              <span id="rv-due-count" class="metric-value accent tabular-num">0</span>
-              <span class="metric-label">今日待复习</span>
+              <div class="metric-strip">
+                <div class="metric-item">
+                  <span id="rv-due-count" class="metric-value accent tabular-num">0</span>
+                  <span class="metric-label">今日待复习</span>
+                </div>
+                <div class="metric-item">
+                  <span id="rv-wrong-count" class="metric-value danger tabular-num">0</span>
+                  <span class="metric-label">错词本</span>
+                </div>
+                <div class="metric-item">
+                  <span id="rv-mastered-count" class="metric-value tabular-num">0</span>
+                  <span class="metric-label">累计掌握</span>
+                </div>
+              </div>
+
+              <div class="ebbinghaus-bars" id="rv-stage-bars" aria-label="记忆阶段分布"></div>
+
+              <div class="review-cta-row">
+                <button type="button" id="rv-start-due-fc" class="btn btn-primary">闪卡复习待学词</button>
+                <button type="button" id="rv-start-due-sp" class="btn btn-secondary">听写复习待学词</button>
+              </div>
             </div>
-            <div class="metric-item">
-              <span id="rv-wrong-count" class="metric-value danger tabular-num">0</span>
-              <span class="metric-label">错词本</span>
-            </div>
-            <div class="metric-item">
-              <span id="rv-mastered-count" class="metric-value tabular-num">0</span>
-              <span class="metric-label">累计掌握</span>
-            </div>
-          </div>
 
-          <div class="ebbinghaus-bars" id="rv-stage-bars" aria-label="记忆阶段分布"></div>
-
-          <div class="review-cta-row">
-            <button type="button" id="rv-start-due-fc" class="btn btn-primary">闪卡复习待学词</button>
-            <button type="button" id="rv-start-due-sp" class="btn btn-secondary">听写复习待学词</button>
-          </div>
-        </div>
-
-        <!-- 错词本区块 -->
-        <div class="panel-card glass-card">
-          <div class="section-header-row">
-            <div>
-              <h3>错词本</h3>
-              <p class="section-sub">闪卡选“不认识”或拼写出错的词会自动收录</p>
-            </div>
-            <button type="button" id="rv-spell-wrong" class="btn btn-warm btn-sm">错词集中重拼</button>
-          </div>
-
-          <div id="wrong-word-list" class="wrong-word-list"></div>
-        </div>
-
-        <!-- 数据备份：JSON 导出 / 导入 -->
-        <div class="panel-card glass-card">
-          <div class="section-header-row">
-            <div>
-              <h3>学习进度备份</h3>
-              <p class="section-sub">本地 localStorage 持久化，支持跨设备 JSON 迁移</p>
+            <!-- 数据备份：JSON 导出 / 导入 -->
+            <div class="panel-card glass-card">
+              <div class="section-header-row">
+                <div>
+                  <h3>学习进度备份</h3>
+                  <p class="section-sub">本地 localStorage 持久化，支持跨设备 JSON 迁移</p>
+                </div>
+              </div>
+              <div class="backup-actions">
+                <button type="button" id="btn-export-json" class="btn btn-secondary">导出进度 JSON</button>
+                <button type="button" id="btn-import-json" class="btn btn-secondary">导入进度 JSON</button>
+                <input type="file" id="import-json-input" accept=".json,application/json" class="hidden" />
+              </div>
+              <div class="reset-row">
+                <button type="button" id="btn-reset-progress" class="link-danger-btn">清空全部本地学习记录</button>
+              </div>
             </div>
           </div>
-          <div class="backup-actions">
-            <button type="button" id="btn-export-json" class="btn btn-secondary">导出进度 JSON</button>
-            <button type="button" id="btn-import-json" class="btn btn-secondary">导入进度 JSON</button>
-            <input type="file" id="import-json-input" accept=".json,application/json" class="hidden" />
-          </div>
-          <div class="reset-row">
-            <button type="button" id="btn-reset-progress" class="link-danger-btn">清空全部本地学习记录</button>
+
+          <!-- 错词本区块 -->
+          <div class="panel-card glass-card review-wrong-col">
+            <div class="section-header-row">
+              <div>
+                <h3>错词本</h3>
+                <p class="section-sub">闪卡选“不认识”或拼写出错的词会自动收录</p>
+              </div>
+              <button type="button" id="rv-spell-wrong" class="btn btn-warm btn-sm">错词集中重拼</button>
+            </div>
+
+            <div id="wrong-word-list" class="wrong-word-list"></div>
           </div>
         </div>
       </section>
@@ -530,39 +681,58 @@
       </div>
     </aside>
 
-    <!-- 底部悬浮毛玻璃胶囊导航栏 (Floating Dock) -->
+    <!-- 自适应导航：手机底部悬浮毛玻璃胶囊 Dock / 平板 (>=768px) 左侧悬浮毛玻璃侧边栏 -->
     <nav class="bottom-nav floating-dock" aria-label="主导航">
-      <button type="button" class="nav-tab active" data-tab="books" id="tab-books">
-        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
-        </svg>
-        <span>选书</span>
-      </button>
-      <button type="button" class="nav-tab" data-tab="flashcard" id="tab-flashcard">
-        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect width="18" height="14" x="3" y="5" rx="2"/>
-          <path d="M7 9h10M7 13h6"/>
-        </svg>
-        <span>闪卡</span>
-      </button>
-      <button type="button" class="nav-tab" data-tab="spelling" id="tab-spelling">
-        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 20h9"/>
-          <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
-        </svg>
-        <span>拼写</span>
-      </button>
-      <button type="button" class="nav-tab" data-tab="review" id="tab-review">
-        <span class="nav-icon-wrap">
-          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-            <path d="M3 3v5h5"/>
-            <path d="M12 7v5l4 2"/>
+      <div class="rail-brand" aria-hidden="true">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+            <path d="M8 7h8M8 11h6"/>
           </svg>
-          <span id="nav-review-badge" class="nav-badge tabular-num hidden">0</span>
         </span>
-        <span>复习</span>
-      </button>
+        <div class="rail-brand-text">
+          <strong>外研词伴</strong>
+          <span>2019 新版全 7 册</span>
+        </div>
+      </div>
+
+      <div class="nav-items">
+        <button type="button" class="nav-tab active" data-tab="books" id="tab-books">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+          </svg>
+          <span>选书</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="flashcard" id="tab-flashcard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="14" x="3" y="5" rx="2"/>
+            <path d="M7 9h10M7 13h6"/>
+          </svg>
+          <span>闪卡</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="spelling" id="tab-spelling">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+          </svg>
+          <span>拼写</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="review" id="tab-review">
+          <span class="nav-icon-wrap">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+              <path d="M12 7v5l4 2"/>
+            </svg>
+            <span id="nav-review-badge" class="nav-badge tabular-num hidden">0</span>
+          </span>
+          <span>复习</span>
+        </button>
+      </div>
+
+      <div class="rail-footer" aria-hidden="true">
+        <span class="rail-tip">支持外接键盘快捷键</span>
+      </div>
     </nav>
   </div>
 

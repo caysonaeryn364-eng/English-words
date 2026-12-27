@@ -72,6 +72,7 @@
       index: 0,
       flipped: false,
       onlyKey: false,
+      sideAlwaysReveal: false,
       stats: { good: 0, hard: 0, again: 0 },
     },
 
@@ -128,7 +129,7 @@
     dailyThermalTrack: $('daily-thermal-track'),
     dailyThermalFill: $('daily-thermal-fill'),
 
-    // 选书/选单元
+    // 选书/选单元 + 平板横屏 Master-Detail 右侧面板
     shelfTotalStat: $('shelf-total-stat'),
     bookSelector: $('book-selector'),
     bookHeroTag: $('book-hero-tag'),
@@ -139,8 +140,18 @@
     bookMasteredRatio: $('book-mastered-ratio'),
     bookProgressFill: $('book-progress-fill'),
     unitList: $('unit-list'),
+    unitDetailPanel: $('unit-detail-panel'),
+    udUnitBadge: $('ud-unit-badge'),
+    udCnTitle: $('ud-cn-title'),
+    udEnTitle: $('ud-en-title'),
+    udProgressPill: $('ud-progress-pill'),
+    udStartFc: $('ud-start-fc'),
+    udStartSp: $('ud-start-sp'),
+    udStartEar: $('ud-start-ear'),
+    udKeyCount: $('ud-key-count'),
+    udWordList: $('ud-word-list'),
 
-    // 闪卡
+    // 闪卡 + 平板横屏右侧伴学面板
     fcContextBadge: $('fc-context-badge'),
     fcCounter: $('fc-counter'),
     fcFilterKey: $('fc-filter-key'),
@@ -177,8 +188,24 @@
     fcCompleteStats: $('fc-complete-stats'),
     fcToSpelling: $('fc-to-spelling'),
     fcRestart: $('fc-restart'),
+    fcSideRevealToggle: $('fc-side-reveal-toggle'),
+    fcSideGood: $('fc-side-good'),
+    fcSideHard: $('fc-side-hard'),
+    fcSideAgain: $('fc-side-again'),
+    fcSideProgressLabel: $('fc-side-progress-label'),
+    fcSideProgressPct: $('fc-side-progress-pct'),
+    fcSideProgressFill: $('fc-side-progress-fill'),
+    fcSideSyllables: $('fc-side-syllables'),
+    fcSideAnswerWrap: $('fc-side-answer-wrap'),
+    fcSidePos: $('fc-side-pos'),
+    fcSideMeaning: $('fc-side-meaning'),
+    fcSideCollocations: $('fc-side-collocations'),
+    fcSidePlaySentence: $('fc-side-play-sentence'),
+    fcSideExample: $('fc-side-example'),
+    fcSideExampleCn: $('fc-side-example-cn'),
+    fcSideMnemonic: $('fc-side-mnemonic'),
 
-    // 拼写
+    // 拼写 + 平板横屏右侧伴学面板
     spContextBadge: $('sp-context-badge'),
     spCounter: $('sp-counter'),
     spComboBadge: $('sp-combo-badge'),
@@ -222,6 +249,12 @@
     spCompleteStats: $('sp-complete-stats'),
     spRetryWrong: $('sp-retry-wrong'),
     spRestart: $('sp-restart'),
+    spSideMaxCombo: $('sp-side-max-combo'),
+    spSideProgressPct: $('sp-side-progress-pct'),
+    spSideProgressFill: $('sp-side-progress-fill'),
+    spSideWrongCount: $('sp-side-wrong-count'),
+    spSessionWrongList: $('sp-session-wrong-list'),
+    spSideRetryWrong: $('sp-side-retry-wrong'),
 
     // 复习与错词本
     rvDueCount: $('rv-due-count'),
@@ -1031,9 +1064,10 @@
         const mastered = words.filter((w) => isWordMastered(w.id)).length;
         const pct = count > 0 ? Math.round((mastered / count) * 100) : 0;
         const isEarHere = state.ear.active && state.ear.bookId === bookMeta.id && state.ear.unit === u.unit;
+        const isSelected = state.selectedUnit === u.unit;
 
         return `
-          <article class="unit-card ${count === 0 ? 'is-empty' : ''} ${isEarHere ? 'is-playing' : ''}">
+          <article class="unit-card ${count === 0 ? 'is-empty' : ''} ${isEarHere ? 'is-playing' : ''} ${isSelected ? 'is-selected' : ''}" data-select-unit="${u.unit}" data-select-book="${escapeHtml(bookMeta.id)}">
             <div class="unit-card-head">
               <div>
                 <div class="unit-label-row">
@@ -1064,6 +1098,70 @@
               </button>
             </div>
           </article>
+        `;
+      })
+      .join('');
+
+    renderUnitDetailPanel();
+  }
+
+  function renderUnitDetailPanel() {
+    if (!dom.unitDetailPanel) return;
+    const bookMeta = getBookMeta(state.selectedBookId);
+    if (!bookMeta) return;
+
+    const unitNum = Math.min(6, Math.max(1, Number(state.selectedUnit) || 1));
+    const unitMeta = bookMeta.units.find((u) => u.unit === unitNum) || bookMeta.units[0];
+    const words = getUnitWords(bookMeta.id, unitMeta.unit);
+    const mastered = words.filter((w) => isWordMastered(w.id)).length;
+    const keyCount = words.filter((w) => w.isKey).length;
+    const isEarHere = state.ear.active && state.ear.bookId === bookMeta.id && state.ear.unit === unitMeta.unit;
+
+    dom.udUnitBadge.textContent = `${bookMeta.shortTitle} · Unit ${unitMeta.unit}`;
+    dom.udCnTitle.textContent = unitMeta.titleCn || '';
+    dom.udEnTitle.textContent = unitMeta.title;
+    dom.udProgressPill.textContent = `掌握 ${mastered}/${words.length}`;
+    dom.udKeyCount.textContent = `高频重点 ${keyCount} 词`;
+
+    dom.udStartFc.disabled = words.length === 0;
+    dom.udStartSp.disabled = words.length === 0;
+    dom.udStartEar.disabled = words.length === 0;
+    dom.udStartEar.textContent = isEarHere ? '● 连播中' : '🎧 磨耳朵';
+
+    if (!words.length) {
+      dom.udWordList.innerHTML = '<div class="wrong-empty">该单元词库正在加载或尚未录入。</div>';
+      return;
+    }
+
+    dom.udWordList.innerHTML = words
+      .map((w) => {
+        const rec = getWordRecord(w.id);
+        let statusTag = '';
+        if (rec?.inWrongBook) {
+          statusTag = '<span class="ud-status-dot wrong">错词</span>';
+        } else if (isWordMastered(w.id)) {
+          statusTag = '<span class="ud-status-dot mastered">已掌握</span>';
+        } else if (w.isKey) {
+          statusTag = '<span class="ud-status-dot key">★ 重点</span>';
+        }
+
+        return `
+          <div class="ud-word-row">
+            <div class="ud-word-main">
+              <div class="ud-word-line1">
+                <span class="ud-word-en">${escapeHtml(w.word)}</span>
+                <span class="ud-word-syl">${escapeHtml(w.syllables)}</span>
+                <span class="ud-word-phon">${escapeHtml(getPhonetic(w))}</span>
+                ${statusTag}
+              </div>
+              <p class="ud-word-cn">${escapeHtml(w.pos)} ${escapeHtml(w.meaning)}</p>
+            </div>
+            <button type="button" class="audio-mini-btn" data-ud-play="${escapeHtml(w.word)}" aria-label="试听 ${escapeHtml(w.word)}">
+              <span class="sound-ripple" aria-hidden="true"></span>
+              <svg class="audio-speaker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            </button>
+          </div>
         `;
       })
       .join('');
@@ -1108,6 +1206,44 @@
     state.flashcard.stats = { good: 0, hard: 0, again: 0 };
   }
 
+  function renderFlashcardSidePanel() {
+    if (!dom.fcSideGood) return;
+    const fc = state.flashcard;
+    const total = fc.queue.length;
+    const done = Math.min(fc.index, total);
+    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+    dom.fcSideGood.textContent = String(fc.stats.good);
+    dom.fcSideHard.textContent = String(fc.stats.hard);
+    dom.fcSideAgain.textContent = String(fc.stats.again);
+    dom.fcSideProgressLabel.textContent = `本轮进度 (${done}/${total})`;
+    dom.fcSideProgressPct.textContent = `${pct}%`;
+    dom.fcSideProgressFill.style.width = `${pct}%`;
+
+    dom.fcSideRevealToggle.classList.toggle('active', fc.sideAlwaysReveal);
+    dom.fcSideRevealToggle.setAttribute('aria-pressed', String(fc.sideAlwaysReveal));
+
+    const item = fc.queue[fc.index];
+    if (!item) {
+      dom.fcSideSyllables.innerHTML = '';
+      dom.fcSideAnswerWrap.classList.remove('revealed');
+      return;
+    }
+
+    dom.fcSideSyllables.innerHTML = renderSyllableCapsules(item.syllables);
+    dom.fcSidePos.textContent = item.pos;
+    dom.fcSideMeaning.textContent = item.meaning;
+    dom.fcSideCollocations.innerHTML = (item.collocations || [])
+      .map((c) => `<li>${escapeHtml(c)}</li>`)
+      .join('');
+    dom.fcSideExample.textContent = item.example;
+    dom.fcSideExampleCn.textContent = item.exampleCn;
+    dom.fcSideMnemonic.textContent = item.mnemonic;
+
+    const shouldReveal = fc.flipped || fc.sideAlwaysReveal;
+    dom.fcSideAnswerWrap.classList.toggle('revealed', shouldReveal);
+  }
+
   function renderFlashcard() {
     const fc = state.flashcard;
     dom.fcContextBadge.textContent = fc.label;
@@ -1122,6 +1258,7 @@
       dom.fcEmptyDesc.textContent = fc.onlyKey
         ? '点击右上角「仅重点」可切换回全部词汇。'
         : '请前往「选书单元」选择教材单元开始学习。';
+      renderFlashcardSidePanel();
       return;
     }
 
@@ -1133,7 +1270,8 @@
       dom.fcStage.classList.add('hidden');
       dom.fcComplete.classList.remove('hidden');
       const { good, hard, again } = fc.stats;
-      dom.fcCompleteStats.textContent = `本轮共完成 ${fc.queue.length} 词：认识 ${good} 词 · 模糊 ${hard} 词 · 不认识 ${again} 词。`;
+      dom.fcCompleteStats.textContent = `本轮共完成 ${fc.queue.length} 词：秒杀 ${good} 词 · 模糊 ${hard} 词 · 不认识 ${again} 词。`;
+      renderFlashcardSidePanel();
       launchCelebrationParticles(dom.fcComplete);
       return;
     }
@@ -1184,6 +1322,8 @@
 
     const nextDays = getNextGoodDays(item.id);
     dom.fcNextInterval.textContent = `${nextDays} 天后复习`;
+
+    renderFlashcardSidePanel();
 
     if (state.settings.autoPlay && !fc.flipped && !state.ear.playing && state.activeTab === 'flashcard') {
       triggerFlashcardWordAudio(item.word);
@@ -1327,6 +1467,53 @@
     return { ok: false, isVariant: false };
   }
 
+  function renderSpellingSidePanel() {
+    if (!dom.spSideMaxCombo) return;
+    const sp = state.spelling;
+    const total = sp.queue.length;
+    const done = Math.min(sp.index + (sp.checked ? 1 : 0), total);
+    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+    dom.spSideMaxCombo.textContent = `最高连击 ×${sp.maxCombo}`;
+    dom.spSideProgressPct.textContent = `${pct}%`;
+    dom.spSideProgressFill.style.width = `${pct}%`;
+    dom.spSideWrongCount.textContent = `${sp.wrongInSession.length} 词`;
+    dom.spSideRetryWrong.classList.toggle('hidden', sp.wrongInSession.length === 0);
+
+    if (sp.wrongInSession.length === 0) {
+      dom.spSessionWrongList.innerHTML = '<div class="wrong-empty">本轮目前零失误，继续冲击高连击！</div>';
+      return;
+    }
+
+    dom.spSessionWrongList.innerHTML = sp.wrongInSession
+      .map(
+        (w) => `
+        <div class="sp-side-wrong-item">
+          <div>
+            <div class="sp-side-wrong-word">${escapeHtml(w.word)}</div>
+            <div class="sp-side-wrong-cn">${escapeHtml(w.pos)} ${escapeHtml(w.meaning)}</div>
+          </div>
+          <button type="button" class="audio-mini-btn" data-sp-side-play="${escapeHtml(w.word)}" aria-label="重播 ${escapeHtml(w.word)}">
+            <span class="sound-ripple" aria-hidden="true"></span>
+            <svg class="audio-speaker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+        </div>
+      `
+      )
+      .join('');
+  }
+
+  function triggerSpellingSyllableHint() {
+    const item = state.spelling.queue[state.spelling.index];
+    if (!item) return;
+    state.spelling.hintType = 'syllables';
+    dom.spHintSyllables.classList.add('active');
+    dom.spHintEdges.classList.remove('active');
+    dom.spHintOutput.textContent = buildSyllableHint(item);
+    dom.spHintOutput.classList.remove('hidden');
+  }
+
   function renderSpelling() {
     const sp = state.spelling;
     dom.spContextBadge.textContent = sp.label;
@@ -1350,6 +1537,7 @@
       dom.spStage.classList.add('hidden');
       dom.spComplete.classList.add('hidden');
       dom.spEmpty.classList.remove('hidden');
+      renderSpellingSidePanel();
       return;
     }
 
@@ -1363,6 +1551,7 @@
       const acc = sp.totalAttempts > 0 ? Math.round((sp.correctAttempts / sp.totalAttempts) * 100) : 100;
       dom.spCompleteStats.textContent = `共完成 ${sp.queue.length} 词，正确率 ${acc}%，最高连击 ×${sp.maxCombo}，本轮错词 ${sp.wrongInSession.length} 个。`;
       dom.spRetryWrong.classList.toggle('hidden', sp.wrongInSession.length === 0);
+      renderSpellingSidePanel();
       launchCelebrationParticles(dom.spComplete);
       return;
     }
@@ -1402,6 +1591,8 @@
     dom.spellingInput.readOnly = false;
     dom.spSubmitBtn.textContent = '提交';
     dom.spellingFeedback.classList.add('hidden');
+
+    renderSpellingSidePanel();
 
     if (state.activeTab === 'spelling' && !state.ear.playing && (isListen || state.settings.autoPlay)) {
       pulseButton(dom.spPlayAudio, playWordAudio(item.word, state.settings.accent));
@@ -1487,6 +1678,8 @@
     dom.spAnswerSyllables.textContent = `${item.syllables}  ${getPhonetic(item)}`;
     dom.spAnswerMeaning.textContent = `${item.pos} ${item.meaning}`;
     dom.spellingFeedback.classList.remove('hidden');
+    renderSpellingSidePanel();
+
     requestAnimationFrame(() => {
       dom.spNextBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
@@ -1742,6 +1935,42 @@
     renderUnitsView();
   }
 
+  // ==================== 软键盘可视区自适应保护（平板横屏与手机） ====================
+  function setupVisualViewportKeyboardGuard() {
+    const vv = window.visualViewport;
+    if (!vv) return;
+
+    const updateInset = () => {
+      const kbHeight = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+      const isOpen = kbHeight > 120;
+      document.documentElement.style.setProperty('--kb-inset', `${isOpen ? kbHeight : 0}px`);
+      document.body.classList.toggle('keyboard-open', isOpen);
+
+      if (isOpen && state.activeTab === 'spelling') {
+        requestAnimationFrame(() => {
+          const target = state.spelling.checked ? dom.spellingFeedback : dom.spellingInputWrap;
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
+    };
+
+    vv.addEventListener('resize', updateInset, { passive: true });
+    vv.addEventListener('scroll', updateInset, { passive: true });
+  }
+
+  function flipCurrentFlashcard() {
+    state.flashcard.flipped = !state.flashcard.flipped;
+    dom.flashcard.classList.toggle('flipped', state.flashcard.flipped);
+    renderFlashcardSidePanel();
+  }
+
+  function replayCurrentSpellingAudio() {
+    const item = state.spelling.queue[state.spelling.index];
+    if (!item) return;
+    const btn = state.spelling.mode === 'listen' ? dom.spPlayAudio : dom.spMeaningAudio;
+    pulseButton(btn, playWordAudio(item.word, state.settings.accent));
+  }
+
   // ==================== 事件绑定 ====================
   function bindEvents() {
     // 顶部口音切换
@@ -1753,6 +1982,7 @@
         saveSettings();
         applyHeaderControls();
         showToast(nextAccent === 'uk' ? '已切换为英式发音 (UK)' : '已切换为美式发音 (US)');
+        if (state.activeTab === 'books') renderUnitDetailPanel();
         if (state.activeTab === 'flashcard') renderFlashcard();
         if (state.activeTab === 'review') renderReviewView();
       });
@@ -1774,7 +2004,7 @@
       showToast(state.settings.theme === 'dark' ? '已切换深空星云模式' : '已切换浅色极光模式');
     });
 
-    // 底部悬浮胶囊 Dock 导航
+    // 底部悬浮胶囊 Dock / 平板左侧导航栏
     document.querySelectorAll('.nav-tab').forEach((btn) => {
       btn.addEventListener('click', () => {
         switchTab(btn.dataset.tab);
@@ -1788,49 +2018,92 @@
       selectBook(btn.dataset.book);
     });
 
-    // 单元操作按钮（事件委托）
+    // 单元列表：按钮启动学习 或 点击单元卡在平板横屏右侧预览词表
     dom.unitList.addEventListener('click', (e) => {
       const btn = e.target.closest('.unit-btn');
-      if (!btn || btn.disabled) return;
+      if (btn) {
+        if (btn.disabled) return;
+        const bookId = btn.dataset.book;
+        const unitNum = Number(btn.dataset.unit);
+        const action = btn.dataset.action;
+        const bookMeta = getBookMeta(bookId);
+        const words = getUnitWords(bookId, unitNum);
+        if (!words.length) return;
 
-      const bookId = btn.dataset.book;
-      const unitNum = Number(btn.dataset.unit);
-      const action = btn.dataset.action;
-      const bookMeta = getBookMeta(bookId);
-      const words = getUnitWords(bookId, unitNum);
-      if (!words.length) return;
+        const label = `${bookMeta?.shortTitle || bookId} · Unit ${unitNum}`;
+        state.selectedUnit = unitNum;
+        state.settings.lastBook = bookId;
+        state.settings.lastUnit = unitNum;
+        saveSettings();
 
-      const label = `${bookMeta?.shortTitle || bookId} · Unit ${unitNum}`;
-      state.selectedUnit = unitNum;
-      state.settings.lastBook = bookId;
-      state.settings.lastUnit = unitNum;
-      saveSettings();
+        if (action === 'fc') {
+          startFlashcardSession(words, label, 'unit');
+        } else if (action === 'sp') {
+          startSpellingSession(words, label, 'unit');
+        } else if (action === 'ear') {
+          if (state.ear.active && state.ear.bookId === bookId && state.ear.unit === unitNum) {
+            toggleEarPlayPause();
+          } else {
+            startEarPlayer(bookId, unitNum, words, label);
+          }
+        }
+        return;
+      }
 
-      if (action === 'fc') {
-        startFlashcardSession(words, label, 'unit');
-      } else if (action === 'sp') {
-        startSpellingSession(words, label, 'unit');
-      } else if (action === 'ear') {
-        if (state.ear.active && state.ear.bookId === bookId && state.ear.unit === unitNum) {
-          toggleEarPlayPause();
-        } else {
-          startEarPlayer(bookId, unitNum, words, label);
+      const card = e.target.closest('.unit-card[data-select-unit]');
+      if (card) {
+        const unitNum = Number(card.dataset.selectUnit);
+        if (unitNum && unitNum !== state.selectedUnit) {
+          state.selectedUnit = unitNum;
+          state.settings.lastUnit = unitNum;
+          saveSettings();
+          renderUnitsView();
         }
       }
     });
 
+    // 平板横屏 Master-Detail 右侧面板操作
+    if (dom.unitDetailPanel) {
+      const launchCurrentDetailUnit = (mode) => {
+        const bookId = state.selectedBookId;
+        const unitNum = Math.min(6, Math.max(1, Number(state.selectedUnit) || 1));
+        const bookMeta = getBookMeta(bookId);
+        const words = getUnitWords(bookId, unitNum);
+        if (!words.length) return;
+        const label = `${bookMeta?.shortTitle || bookId} · Unit ${unitNum}`;
+        if (mode === 'fc') startFlashcardSession(words, label, 'unit');
+        else if (mode === 'sp') startSpellingSession(words, label, 'unit');
+        else if (mode === 'ear') {
+          if (state.ear.active && state.ear.bookId === bookId && state.ear.unit === unitNum) {
+            toggleEarPlayPause();
+          } else {
+            startEarPlayer(bookId, unitNum, words, label);
+          }
+        }
+      };
+
+      dom.udStartFc.addEventListener('click', () => launchCurrentDetailUnit('fc'));
+      dom.udStartSp.addEventListener('click', () => launchCurrentDetailUnit('sp'));
+      dom.udStartEar.addEventListener('click', () => launchCurrentDetailUnit('ear'));
+
+      dom.udWordList.addEventListener('click', (e) => {
+        const playBtn = e.target.closest('[data-ud-play]');
+        if (playBtn) {
+          pulseButton(playBtn, playWordAudio(playBtn.dataset.udPlay, state.settings.accent));
+        }
+      });
+    }
+
     // 闪卡 3D 翻面与发音
     dom.flashcard.addEventListener('click', (e) => {
       if (e.target.closest('button')) return;
-      state.flashcard.flipped = !state.flashcard.flipped;
-      dom.flashcard.classList.toggle('flipped', state.flashcard.flipped);
+      flipCurrentFlashcard();
     });
 
     dom.flashcard.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        state.flashcard.flipped = !state.flashcard.flipped;
-        dom.flashcard.classList.toggle('flipped', state.flashcard.flipped);
+        flipCurrentFlashcard();
       }
     });
 
@@ -1860,6 +2133,20 @@
       const item = state.flashcard.queue[state.flashcard.index];
       if (item) pulseButton(dom.fcPlaySentence, playSentenceAudio(item.example, state.settings.accent));
     });
+
+    if (dom.fcSideRevealToggle) {
+      dom.fcSideRevealToggle.addEventListener('click', () => {
+        state.flashcard.sideAlwaysReveal = !state.flashcard.sideAlwaysReveal;
+        renderFlashcardSidePanel();
+      });
+    }
+
+    if (dom.fcSidePlaySentence) {
+      dom.fcSidePlaySentence.addEventListener('click', () => {
+        const item = state.flashcard.queue[state.flashcard.index];
+        if (item) pulseButton(dom.fcSidePlaySentence, playSentenceAudio(item.example, state.settings.accent));
+      });
+    }
 
     dom.fcRatingBar.addEventListener('click', (e) => {
       const btn = e.target.closest('.rate-btn');
@@ -1930,14 +2217,12 @@
       dom.spHintOutput.classList.remove('hidden');
     });
 
-    dom.spHintSyllables.addEventListener('click', () => {
-      const item = state.spelling.queue[state.spelling.index];
-      if (!item) return;
-      state.spelling.hintType = 'syllables';
-      dom.spHintSyllables.classList.add('active');
-      dom.spHintEdges.classList.remove('active');
-      dom.spHintOutput.textContent = buildSyllableHint(item);
-      dom.spHintOutput.classList.remove('hidden');
+    dom.spHintSyllables.addEventListener('click', triggerSpellingSyllableHint);
+
+    dom.spellingInput.addEventListener('focus', () => {
+      setTimeout(() => {
+        dom.spellingInputWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 220);
     });
 
     dom.spellingForm.addEventListener('submit', (e) => {
@@ -1957,6 +2242,22 @@
       if (!state.spelling.wrongInSession.length) return;
       startSpellingSession(state.spelling.wrongInSession, '本轮错词重拼', 'wrong');
     });
+
+    if (dom.spSessionWrongList) {
+      dom.spSessionWrongList.addEventListener('click', (e) => {
+        const playBtn = e.target.closest('[data-sp-side-play]');
+        if (playBtn) {
+          pulseButton(playBtn, playWordAudio(playBtn.dataset.spSidePlay, state.settings.accent));
+        }
+      });
+    }
+
+    if (dom.spSideRetryWrong) {
+      dom.spSideRetryWrong.addEventListener('click', () => {
+        if (!state.spelling.wrongInSession.length) return;
+        startSpellingSession(state.spelling.wrongInSession, '本轮错词重拼', 'wrong');
+      });
+    }
 
     // 复习与错词本交互
     dom.rvStartDueFc.addEventListener('click', () => {
@@ -2042,28 +2343,61 @@
       renderEarPlayer();
     });
 
-    // 桌面快捷键支持
+    // 外接键盘快捷键支持（适配平板键盘保护套与桌面端）
     document.addEventListener('keydown', (e) => {
+      const keyLower = e.key.toLowerCase();
       const tag = document.activeElement?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA') {
-        if (state.activeTab === 'spelling' && state.spelling.checked && e.key === 'Enter') {
+      const inInput = tag === 'INPUT' || tag === 'TEXTAREA';
+
+      // 拼写模式快捷键：Enter 提交/下一题、Tab 音节提示、Ctrl+R 重播发音
+      if (state.activeTab === 'spelling' && state.spelling.index < state.spelling.queue.length) {
+        if (e.ctrlKey && !e.metaKey && keyLower === 'r') {
           e.preventDefault();
-          advanceSpelling();
+          replayCurrentSpellingAudio();
+          return;
         }
-        return;
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          triggerSpellingSyllableHint();
+          return;
+        }
+        if (e.key === 'Enter') {
+          if (e.repeat) return;
+          if (state.spelling.checked) {
+            e.preventDefault();
+            e.stopPropagation();
+            advanceSpelling();
+            return;
+          }
+          if (inInput) {
+            // 交给 form submit 处理，避免重复触发
+            return;
+          }
+          e.preventDefault();
+          submitSpellingCheck();
+          return;
+        }
+        if (inInput) return;
       }
+
+      if (inInput) return;
+
+      // 闪卡模式快捷键：Space 翻卡、R 重播发音、1/2/3 对应不认识/模糊/秒杀
       if (state.activeTab === 'flashcard' && state.flashcard.index < state.flashcard.queue.length) {
         if (e.key === ' ') {
           e.preventDefault();
-          state.flashcard.flipped = !state.flashcard.flipped;
-          dom.flashcard.classList.toggle('flipped', state.flashcard.flipped);
+          flipCurrentFlashcard();
         } else if (e.key === '1') {
+          e.preventDefault();
           handleFlashcardRate('again');
         } else if (e.key === '2') {
+          e.preventDefault();
           handleFlashcardRate('hard');
         } else if (e.key === '3') {
+          e.preventDefault();
           handleFlashcardRate('good');
-        } else if (e.key.toLowerCase() === 'r') {
+        } else if (keyLower === 'r' && !e.ctrlKey && !e.metaKey) {
+          e.preventDefault();
           const item = state.flashcard.queue[state.flashcard.index];
           if (item) triggerFlashcardWordAudio(item.word);
         }
@@ -2078,6 +2412,7 @@
     applyHeaderControls();
     renderDailyCheckin();
     resizeConfettiCanvas();
+    setupVisualViewportKeyboardGuard();
     bindEvents();
 
     try {
