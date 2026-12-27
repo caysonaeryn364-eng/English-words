@@ -1,6 +1,6 @@
 /**
  * 外研词伴 · 山东外研社 2019 新版高中英语背词网站
- * 纯静态分片加载 + 双引擎语音 + 闪卡记忆 + 拼写特训 + 艾宾浩斯复习调度
+ * 纯静态分片加载 + 双引擎语音 + 精装书封 + 3D闪卡 + 星光连击拼写 + 艾宾浩斯复习调度
  */
 
 (() => {
@@ -9,9 +9,13 @@
   // ==================== 常量与配置 ====================
   const STORAGE_PROGRESS_KEY = 'fltrp_vocab_progress_v1';
   const STORAGE_SETTINGS_KEY = 'fltrp_vocab_settings_v1';
+  const STORAGE_CHECKIN_KEY = 'fltrp_vocab_checkin_v1';
+  const DAILY_GOAL = 20;
   const EBBINGHAUS_INTERVALS = [1, 2, 4, 7, 15]; // 天数间隔
   const DAY_MS = 24 * 60 * 60 * 1000;
   const YOUDAO_TIMEOUT_MS = 3500;
+  const COVER_RING_CIRC = 2 * Math.PI * 15; // r=15 -> 94.25
+  const HERO_RING_CIRC = 2 * Math.PI * 26;  // r=26 -> 163.36
 
   // 英美拼写等价白名单（教材用英式拼写时友好兼容美式拼写）
   const SPELLING_VARIANTS = {
@@ -49,6 +53,13 @@
       lastUnit: 1,
     },
 
+    // 今日打卡热力统计
+    checkin: {
+      lastDate: '',
+      todayCount: 0,
+      streak: 1,
+    },
+
     // { [wordId]: { book, unit, stage, nextReviewAt, lastReviewedAt, correctCount, wrongCount, inWrongBook } }
     progress: {},
 
@@ -76,6 +87,8 @@
       hintType: null, // null | 'edges' | 'syllables'
       totalAttempts: 0,
       correctAttempts: 0,
+      combo: 0,
+      maxCombo: 0,
       wrongInSession: [],
     },
 
@@ -98,6 +111,7 @@
   const $ = (id) => document.getElementById(id);
 
   const dom = {
+    confettiCanvas: $('confetti-canvas'),
     appMain: $('app-main'),
     accentUk: $('accent-uk'),
     accentUs: $('accent-us'),
@@ -107,10 +121,21 @@
     themeIconMoon: $('theme-icon-moon'),
     toast: $('toast'),
 
+    // 今日打卡热力条
+    dailyCheckinBar: $('daily-checkin-bar'),
+    dailyCountText: $('daily-count-text'),
+    dailyStreakPill: $('daily-streak-pill'),
+    dailyThermalTrack: $('daily-thermal-track'),
+    dailyThermalFill: $('daily-thermal-fill'),
+
     // 选书/选单元
+    shelfTotalStat: $('shelf-total-stat'),
     bookSelector: $('book-selector'),
+    bookHeroTag: $('book-hero-tag'),
     booksHeading: $('books-heading'),
     bookHeroSub: $('book-hero-sub'),
+    bookHeroRingFill: $('book-hero-ring-fill'),
+    bookMasteredPct: $('book-mastered-pct'),
     bookMasteredRatio: $('book-mastered-ratio'),
     bookProgressFill: $('book-progress-fill'),
     unitList: $('unit-list'),
@@ -156,6 +181,8 @@
     // 拼写
     spContextBadge: $('sp-context-badge'),
     spCounter: $('sp-counter'),
+    spComboBadge: $('sp-combo-badge'),
+    spComboText: $('sp-combo-text'),
     spAccuracy: $('sp-accuracy'),
     spModeListen: $('sp-mode-listen'),
     spModeMeaning: $('sp-mode-meaning'),
@@ -179,6 +206,7 @@
     spHintSyllables: $('sp-hint-syllables'),
     spHintOutput: $('sp-hint-output'),
     spellingForm: $('spelling-form'),
+    spellingInputWrap: $('spelling-input-wrap'),
     spellingInput: $('spelling-input'),
     spSubmitBtn: $('sp-submit-btn'),
     spellingFeedback: $('spelling-feedback'),
@@ -229,6 +257,132 @@
     navReviewBadge: $('nav-review-badge'),
   };
 
+  // ==================== 零依赖轻量级星光/彩带粒子系统 (60fps Canvas) ====================
+  const confettiState = {
+    particles: [],
+    rafId: null,
+  };
+
+  function resizeConfettiCanvas() {
+    const canvas = dom.confettiCanvas;
+    if (!canvas) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    const ctx = canvas.getContext('2d');
+    if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function drawStar(ctx, size) {
+    ctx.beginPath();
+    for (let i = 0; i < 4; i += 1) {
+      const angle = (i * Math.PI) / 2;
+      const outerX = Math.cos(angle) * size;
+      const outerY = Math.sin(angle) * size;
+      const midAngle = angle + Math.PI / 4;
+      const innerX = Math.cos(midAngle) * (size * 0.36);
+      const innerY = Math.sin(midAngle) * (size * 0.36);
+      if (i === 0) ctx.moveTo(outerX, outerY);
+      else ctx.lineTo(outerX, outerY);
+      ctx.lineTo(innerX, innerY);
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function stepConfetti() {
+    const canvas = dom.confettiCanvas;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+    const alive = [];
+    for (const p of confettiState.particles) {
+      p.vy += p.gravity;
+      p.vx *= p.drag;
+      p.vy *= p.drag;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vRot;
+      p.life -= 1;
+
+      if (p.life > 0 && p.y < window.innerHeight + 30) {
+        const alpha = Math.min(1, p.life / 24);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        if (p.shape === 'star') {
+          drawStar(ctx, p.size);
+        } else if (p.shape === 'ribbon') {
+          ctx.fillRect(-p.size * 0.75, -p.size * 0.32, p.size * 1.5, p.size * 0.64);
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+        alive.push(p);
+      }
+    }
+
+    confettiState.particles = alive;
+    if (alive.length > 0) {
+      confettiState.rafId = requestAnimationFrame(stepConfetti);
+    } else {
+      confettiState.rafId = null;
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    }
+  }
+
+  function launchCelebrationParticles(originEl) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    resizeConfettiCanvas();
+    let ox = window.innerWidth * 0.5;
+    let oy = window.innerHeight * 0.48;
+    if (originEl && typeof originEl.getBoundingClientRect === 'function') {
+      const rect = originEl.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        ox = rect.left + rect.width * 0.5;
+        oy = rect.top + rect.height * 0.4;
+      }
+    }
+
+    const palette = ['#6366f1', '#22d3ee', '#34d399', '#f59e0b', '#f472b6', '#a78bfa', '#fde047'];
+    const shapes = ['star', 'ribbon', 'star', 'dot'];
+    const count = 42;
+
+    for (let i = 0; i < count; i += 1) {
+      const angle = -Math.PI * 0.5 + (Math.random() - 0.5) * Math.PI * 1.35;
+      const speed = 3.8 + Math.random() * 6.8;
+      confettiState.particles.push({
+        x: ox + (Math.random() - 0.5) * 44,
+        y: oy + (Math.random() - 0.5) * 14,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 1.6,
+        gravity: 0.21 + Math.random() * 0.08,
+        drag: 0.985,
+        size: 4.5 + Math.random() * 4.5,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.22,
+        life: 44 + Math.floor(Math.random() * 26),
+        color: palette[i % palette.length],
+        shape: shapes[i % shapes.length],
+      });
+    }
+
+    if (!confettiState.rafId) {
+      confettiState.rafId = requestAnimationFrame(stepConfetti);
+    }
+  }
+
+  window.addEventListener('resize', resizeConfettiCanvas, { passive: true });
+
   // ==================== 双引擎音频模块 ====================
   let audioSeq = 0;
   let activeAudioEl = null;
@@ -239,17 +393,13 @@
       try {
         activeAudioEl.pause();
         activeAudioEl.src = '';
-      } catch (_) {
-        // 忽略清理异常
-      }
+      } catch (_) {}
       activeAudioEl = null;
     }
     if ('speechSynthesis' in window) {
       try {
         window.speechSynthesis.cancel();
-      } catch (_) {
-        // 忽略语音停止异常
-      }
+      } catch (_) {}
     }
   }
 
@@ -287,7 +437,6 @@
           resolve({ engine, cancelled: seq !== audioSeq });
         };
 
-        // 防止部分移动浏览器 speechSynthesis 不触发 onend
         const estMs = Math.max(2500, Math.min(18000, text.length * 140));
         const fallbackTimer = setTimeout(() => finish('tts'), estMs);
 
@@ -351,10 +500,7 @@
         fail(new Error('youdao-timeout'));
       }, YOUDAO_TIMEOUT_MS);
 
-      audio.onplaying = () => {
-        // 开始播放后放宽超时，等待正常结束
-        clearTimeout(timeoutId);
-      };
+      audio.onplaying = () => clearTimeout(timeoutId);
       audio.onended = () => succeed();
       audio.onerror = () => fail(new Error('youdao-error'));
 
@@ -362,7 +508,6 @@
       if (playPromise && typeof playPromise.then === 'function') {
         playPromise.catch((err) => {
           if (err && err.name === 'NotAllowedError') {
-            // 浏览器限制自动播放时不要报错死循环，静默结束
             if (settled) return;
             settled = true;
             cleanup();
@@ -378,8 +523,6 @@
 
   /**
    * 封装单词发音：优先有道在线语音，失败或离线自动降级浏览器 speechSynthesis
-   * @param {string} word
-   * @param {'uk'|'us'} [accent]
    */
   async function playWordAudio(word, accent = state.settings.accent) {
     const cleanWord = String(word || '').trim();
@@ -389,8 +532,7 @@
     const mySeq = audioSeq;
 
     try {
-      const res = await playYoudaoUrl(cleanWord, accent, mySeq);
-      return res;
+      return await playYoudaoUrl(cleanWord, accent, mySeq);
     } catch (_) {
       if (mySeq !== audioSeq) return { engine: 'cancelled', cancelled: true };
       return speakWithSynthesis(cleanWord, accent, 0.95, mySeq);
@@ -398,9 +540,7 @@
   }
 
   /**
-   * 封装例句发音：优先有道语音，失败或离线自动降级浏览器 speechSynthesis
-   * @param {string} text
-   * @param {'uk'|'us'} [accent]
+   * 封装例句发音：优先有道在线语音，失败或离线自动降级浏览器 speechSynthesis
    */
   async function playSentenceAudio(text, accent = state.settings.accent) {
     const cleanText = String(text || '').trim();
@@ -410,19 +550,16 @@
     const mySeq = audioSeq;
 
     try {
-      const res = await playYoudaoUrl(cleanText, accent, mySeq);
-      return res;
+      return await playYoudaoUrl(cleanText, accent, mySeq);
     } catch (_) {
       if (mySeq !== audioSeq) return { engine: 'cancelled', cancelled: true };
       return speakWithSynthesis(cleanText, accent, 0.92, mySeq);
     }
   }
 
-  // 暴露到全局便于调试与外部调用
   window.playWordAudio = playWordAudio;
   window.playSentenceAudio = playSentenceAudio;
 
-  // 预热部分浏览器语音列表
   if ('speechSynthesis' in window && typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
     window.speechSynthesis.onvoiceschanged = () => {
       window.speechSynthesis.getVoices();
@@ -442,6 +579,22 @@
 
   function sleep(ms) {
     return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  function getTodayKey() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function getYesterdayKey() {
+    const d = new Date(Date.now() - DAY_MS);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
   }
 
   function shuffleArray(list) {
@@ -473,12 +626,21 @@
   function pulseButton(btnEl, promise) {
     if (!btnEl) return promise;
     btnEl.classList.add('playing');
-    return Promise.resolve(promise).finally(() => {
+    const minVisual = sleep(520);
+    return Promise.all([Promise.resolve(promise), minVisual]).then(([res]) => {
       btnEl.classList.remove('playing');
+      return res;
     });
   }
 
-  // ==================== 本地存储与艾宾浩斯调度 ====================
+  function triggerShake(el) {
+    if (!el) return;
+    el.classList.remove('shake');
+    void el.offsetWidth; // 强制重排以重复触发抖动动画
+    el.classList.add('shake');
+  }
+
+  // ==================== 本地存储、今日打卡与艾宾浩斯调度 ====================
   function loadLocalData() {
     try {
       const rawSettings = localStorage.getItem(STORAGE_SETTINGS_KEY);
@@ -488,9 +650,7 @@
       } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
         state.settings.theme = 'dark';
       }
-    } catch (_) {
-      // 使用默认设置
-    }
+    } catch (_) {}
 
     try {
       const rawProgress = localStorage.getItem(STORAGE_PROGRESS_KEY);
@@ -504,6 +664,34 @@
       state.progress = {};
     }
 
+    const today = getTodayKey();
+    const yesterday = getYesterdayKey();
+    try {
+      const rawCheckin = localStorage.getItem(STORAGE_CHECKIN_KEY);
+      if (rawCheckin) {
+        const parsed = JSON.parse(rawCheckin);
+        if (parsed.lastDate === today) {
+          state.checkin = {
+            lastDate: today,
+            todayCount: Number(parsed.todayCount) || 0,
+            streak: Math.max(1, Number(parsed.streak) || 1),
+          };
+        } else if (parsed.lastDate === yesterday) {
+          state.checkin = {
+            lastDate: today,
+            todayCount: 0,
+            streak: (Number(parsed.streak) || 1) + 1,
+          };
+        } else {
+          state.checkin = { lastDate: today, todayCount: 0, streak: 1 };
+        }
+      } else {
+        state.checkin = { lastDate: today, todayCount: 0, streak: 1 };
+      }
+    } catch (_) {
+      state.checkin = { lastDate: today, todayCount: 0, streak: 1 };
+    }
+
     state.selectedBookId = state.settings.lastBook || 'b1';
     state.selectedUnit = Number(state.settings.lastUnit) || 1;
   }
@@ -514,11 +702,42 @@
     } catch (_) {}
   }
 
+  function saveCheckin() {
+    try {
+      localStorage.setItem(STORAGE_CHECKIN_KEY, JSON.stringify(state.checkin));
+    } catch (_) {}
+  }
+
   function saveProgress() {
     try {
       localStorage.setItem(STORAGE_PROGRESS_KEY, JSON.stringify(state.progress));
     } catch (_) {}
     updateReviewBadge();
+  }
+
+  function incrementDailyCheckin() {
+    const today = getTodayKey();
+    if (state.checkin.lastDate !== today) {
+      const wasYesterday = state.checkin.lastDate === getYesterdayKey();
+      state.checkin.lastDate = today;
+      state.checkin.todayCount = 0;
+      state.checkin.streak = wasYesterday ? state.checkin.streak + 1 : 1;
+    }
+    state.checkin.todayCount += 1;
+    saveCheckin();
+    renderDailyCheckin();
+  }
+
+  function renderDailyCheckin() {
+    const count = state.checkin.todayCount || 0;
+    const pct = Math.min(100, Math.round((count / DAILY_GOAL) * 100));
+    dom.dailyCountText.textContent = `${count} / ${DAILY_GOAL}`;
+    dom.dailyStreakPill.textContent = count >= DAILY_GOAL
+      ? `🎉 今日达成 · 连续 ${state.checkin.streak} 天`
+      : `连续 ${state.checkin.streak} 天`;
+    dom.dailyThermalFill.style.width = `${pct}%`;
+    dom.dailyThermalTrack.setAttribute('aria-valuenow', String(Math.min(count, DAILY_GOAL)));
+    dom.dailyCheckinBar.classList.toggle('is-hot', count >= DAILY_GOAL * 0.6);
   }
 
   function getWordRecord(wordId) {
@@ -530,6 +749,21 @@
     return Boolean(rec && rec.stage >= 1 && !rec.inWrongBook);
   }
 
+  function getBookMasteredCount(bookId) {
+    const cachedWords = state.bookCache.get(bookId);
+    if (cachedWords && cachedWords.length > 0) {
+      return cachedWords.filter((w) => isWordMastered(w.id)).length;
+    }
+    // 尚未懒加载该册时，依据本地进度中已存的 book 字段统计
+    let count = 0;
+    for (const [id, rec] of Object.entries(state.progress)) {
+      if (rec && rec.book === bookId && isWordMastered(id)) {
+        count += 1;
+      }
+    }
+    return count;
+  }
+
   function getNextGoodDays(wordId) {
     const rec = getWordRecord(wordId);
     const currentStage = rec?.stage || 0;
@@ -537,12 +771,6 @@
     return EBBINGHAUS_INTERVALS[nextStage - 1];
   }
 
-  /**
-   * 依据艾宾浩斯遗忘曲线更新词汇记忆调度 (1 / 2 / 4 / 7 / 15 天)
-   * @param {object} wordObj
-   * @param {'again'|'hard'|'good'} rating
-   * @param {{ clearWrongOnGood?: boolean }} [opts]
-   */
   function recordWordReview(wordObj, rating, opts = {}) {
     const now = Date.now();
     const prev = state.progress[wordObj.id] || {
@@ -565,12 +793,12 @@
 
     if (rating === 'again') {
       next.stage = 0;
-      next.nextReviewAt = now; // 立即可复习
+      next.nextReviewAt = now;
       next.wrongCount = (prev.wrongCount || 0) + 1;
       next.inWrongBook = true;
     } else if (rating === 'hard') {
       next.stage = 1;
-      next.nextReviewAt = now + EBBINGHAUS_INTERVALS[0] * DAY_MS; // 1天后
+      next.nextReviewAt = now + EBBINGHAUS_INTERVALS[0] * DAY_MS;
     } else if (rating === 'good') {
       const nextStage = Math.min((prev.stage || 0) + 1, EBBINGHAUS_INTERVALS.length);
       const intervalDays = EBBINGHAUS_INTERVALS[nextStage - 1];
@@ -584,6 +812,7 @@
 
     state.progress[wordObj.id] = next;
     saveProgress();
+    incrementDailyCheckin();
     return next;
   }
 
@@ -685,6 +914,7 @@
     });
 
     if (tabName === 'books') {
+      renderBookSelector();
       renderUnitsView();
     } else if (tabName === 'flashcard') {
       renderFlashcard();
@@ -697,15 +927,56 @@
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
-  // ==================== 页面 1：选书 / 选单元 ====================
+  // ==================== 页面 1：立体精装书封 + 选单元 ====================
   function renderBookSelector() {
     if (!state.manifest) return;
+    const totalAll = state.manifest.books.reduce((acc, b) => acc + (b.wordCount || 120), 0);
+    if (dom.shelfTotalStat) {
+      dom.shelfTotalStat.textContent = `全 ${state.manifest.books.length} 册 · ${totalAll} 词`;
+    }
+
     dom.bookSelector.innerHTML = state.manifest.books
       .map((book) => {
         const isActive = book.id === state.selectedBookId;
+        const cached = state.bookCache.get(book.id);
+        const totalWords = cached ? cached.length : (book.wordCount || 120);
+        const mastered = getBookMasteredCount(book.id);
+        const pct = totalWords > 0 ? Math.min(100, Math.round((mastered / totalWords) * 100)) : 0;
+        const dashOffset = (COVER_RING_CIRC * (1 - pct / 100)).toFixed(2);
+        const coverTheme = book.coverTheme || 'ocean';
+        const seriesLabel = book.seriesLabel || book.id.toUpperCase();
+
         return `
-          <button type="button" class="book-tab-btn ${isActive ? 'active' : ''}" role="tab" aria-selected="${isActive}" data-book="${escapeHtml(book.id)}">
-            <span>${escapeHtml(book.shortTitle)}</span>
+          <button
+            type="button"
+            class="hardcover-book ${isActive ? 'active' : ''}"
+            data-book="${escapeHtml(book.id)}"
+            data-theme-cover="${escapeHtml(coverTheme)}"
+            role="tab"
+            aria-selected="${isActive}"
+          >
+            <div class="book-cover-top">
+              <span class="book-cover-series">${escapeHtml(seriesLabel)}</span>
+              <span class="book-cover-title">${escapeHtml(book.shortTitle)}</span>
+              <span class="book-cover-sub">${escapeHtml(book.title)}</span>
+            </div>
+            <div class="book-cover-bottom">
+              <span class="book-cover-words tabular-num">${mastered}/${totalWords}词<br/>6 Units</span>
+              <span class="cover-ring-wrap" aria-hidden="true">
+                <svg class="cover-ring-svg" viewBox="0 0 38 38">
+                  <circle class="cover-ring-bg" cx="19" cy="19" r="15" />
+                  <circle
+                    class="cover-ring-fg"
+                    cx="19"
+                    cy="19"
+                    r="15"
+                    stroke-dasharray="${COVER_RING_CIRC.toFixed(2)}"
+                    stroke-dashoffset="${dashOffset}"
+                  />
+                </svg>
+                <span class="cover-ring-pct tabular-num">${pct}%</span>
+              </span>
+            </div>
           </button>
         `;
       })
@@ -718,12 +989,18 @@
     saveSettings();
     renderBookSelector();
 
+    const activeEl = dom.bookSelector.querySelector(`.hardcover-book[data-book="${bookId}"]`);
+    if (activeEl && typeof activeEl.scrollIntoView === 'function') {
+      activeEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+
     dom.unitList.innerHTML = '<div class="wrong-empty">正在按册懒加载词库…</div>';
     try {
       await loadBookData(bookId);
-    } catch (err) {
+    } catch (_) {
       showToast('词库加载失败，请检查网络');
     }
+    renderBookSelector();
     renderUnitsView();
   }
 
@@ -736,10 +1013,16 @@
     const masteredWords = bookWords.filter((w) => isWordMastered(w.id)).length;
     const bookPct = totalWords > 0 ? Math.round((masteredWords / totalWords) * 100) : 0;
 
+    dom.bookHeroTag.textContent = bookMeta.seriesLabel || bookMeta.id.toUpperCase();
     dom.booksHeading.textContent = bookMeta.title;
     dom.bookHeroSub.textContent = `${bookMeta.subtitle} · 6 个单元 · 已录入 ${totalWords} 词`;
-    dom.bookMasteredRatio.textContent = `${masteredWords} / ${totalWords}`;
+    dom.bookMasteredPct.textContent = `${bookPct}%`;
+    dom.bookMasteredRatio.textContent = `${masteredWords}/${totalWords}`;
     dom.bookProgressFill.style.width = `${bookPct}%`;
+
+    const heroOffset = HERO_RING_CIRC * (1 - bookPct / 100);
+    dom.bookHeroRingFill.style.strokeDasharray = HERO_RING_CIRC.toFixed(2);
+    dom.bookHeroRingFill.style.strokeDashoffset = heroOffset.toFixed(2);
 
     dom.unitList.innerHTML = bookMeta.units
       .map((u) => {
@@ -759,14 +1042,14 @@
                 </div>
                 <h3 class="unit-en-title">${escapeHtml(u.title)}</h3>
               </div>
-              <span class="unit-count-pill">${count > 0 ? `${count} 词` : '待录入'}</span>
+              <span class="unit-count-pill tabular-num">${count > 0 ? `${count} 词` : '待录入'}</span>
             </div>
 
             <div class="unit-progress-row">
               <div class="progress-track">
                 <div class="progress-fill" style="width: ${pct}%"></div>
               </div>
-              <span class="unit-progress-text">掌握 ${mastered}/${count} (${pct}%)</span>
+              <span class="unit-progress-text tabular-num">掌握 ${mastered}/${count} (${pct}%)</span>
             </div>
 
             <div class="unit-actions">
@@ -786,7 +1069,22 @@
       .join('');
   }
 
-  // ==================== 页面 2：闪卡记忆 ====================
+  // ==================== 页面 2：3D 闪卡 + 彩色音节胶囊 ====================
+  function renderSyllableCapsules(syllablesText) {
+    const parts = String(syllablesText || '')
+      .split(/[·•]/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    if (!parts.length) return '';
+    return parts
+      .map((part, idx) => {
+        const pill = `<span class="syl-pill syl-${idx % 5}">${escapeHtml(part)}</span>`;
+        return idx < parts.length - 1 ? `${pill}<span class="syl-sep" aria-hidden="true">·</span>` : pill;
+      })
+      .join('');
+  }
+
   function startFlashcardSession(words, label, sourceType = 'unit') {
     state.flashcard.label = label;
     state.flashcard.sourceType = sourceType;
@@ -823,7 +1121,7 @@
       dom.fcEmptyTitle.textContent = fc.onlyKey ? '当前范围没有标注“高频重点”的词' : '当前单元暂无词条';
       dom.fcEmptyDesc.textContent = fc.onlyKey
         ? '点击右上角「仅重点」可切换回全部词汇。'
-        : '请前往「选书单元」选择已录入词库的单元开始学习。';
+        : '请前往「选书单元」选择教材单元开始学习。';
       return;
     }
 
@@ -836,6 +1134,7 @@
       dom.fcComplete.classList.remove('hidden');
       const { good, hard, again } = fc.stats;
       dom.fcCompleteStats.textContent = `本轮共完成 ${fc.queue.length} 词：认识 ${good} 词 · 模糊 ${hard} 词 · 不认识 ${again} 词。`;
+      launchCelebrationParticles(dom.fcComplete);
       return;
     }
 
@@ -849,9 +1148,9 @@
     dom.flashcard.classList.toggle('flipped', fc.flipped);
     dom.fcKeyBadge.classList.toggle('hidden', !item.isKey);
 
-    // 正面内容
+    // 正面内容：衬线大字 + 彩色音节胶囊
     dom.fcWord.textContent = item.word;
-    dom.fcSyllables.textContent = item.syllables;
+    dom.fcSyllables.innerHTML = renderSyllableCapsules(item.syllables);
     dom.fcSyllables.classList.toggle('masked', !state.settings.showSyllables);
     dom.fcSyllableToggle.classList.toggle('active', state.settings.showSyllables);
     dom.fcSyllableToggle.setAttribute('aria-pressed', String(state.settings.showSyllables));
@@ -883,11 +1182,9 @@
     dom.fcExampleCn.textContent = item.exampleCn;
     dom.fcMnemonic.textContent = item.mnemonic;
 
-    // 动态展示「认识」对应的艾宾浩斯下一次复习间隔
     const nextDays = getNextGoodDays(item.id);
     dom.fcNextInterval.textContent = `${nextDays} 天后复习`;
 
-    // 自动发音（未开启磨耳朵时）
     if (state.settings.autoPlay && !fc.flipped && !state.ear.playing && state.activeTab === 'flashcard') {
       triggerFlashcardWordAudio(item.word);
     }
@@ -923,7 +1220,19 @@
     renderFlashcard();
   }
 
-  // ==================== 页面 3：拼写特训 ====================
+  // ==================== 页面 3：拼写特训（星光粒子 + 连击火焰 + 弹性抖动） ====================
+  function renderComboBadge(shouldPop = false) {
+    const combo = state.spelling.combo;
+    dom.spComboText.textContent = `×${combo}`;
+    dom.spComboBadge.classList.toggle('lit', combo >= 1);
+    dom.spComboBadge.classList.toggle('blazing', combo >= 3);
+    if (shouldPop && combo >= 1) {
+      dom.spComboBadge.classList.remove('pop');
+      void dom.spComboBadge.offsetWidth;
+      dom.spComboBadge.classList.add('pop');
+    }
+  }
+
   function startSpellingSession(words, label, sourceType = 'unit') {
     state.spelling.label = label;
     state.spelling.sourceType = sourceType;
@@ -934,14 +1243,16 @@
     state.spelling.hintType = null;
     state.spelling.totalAttempts = 0;
     state.spelling.correctAttempts = 0;
+    state.spelling.combo = 0;
+    state.spelling.maxCombo = 0;
     state.spelling.wrongInSession = [];
+    renderComboBadge(false);
     switchTab('spelling');
   }
 
   function buildClozeSentence(example, word) {
     if (!example || !word) return '';
     const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    // 匹配词根常见变形（如 breathe -> breathed, challenge -> challenges）
     const stem = word.length > 4 ? escaped.slice(0, -1) : escaped;
     const regex = new RegExp(`\\b${stem}[a-z]*\\b`, 'gi');
     if (regex.test(example)) {
@@ -962,9 +1273,6 @@
     return `音节拆分（${parts.length} 音节）：${parts.join(' · ')}`;
   }
 
-  /**
-   * 基于编辑距离回溯的逐字母比对，准确标注正确(match) / 错误多余(wrong) / 漏写(missing)
-   */
   function computeLetterDiff(rawInput, rawTarget) {
     const a = rawInput.toLowerCase();
     const b = rawTarget.toLowerCase();
@@ -994,7 +1302,6 @@
         i -= 1;
         j -= 1;
       } else if (i > 0 && j > 0 && dp[i][j] === dp[i - 1][j - 1] + 1) {
-        // 拼错字母：先显示错字母(红)，紧接显示正确字母(漏/纠)
         tiles.push({ char: b[j - 1], type: 'missing', title: `应为 ${b[j - 1]}` });
         tiles.push({ char: a[i - 1], type: 'wrong', title: `误写为 ${a[i - 1]}` });
         i -= 1;
@@ -1023,6 +1330,7 @@
   function renderSpelling() {
     const sp = state.spelling;
     dom.spContextBadge.textContent = sp.label;
+    renderComboBadge(false);
 
     dom.spModeListen.classList.toggle('active', sp.mode === 'listen');
     dom.spModeListen.setAttribute('aria-selected', String(sp.mode === 'listen'));
@@ -1031,9 +1339,9 @@
 
     if (sp.totalAttempts > 0) {
       const acc = Math.round((sp.correctAttempts / sp.totalAttempts) * 100);
-      dom.spAccuracy.textContent = `正确率 ${acc}%`;
+      dom.spAccuracy.textContent = `${acc}%`;
     } else {
-      dom.spAccuracy.textContent = '正确率 --';
+      dom.spAccuracy.textContent = '--';
     }
 
     if (!sp.queue.length) {
@@ -1053,8 +1361,9 @@
       dom.spStage.classList.add('hidden');
       dom.spComplete.classList.remove('hidden');
       const acc = sp.totalAttempts > 0 ? Math.round((sp.correctAttempts / sp.totalAttempts) * 100) : 100;
-      dom.spCompleteStats.textContent = `共完成 ${sp.queue.length} 词，提交正确率 ${acc}%，本轮错词 ${sp.wrongInSession.length} 个。`;
+      dom.spCompleteStats.textContent = `共完成 ${sp.queue.length} 词，正确率 ${acc}%，最高连击 ×${sp.maxCombo}，本轮错词 ${sp.wrongInSession.length} 个。`;
       dom.spRetryWrong.classList.toggle('hidden', sp.wrongInSession.length === 0);
+      launchCelebrationParticles(dom.spComplete);
       return;
     }
 
@@ -1065,7 +1374,6 @@
     dom.spCounter.textContent = `${sp.index + 1} / ${sp.queue.length}`;
     dom.spProgressFill.style.width = `${Math.round((sp.index / sp.queue.length) * 100)}%`;
 
-    // 切换听音 / 看义模式提示区
     const isListen = sp.mode === 'listen';
     dom.spPromptListen.classList.toggle('hidden', !isListen);
     dom.spPromptMeaning.classList.toggle('hidden', isListen);
@@ -1081,7 +1389,6 @@
       dom.spClozeText.textContent = buildClozeSentence(item.example, item.word);
     }
 
-    // 重置提示与输入区
     sp.hintType = null;
     dom.spHintEdges.classList.remove('active');
     dom.spHintSyllables.classList.remove('active');
@@ -1091,16 +1398,15 @@
     sp.checked = false;
     dom.spellingInput.value = '';
     dom.spellingInput.classList.remove('is-correct', 'is-wrong');
+    dom.spellingInputWrap.classList.remove('shake');
     dom.spellingInput.readOnly = false;
     dom.spSubmitBtn.textContent = '提交';
     dom.spellingFeedback.classList.add('hidden');
 
-    // 自动播放（听音拼写模式下优先播报，或开启自动发音时）
     if (state.activeTab === 'spelling' && !state.ear.playing && (isListen || state.settings.autoPlay)) {
       pulseButton(dom.spPlayAudio, playWordAudio(item.word, state.settings.accent));
     }
 
-    // 轻微延迟聚焦，避免移动端切页卡顿
     setTimeout(() => {
       if (state.activeTab === 'spelling' && !sp.checked) {
         dom.spellingInput.focus({ preventScroll: true });
@@ -1112,7 +1418,6 @@
     const sp = state.spelling;
     if (sp.index >= sp.queue.length) return;
 
-    // 已经检查过时，再次回车直接进入下一题
     if (sp.checked) {
       advanceSpelling();
       return;
@@ -1121,6 +1426,7 @@
     const item = sp.queue[sp.index];
     const userText = dom.spellingInput.value.trim();
     if (!userText) {
+      triggerShake(dom.spellingInputWrap);
       showToast('请先输入单词拼写，或点击上方提示按钮');
       dom.spellingInput.focus();
       return;
@@ -1136,18 +1442,27 @@
 
     if (matchRes.ok) {
       sp.correctAttempts += 1;
+      sp.combo += 1;
+      if (sp.combo > sp.maxCombo) sp.maxCombo = sp.combo;
+      renderComboBadge(true);
+      launchCelebrationParticles(dom.spellingInputWrap);
+
       dom.spellingInput.classList.add('is-correct');
       const wasWrong = Boolean(getWordRecord(item.id)?.inWrongBook);
       recordWordReview(item, 'good', { clearWrongOnGood: true });
 
       dom.spFeedbackBanner.className = 'sp-feedback-banner ok';
       dom.spFeedbackBanner.textContent = matchRes.isVariant
-        ? `✓ 拼写正确！（外研社教材采用英式拼写 ${item.word}）`
+        ? `✨ 拼写正确！连击 ×${sp.combo}（外研社教材拼写为 ${item.word}）`
         : wasWrong
-          ? '✓ 拼写完全正确！已自动移出错词本'
-          : '✓ 拼写完全正确！继续保持';
+          ? `✨ 拼写过关！连击 ×${sp.combo} · 已自动移出错词本`
+          : `✨ 拼写完全正确！连击 ×${sp.combo}`;
       dom.spRetryBtn.classList.add('hidden');
     } else {
+      sp.combo = 0;
+      renderComboBadge(false);
+      triggerShake(dom.spellingInputWrap);
+
       dom.spellingInput.classList.add('is-wrong');
       recordWordReview(item, 'again');
       if (!sp.wrongInSession.some((w) => w.id === item.id)) {
@@ -1155,11 +1470,10 @@
       }
 
       dom.spFeedbackBanner.className = 'sp-feedback-banner err';
-      dom.spFeedbackBanner.textContent = '✕ 拼写有误（绿=正确，红划=错/多余，橙框=漏写），已加入错词本';
+      dom.spFeedbackBanner.textContent = '✕ 拼写有误（绿=正确，红划=错/多余，橙框=漏写），已收录错词本';
       dom.spRetryBtn.classList.remove('hidden');
     }
 
-    // 渲染逐字母绿/红比对
     const diffTarget = matchRes.ok && matchRes.isVariant ? userText : item.word;
     const tiles = computeLetterDiff(userText, diffTarget);
     dom.spDiffTiles.innerHTML = tiles
@@ -1178,10 +1492,10 @@
     });
 
     const acc = Math.round((sp.correctAttempts / sp.totalAttempts) * 100);
-    dom.spAccuracy.textContent = `正确率 ${acc}%`;
+    dom.spAccuracy.textContent = `${acc}%`;
 
     if (state.settings.autoPlay && !state.ear.playing) {
-      playWordAudio(item.word, state.settings.accent);
+      pulseButton(dom.spAnswerPlay, playWordAudio(item.word, state.settings.accent));
     }
   }
 
@@ -1191,6 +1505,7 @@
     dom.spellingInput.value = '';
     dom.spellingInput.readOnly = false;
     dom.spellingInput.classList.remove('is-correct', 'is-wrong');
+    dom.spellingInputWrap.classList.remove('shake');
     dom.spSubmitBtn.textContent = '提交';
     dom.spellingFeedback.classList.add('hidden');
     dom.spellingInput.focus();
@@ -1212,7 +1527,6 @@
     dom.rvWrongCount.textContent = String(wrongIds.length);
     dom.rvMasteredCount.textContent = String(masteredCount);
 
-    // 艾宾浩斯 5 阶段柱状分布
     const stageCounts = [0, 0, 0, 0, 0];
     allRecords.forEach(([, rec]) => {
       if (rec.stage >= 1 && rec.stage <= 5) {
@@ -1226,7 +1540,7 @@
       const pct = Math.round((count / maxStageCount) * 100);
       return `
         <div class="eb-stage">
-          <span class="eb-stage-count">${count}</span>
+          <span class="eb-stage-count tabular-num">${count}</span>
           <div class="eb-stage-bar"><div class="eb-stage-bar-fill" style="width:${count > 0 ? Math.max(18, pct) : 0}%"></div></div>
           <span class="eb-stage-label">${days}天</span>
         </div>
@@ -1238,7 +1552,7 @@
     dom.rvSpellWrong.disabled = wrongIds.length === 0;
 
     if (wrongIds.length === 0) {
-      dom.wrongWordList.innerHTML = '<div class="wrong-empty">暂无错词，太棒了！遇到生词选“不认识”或拼错时会自动收录到这里。</div>';
+      dom.wrongWordList.innerHTML = '<div class="wrong-empty">暂无错词，继续保持！遇到生词选“不认识”或拼错时会自动收录到这里。</div>';
       return;
     }
 
@@ -1252,13 +1566,15 @@
               <div class="wrong-word-top">
                 <span class="wrong-word-en">${escapeHtml(w.word)}</span>
                 <span class="wrong-word-phonetic">${escapeHtml(getPhonetic(w))}</span>
-                <span class="wrong-count-tag">错 ${rec?.wrongCount || 1} 次</span>
+                <span class="wrong-count-tag tabular-num">错 ${rec?.wrongCount || 1} 次</span>
               </div>
               <p class="wrong-word-cn">${escapeHtml(w.pos)} ${escapeHtml(w.meaning)}</p>
             </div>
             <div class="wrong-word-actions">
               <button type="button" class="audio-mini-btn" data-wrong-play="${escapeHtml(w.word)}" aria-label="朗读 ${escapeHtml(w.word)}">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <span class="sound-ripple" aria-hidden="true"></span>
+                <svg class="audio-speaker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
               </button>
               <button type="button" class="remove-wrong-btn" data-wrong-remove="${escapeHtml(w.id)}">移出</button>
             </div>
@@ -1271,9 +1587,10 @@
   function exportProgressJson() {
     const payload = {
       app: 'fltrp-vocab-2019',
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
       settings: state.settings,
+      checkin: state.checkin,
       progress: state.progress,
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -1297,17 +1614,22 @@
         throw new Error('JSON 格式不合法，缺少 progress 字段');
       }
 
-      // 合并导入记录
       state.progress = { ...state.progress, ...data.progress };
       if (data.settings && typeof data.settings === 'object') {
         state.settings = { ...state.settings, ...data.settings };
       }
+      if (data.checkin && typeof data.checkin === 'object') {
+        state.checkin = { ...state.checkin, ...data.checkin };
+      }
 
       saveSettings();
+      saveCheckin();
       saveProgress();
       applyTheme();
       applyHeaderControls();
+      renderDailyCheckin();
       await ensureBooksWithProgressLoaded();
+      renderBookSelector();
       renderReviewView();
       renderUnitsView();
       showToast(`导入成功，当前共 ${Object.keys(state.progress).length} 条学习记录`);
@@ -1444,24 +1766,24 @@
       showToast(state.settings.autoPlay ? '自动发音已开启' : '自动发音已关闭');
     });
 
-    // 暗黑模式切换
+    // 浅色极光 / 暗黑星云切换
     dom.themeToggle.addEventListener('click', () => {
       state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark';
       saveSettings();
       applyTheme();
-      showToast(state.settings.theme === 'dark' ? '已切换深夜护眼模式' : '已切换清新浅色模式');
+      showToast(state.settings.theme === 'dark' ? '已切换深空星云模式' : '已切换浅色极光模式');
     });
 
-    // 底部 4 大 Tab 导航
+    // 底部悬浮胶囊 Dock 导航
     document.querySelectorAll('.nav-tab').forEach((btn) => {
       btn.addEventListener('click', () => {
         switchTab(btn.dataset.tab);
       });
     });
 
-    // 选书条
+    // 精装书封书架点击切册
     dom.bookSelector.addEventListener('click', (e) => {
-      const btn = e.target.closest('.book-tab-btn');
+      const btn = e.target.closest('.hardcover-book');
       if (!btn) return;
       selectBook(btn.dataset.book);
     });
@@ -1497,7 +1819,7 @@
       }
     });
 
-    // 闪卡交互
+    // 闪卡 3D 翻面与发音
     dom.flashcard.addEventListener('click', (e) => {
       if (e.target.closest('button')) return;
       state.flashcard.flipped = !state.flashcard.flipped;
@@ -1696,7 +2018,11 @@
       const ok = window.confirm('确定要清空全部本地学习进度与错词本记录吗？建议先导出 JSON 备份。');
       if (!ok) return;
       state.progress = {};
+      state.checkin.todayCount = 0;
+      saveCheckin();
       saveProgress();
+      renderDailyCheckin();
+      renderBookSelector();
       renderReviewView();
       renderUnitsView();
       showToast('已清空本地学习记录');
@@ -1716,7 +2042,7 @@
       renderEarPlayer();
     });
 
-    // 桌面快捷键支持（输入时不拦截）
+    // 桌面快捷键支持
     document.addEventListener('keydown', (e) => {
       const tag = document.activeElement?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') {
@@ -1750,6 +2076,8 @@
     loadLocalData();
     applyTheme();
     applyHeaderControls();
+    renderDailyCheckin();
+    resizeConfettiCanvas();
     bindEvents();
 
     try {
@@ -1758,12 +2086,11 @@
       await loadBookData(state.selectedBookId);
       await ensureBooksWithProgressLoaded();
 
-      // 默认预加载 b1 Unit 1 到闪卡与拼写会话，确保直接点底栏 Tab 即可开练
-      const defaultBook = state.bookCache.get('b1')?.length ? 'b1' : state.selectedBookId;
-      const defaultWords = getUnitWords(defaultBook, state.selectedUnit).length
-        ? getUnitWords(defaultBook, state.selectedUnit)
-        : getUnitWords('b1', 1);
-      const defaultUnit = getUnitWords(defaultBook, state.selectedUnit).length ? state.selectedUnit : 1;
+      const defaultBook = state.bookCache.get(state.selectedBookId)?.length ? state.selectedBookId : 'b1';
+      if (!state.bookCache.has(defaultBook)) await loadBookData(defaultBook);
+      const unitWords = getUnitWords(defaultBook, state.selectedUnit);
+      const defaultWords = unitWords.length ? unitWords : getUnitWords(defaultBook, 1);
+      const defaultUnit = unitWords.length ? state.selectedUnit : 1;
       const bookMeta = getBookMeta(defaultBook);
       const defaultLabel = `${bookMeta?.shortTitle || defaultBook} · Unit ${defaultUnit}`;
 
@@ -1775,9 +2102,10 @@
       state.spelling.queue = [...defaultWords];
 
       updateReviewBadge();
+      renderBookSelector();
       renderUnitsView();
     } catch (err) {
-      dom.unitList.innerHTML = `<div class="empty-state"><h3>词库初始化失败</h3><p>${escapeHtml(err.message)}。请通过本地静态服务器或 GitHub Pages 打开页面。</p></div>`;
+      dom.unitList.innerHTML = `<div class="empty-state glass-card"><h3>词库初始化失败</h3><p>${escapeHtml(err.message)}。请通过本地静态服务器或 GitHub Pages 打开页面。</p></div>`;
     }
   }
 

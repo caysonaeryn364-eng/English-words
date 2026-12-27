@@ -1,13 +1,16 @@
 {
   "edition": "山东外研社 2019 新版高中英语",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "updatedAt": "2026-12-27",
   "books": [
     {
       "id": "b1",
       "title": "必修第一册",
       "shortTitle": "必修一",
+      "seriesLabel": "BOOK 1",
       "subtitle": "Compulsory Book 1",
+      "coverTheme": "coral",
+      "wordCount": 120,
       "dataFile": "data/b1.json",
       "units": [
         { "unit": 1, "title": "A new start", "titleCn": "全新起点" },
@@ -22,7 +25,10 @@
       "id": "b2",
       "title": "必修第二册",
       "shortTitle": "必修二",
+      "seriesLabel": "BOOK 2",
       "subtitle": "Compulsory Book 2",
+      "coverTheme": "ocean",
+      "wordCount": 120,
       "dataFile": "data/b2.json",
       "units": [
         { "unit": 1, "title": "Food for thought", "titleCn": "舌尖上的思考" },
@@ -37,7 +43,10 @@
       "id": "b3",
       "title": "必修第三册",
       "shortTitle": "必修三",
+      "seriesLabel": "BOOK 3",
       "subtitle": "Compulsory Book 3",
+      "coverTheme": "amber",
+      "wordCount": 120,
       "dataFile": "data/b3.json",
       "units": [
         { "unit": 1, "title": "Knowing me, knowing you", "titleCn": "知己知彼" },
@@ -52,7 +61,10 @@
       "id": "xb1",
       "title": "选择性必修第一册",
       "shortTitle": "选必一",
+      "seriesLabel": "SELECTIVE 1",
       "subtitle": "Selective Compulsory 1",
+      "coverTheme": "emerald",
+      "wordCount": 120,
       "dataFile": "data/xb1.json",
       "units": [
         { "unit": 1, "title": "Laugh out loud!", "titleCn": "放声大笑" },
@@ -67,7 +79,10 @@
       "id": "xb2",
       "title": "选择性必修第二册",
       "shortTitle": "选必二",
+      "seriesLabel": "SELECTIVE 2",
       "subtitle": "Selective Compulsory 2",
+      "coverTheme": "aurora",
+      "wordCount": 120,
       "dataFile": "data/xb2.json",
       "units": [
         { "unit": 1, "title": "Growing up", "titleCn": "成长之路" },
@@ -82,7 +97,10 @@
       "id": "xb3",
       "title": "选择性必修第三册",
       "shortTitle": "选必三",
+      "seriesLabel": "SELECTIVE 3",
       "subtitle": "Selective Compulsory 3",
+      "coverTheme": "rose",
+      "wordCount": 120,
       "dataFile": "data/xb3.json",
       "units": [
         { "unit": 1, "title": "Face values", "titleCn": "颜值与价值" },
@@ -97,7 +115,10 @@
       "id": "xb4",
       "title": "选择性必修第四册",
       "shortTitle": "选必四",
+      "seriesLabel": "SELECTIVE 4",
       "subtitle": "Selective Compulsory 4",
+      "coverTheme": "cosmic",
+      "wordCount": 120,
       "dataFile": "data/xb4.json",
       "units": [
         { "unit": 1, "title": "Looking forwards", "titleCn": "展望未来" },
