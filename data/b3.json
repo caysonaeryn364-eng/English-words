@@ -1,5 +1,2883 @@
 {
   "book": "b3",
   "title": "必修第三册",
-  "words": []
+  "words": [
+    {
+      "id": "b3-u1-001",
+      "book": "b3",
+      "unit": 1,
+      "word": "steam",
+      "phoneticUK": "/stiːm/",
+      "phoneticUS": "/stiːm/",
+      "syllables": "steam",
+      "pos": "n. / v.",
+      "meaning": "n. 蒸汽；水蒸气 v. 蒸；冒蒸汽",
+      "forms": [
+        "steamed adj. 蒸熟的",
+        "steamer n. 蒸锅；轮船"
+      ],
+      "collocations": [
+        "let off steam 发泄怒火，宣泄情绪",
+        "steam engine 蒸汽机",
+        "run out of steam 失去动力，精疲力竭"
+      ],
+      "example": "Going for a run after a tough day is a healthy way to let off steam.",
+      "exampleCn": "经历艰难的一天后去跑步，是一种健康的情绪宣泄方式。",
+      "mnemonic": "s + team（团队）→ 整个团队都在热火朝天地干活，直冒“蒸汽”。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u1-002",
+      "book": "b3",
+      "unit": 1,
+      "word": "loose",
+      "phoneticUK": "/luːs/",
+      "phoneticUS": "/luːs/",
+      "syllables": "loose",
+      "pos": "adj.",
+      "meaning": "控制不严的；松的；宽松的",
+      "forms": [
+        "loosely adv. 宽松地；松散地",
+        "loosen v. 放松；解开",
+        "反义词：tight adj. 紧的"
+      ],
+      "collocations": [
+        "loose lips 管不住的嘴，多嘴",
+        "cut loose 摆脱束缚；放纵",
+        "loose clothing 宽松的衣服"
+      ],
+      "example": "As the old saying goes, loose lips sink ships, so think carefully before speaking.",
+      "exampleCn": "俗话说“祸从口出”，所以开口前一定要三思。",
+      "mnemonic": "形近词对比：loose（松的，双 o 很宽松）vs. lose（失去，单 o）。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u1-003",
+      "book": "b3",
+      "unit": 1,
+      "word": "sink",
+      "phoneticUK": "/sɪŋk/",
+      "phoneticUS": "/sɪŋk/",
+      "syllables": "sink",
+      "pos": "v. / n.",
+      "meaning": "v. 使（船）沉没；下沉；陷入 n. 水槽，洗涤池",
+      "forms": [
+        "过去式：sank / sunk",
+        "过去分词：sunk",
+        "现在分词：sinking"
+      ],
+      "collocations": [
+        "sink into 陷入（沉思、绝望等）",
+        "sink or swim 成败全靠自己",
+        "kitchen sink 厨房水槽"
+      ],
+      "example": "My heart began to sink when I realised I had hurt my best friend's feelings.",
+      "exampleCn": "当我意识到自己伤害了好朋友的感情时，我的心开始往下沉。",
+      "mnemonic": "s + ink（墨水）→ 墨水滴进水里迅速“下沉”；反义词 float（漂浮）。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u1-004",
+      "book": "b3",
+      "unit": 1,
+      "word": "fault",
+      "phoneticUK": "/fɔːlt/",
+      "phoneticUS": "/fɔːlt/",
+      "syllables": "fault",
+      "pos": "n.",
+      "meaning": "责任，过错；缺点，缺陷",
+      "forms": [
+        "faulty adj. 有缺陷的；出故障的",
+        "faultless adj. 完美无缺的"
+      ],
+      "collocations": [
+        "find fault with 挑剔，找……的茬",
+        "be at fault 有责任，有过错",
+        "It's one's fault 是某人的过错"
+      ],
+      "example": "Instead of blaming others, we should admit when we are at fault.",
+      "exampleCn": "与其责怪别人，我们在自己有过错时更应该勇于承认。",
+      "mnemonic": "源自词根 fall（跌倒、犯错）→ 犯下的过错；对比 false（错误的）。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u1-005",
+      "book": "b3",
+      "unit": 1,
+      "word": "resolve",
+      "phoneticUK": "/rɪˈzɒlv/",
+      "phoneticUS": "/rɪˈzɑːlv/",
+      "syllables": "re·solve",
+      "pos": "v. / n.",
+      "meaning": "v. 解决（问题、困难）；决心 n. 决心，坚定的信念",
+      "forms": [
+        "resolution n. 决心；解决；决议",
+        "resolved adj. 下定决心的"
+      ],
+      "collocations": [
+        "resolve a conflict 解决冲突",
+        "resolve to do sth. 决心做某事",
+        "strengthen one's resolve 坚定决心"
+      ],
+      "example": "An honest conversation is often the best way to resolve a misunderstanding.",
+      "exampleCn": "坦诚的沟通往往是化解误会的最佳途径。",
+      "mnemonic": "前缀 re-（一再）+ 词根 solv（松开、解开）→ 把难题彻底解开 → 解决。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u1-006",
+      "book": "b3",
+      "unit": 1,
+      "word": "strategy",
+      "phoneticUK": "/ˈstrætədʒi/",
+      "phoneticUS": "/ˈstrætədʒi/",
+      "syllables": "strat·e·gy",
+      "pos": "n.",
+      "meaning": "计谋，策略；行动计划",
+      "forms": [
+        "复数：strategies",
+        "strategic adj. 战略上的；关键的"
+      ],
+      "collocations": [
+        "develop a strategy 制定策略",
+        "learning strategy 学习策略",
+        "long-term strategy 长期战略"
+      ],
+      "example": "Before the basketball match, our coach explained the new strategy to the whole team.",
+      "exampleCn": "篮球赛开始前，教练向全队讲解了新的战术策略。",
+      "mnemonic": "词根 strat（军队）+ ag（带领）+ -y → 领兵打仗的方法 → 策略，战略。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u1-007",
+      "book": "b3",
+      "unit": 1,
+      "word": "signal",
+      "phoneticUK": "/ˈsɪɡnəl/",
+      "phoneticUS": "/ˈsɪɡnəl/",
+      "syllables": "sig·nal",
+      "pos": "n. / v.",
+      "meaning": "n. 信号；暗号 v. 发信号；示意；标志着",
+      "forms": [
+        "过去式/过去分词：signalled / signaled",
+        "现在分词：signalling / signaling"
+      ],
+      "collocations": [
+        "send a signal 发出信号",
+        "signal to sb. to do sth. 示意某人做某事",
+        "traffic signal 交通信号灯"
+      ],
+      "example": "The coach raised his hand to signal to the players to calm down.",
+      "exampleCn": "教练举起手，示意队员们冷静下来。",
+      "mnemonic": "词根 sign（记号、标记）+ -al（名词/动词后缀）→ 传递信息的记号 → 信号。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u1-008",
+      "book": "b3",
+      "unit": 1,
+      "word": "breath",
+      "phoneticUK": "/breθ/",
+      "phoneticUS": "/breθ/",
+      "syllables": "breath",
+      "pos": "n.",
+      "meaning": "呼出的气；呼吸",
+      "forms": [
+        "breathe v. 呼吸",
+        "breathless adj. 气喘吁吁的"
+      ],
+      "collocations": [
+        "take a deep breath 深吸一口气",
+        "out of breath 上气不接下气",
+        "hold one's breath 屏住呼吸"
+      ],
+      "example": "Whenever you feel angry, take a deep breath and count to ten before replying.",
+      "exampleCn": "每当你感到生气时，深吸一口气，数到十再回应。",
+      "mnemonic": "对比记忆：breath（n. 呼吸，不带 e）vs. breathe（v. 呼吸，末尾加 e）。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u1-009",
+      "book": "b3",
+      "unit": 1,
+      "word": "concern",
+      "phoneticUK": "/kənˈsɜːn/",
+      "phoneticUS": "/kənˈsɜːrn/",
+      "syllables": "con·cern",
+      "pos": "n. / v.",
+      "meaning": "n. 忧虑，担心；关心 v. 涉及；使担忧",
+      "forms": [
+        "concerned adj. 担心的；关心的",
+        "concerning prep. 关于"
+      ],
+      "collocations": [
+        "be concerned about 担心，关心",
+        "as far as I am concerned 就我而言",
+        "express concern over 对……表示担忧"
+      ],
+      "example": "My parents expressed genuine concern about how I was getting along with my classmates.",
+      "exampleCn": "父母真诚地关心我和同学们相处得怎么样。",
+      "mnemonic": "前缀 con-（共同）+ 词根 cern（区分、看清）→ 共同关注的事 → 关心，忧虑。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u1-010",
+      "book": "b3",
+      "unit": 1,
+      "word": "agony",
+      "phoneticUK": "/ˈæɡəni/",
+      "phoneticUS": "/ˈæɡəni/",
+      "syllables": "ag·o·ny",
+      "pos": "n.",
+      "meaning": "痛楚，苦难；极度痛苦",
+      "forms": [
+        "复数：agonies",
+        "agonising adj. 极其痛苦的"
+      ],
+      "collocations": [
+        "in agony 处于极度痛苦中",
+        "agony aunt 知心阿姨（报刊情感专栏答疑人）",
+        "mental agony 精神痛苦"
+      ],
+      "example": "Writing to an agony aunt helped the teenager sort out his emotional troubles.",
+      "exampleCn": "给情感专栏知心阿姨写信，帮助这名青少年理清了自己的情绪困扰。",
+      "mnemonic": "谐音“爱过你”→ 失去挚爱后的内心挣扎与“痛楚”。",
+      "isKey": false
+    },
+    {
+      "id": "b3-u1-011",
+      "book": "b3",
+      "unit": 1,
+      "word": "core",
+      "phoneticUK": "/kɔː(r)/",
+      "phoneticUS": "/kɔːr/",
+      "syllables": "core",
+      "pos": "adj. / n.",
+      "meaning": "adj. 核心的，最重要的 n. 核心；果核",
+      "forms": [
+        "形近词：score n. 分数",
+        "形近词：sore adj. 疼痛的"
+      ],
+      "collocations": [
+        "core values 核心价值观",
+        "at the core of 在……的核心",
+        "to the core 彻底地，从里到外"
+      ],
+      "example": "Trust and mutual respect lie at the core of any lasting friendship.",
+      "exampleCn": "信任和相互尊重是任何长久友谊的核心所在。",
+      "mnemonic": "词根 cor（心）+ e → 处于最中心的心脏位置 → 核心的，果核。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u1-012",
+      "book": "b3",
+      "unit": 1,
+      "word": "ensure",
+      "phoneticUK": "/ɪnˈʃʊə(r)/",
+      "phoneticUS": "/ɪnˈʃʊr/",
+      "syllables": "en·sure",
+      "pos": "v.",
+      "meaning": "确保，保证",
+      "forms": [
+        "过去式/过去分词：ensured",
+        "近义词：guarantee v. 保证"
+      ],
+      "collocations": [
+        "ensure that... 确保……",
+        "ensure the safety of 确保……的安全",
+        "ensure success 保证成功"
+      ],
+      "example": "Clear communication helps ensure that everyone on the team shares the same goal.",
+      "exampleCn": "清晰的沟通有助于确保团队里的每个人都拥有共同的目标。",
+      "mnemonic": "前缀 en-（使……）+ sure（确信的）→ 使之确定无疑 → 确保，保证。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u1-013",
+      "book": "b3",
+      "unit": 1,
+      "word": "complexity",
+      "phoneticUK": "/kəmˈpleksəti/",
+      "phoneticUS": "/kəmˈpleksəti/",
+      "syllables": "com·plex·i·ty",
+      "pos": "n.",
+      "meaning": "复杂性，错综复杂",
+      "forms": [
+        "complex adj. 复杂的",
+        "复数：complexities"
+      ],
+      "collocations": [
+        "the complexity of ……的复杂性",
+        "add to the complexity 增加复杂性",
+        "human complexity 人性的复杂"
+      ],
+      "example": "Growing up means learning to understand the complexity of interpersonal relationships.",
+      "exampleCn": "成长意味着学会理解人际关系的复杂性。",
+      "mnemonic": "complex（复杂的）+ -ity（抽象名词后缀）→ 复杂性。",
+      "isKey": false
+    },
+    {
+      "id": "b3-u1-014",
+      "book": "b3",
+      "unit": 1,
+      "word": "forgive",
+      "phoneticUK": "/fəˈɡɪv/",
+      "phoneticUS": "/fərˈɡɪv/",
+      "syllables": "for·give",
+      "pos": "v.",
+      "meaning": "原谅，宽恕",
+      "forms": [
+        "过去式：forgave",
+        "过去分词：forgiven",
+        "forgiveness n. 原谅，宽恕"
+      ],
+      "collocations": [
+        "forgive sb. for (doing) sth. 原谅某人（做了）某事",
+        "forgive and forget 不念旧恶，冰释前嫌",
+        "ask for forgiveness 请求原谅"
+      ],
+      "example": "Please forgive me for losing my temper during yesterday's rehearsal.",
+      "exampleCn": "请原谅我昨天排练时发了脾气。",
+      "mnemonic": "for-（完全地）+ give（放弃、给予）→ 完全放弃怨恨 → 原谅，宽恕。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u1-015",
+      "book": "b3",
+      "unit": 1,
+      "word": "criticise",
+      "phoneticUK": "/ˈkrɪtɪsaɪz/",
+      "phoneticUS": "/ˈkrɪtɪsaɪz/",
+      "syllables": "crit·i·cise",
+      "pos": "v.",
+      "meaning": "批评，指责",
+      "forms": [
+        "美式拼写：criticize",
+        "criticism n. 批评，评论",
+        "critical adj. 批评的；关键的"
+      ],
+      "collocations": [
+        "criticise sb. for sth. 因某事批评某人",
+        "harshly criticise 严厉批评",
+        "accept criticism 接受批评"
+      ],
+      "example": "It is much easier to criticise others than to offer constructive advice.",
+      "exampleCn": "批评别人比提出建设性意见容易得多。",
+      "mnemonic": "词根 crit（判断）+ -ic + -ise（动词后缀）→ 做出挑剔的判断 → 批评，指责。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u1-016",
+      "book": "b3",
+      "unit": 1,
+      "word": "embarrassment",
+      "phoneticUK": "/ɪmˈbærəsmənt/",
+      "phoneticUS": "/ɪmˈbærəsmənt/",
+      "syllables": "em·bar·rass·ment",
+      "pos": "n.",
+      "meaning": "尴尬，难为情",
+      "forms": [
+        "embarrass v. 使尴尬",
+        "embarrassed adj. 感到尴尬的",
+        "embarrassing adj. 令人尴尬的"
+      ],
+      "collocations": [
+        "to one's embarrassment 令某人尴尬的是",
+        "hide one's embarrassment 掩饰尴尬",
+        "save sb. from embarrassment 替某人解围"
+      ],
+      "example": "To his great embarrassment, he forgot his teammate's name right in front of the class.",
+      "exampleCn": "令他十分尴尬的是，他在全班同学面前突然忘了队友的名字。",
+      "mnemonic": "embarrass（使尴尬，注意双 r 双 s）+ -ment（名词后缀）→ 尴尬，难为情。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u1-017",
+      "book": "b3",
+      "unit": 1,
+      "word": "tangled",
+      "phoneticUK": "/ˈtæŋɡld/",
+      "phoneticUS": "/ˈtæŋɡld/",
+      "syllables": "tan·gled",
+      "pos": "adj.",
+      "meaning": "纠结的；复杂的；缠结的",
+      "forms": [
+        "tangle v. 缠结 n. 混乱",
+        "untangle v. 解开，理清"
+      ],
+      "collocations": [
+        "a tangled web 错综复杂的网",
+        "tangled hair 乱成一团的头发",
+        "tangled emotions 纠结的情绪"
+      ],
+      "example": "Once we start telling lies, we easily get trapped in a tangled web of our own making.",
+      "exampleCn": "一旦开始撒谎，我们很容易陷入自己编织的错综复杂的罗网中。",
+      "mnemonic": "tangle（缠结）+ -ed → 像线团一样缠在一起的 → 纠结的，复杂的。",
+      "isKey": false
+    },
+    {
+      "id": "b3-u1-018",
+      "book": "b3",
+      "unit": 1,
+      "word": "deceive",
+      "phoneticUK": "/dɪˈsiːv/",
+      "phoneticUS": "/dɪˈsiːv/",
+      "syllables": "de·ceive",
+      "pos": "v.",
+      "meaning": "欺骗，蒙蔽",
+      "forms": [
+        "deception n. 欺骗，骗局",
+        "deceptive adj. 欺骗性的"
+      ],
+      "collocations": [
+        "deceive sb. into doing sth. 骗某人做某事",
+        "deceive oneself 自欺欺人",
+        "appearances can deceive 外表可能具有欺骗性"
+      ],
+      "example": "Even a white lie can deceive someone and weaken their trust in you.",
+      "exampleCn": "即使是善意的谎言也可能蒙蔽他人，削弱他们对你的信任。",
+      "mnemonic": "前缀 de-（向下、坏）+ 词根 ceiv（拿、抓，同 receive）→ 使坏抓住别人弱点 → 欺骗。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u1-019",
+      "book": "b3",
+      "unit": 1,
+      "word": "justify",
+      "phoneticUK": "/ˈdʒʌstɪfaɪ/",
+      "phoneticUS": "/ˈdʒʌstɪfaɪ/",
+      "syllables": "jus·ti·fy",
+      "pos": "v.",
+      "meaning": "证明（别人认为不合理的事）有道理；为……辩护",
+      "forms": [
+        "过去式/过去分词：justified",
+        "justification n. 正当理由，辩护"
+      ],
+      "collocations": [
+        "justify doing sth. 证明做某事有道理",
+        "justify oneself 为自己辩解",
+        "justify the cost 证明花销值得"
+      ],
+      "example": "Good intentions do not always justify telling a lie to a close friend.",
+      "exampleCn": "良好的初衷并不总能成为对密友撒谎的正当理由。",
+      "mnemonic": "词根 just（公正的、合理的）+ -ify（使……化）→ 使显得合理 → 证明有道理。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u1-020",
+      "book": "b3",
+      "unit": 1,
+      "word": "frank",
+      "phoneticUK": "/fræŋk/",
+      "phoneticUS": "/fræŋk/",
+      "syllables": "frank",
+      "pos": "adj.",
+      "meaning": "坦率的，坦诚的，直言不讳的",
+      "forms": [
+        "frankly adv. 坦率地，老实说",
+        "frankness n. 坦率"
+      ],
+      "collocations": [
+        "to be frank (with you) 坦白地说",
+        "a frank discussion 坦诚的讨论",
+        "frankly speaking 坦率地讲"
+      ],
+      "example": "To be frank, I think telling the truth gently is better than hiding it.",
+      "exampleCn": "坦白说，我认为温和地道出真相总比隐瞒更好。",
+      "mnemonic": "联想记忆：叫 Frank（弗兰克）的朋友总是“坦率的，直言不讳的”。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u2-001",
+      "book": "b3",
+      "unit": 2,
+      "word": "contribution",
+      "phoneticUK": "/ˌkɒntrɪˈbjuːʃn/",
+      "phoneticUS": "/ˌkɑːntrɪˈbjuːʃn/",
+      "syllables": "con·tri·bu·tion",
+      "pos": "n.",
+      "meaning": "贡献；捐款，捐赠物",
+      "forms": [
+        "contribute v. 贡献；捐献；促成",
+        "contributor n. 贡献者；投稿人"
+      ],
+      "collocations": [
+        "make a contribution to 为……做出贡献",
+        "make a great contribution 做出巨大贡献",
+        "voluntary contribution 自愿捐款"
+      ],
+      "example": "Every small act of kindness can make a meaningful contribution to our community.",
+      "exampleCn": "每一个微小的善举都能为我们的社区做出有意义的贡献。",
+      "mnemonic": "前缀 con-（共同）+ 词根 tribut（给予）+ -ion → 共同给予力量 → 贡献。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u2-002",
+      "book": "b3",
+      "unit": 2,
+      "word": "relief",
+      "phoneticUK": "/rɪˈliːf/",
+      "phoneticUS": "/rɪˈliːf/",
+      "syllables": "re·lief",
+      "pos": "n.",
+      "meaning": "减轻，缓解；宽慰；救济物资",
+      "forms": [
+        "relieve v. 减轻，缓解",
+        "relieved adj. 感到宽慰的"
+      ],
+      "collocations": [
+        "to one's relief 令某人松了一口气的是",
+        "breathe a sigh of relief 如释重负地松了口气",
+        "disaster relief 救灾"
+      ],
+      "example": "Much to the villagers' relief, clean drinking water finally flowed from the new well.",
+      "exampleCn": "令村民们大感宽慰的是，干净的饮用水终于从新井里流了出来。",
+      "mnemonic": "对比记忆：believe → belief，relieve（缓解）→ relief（宽慰，缓解）。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u2-003",
+      "book": "b3",
+      "unit": 2,
+      "word": "shortage",
+      "phoneticUK": "/ˈʃɔːtɪdʒ/",
+      "phoneticUS": "/ˈʃɔːrtɪdʒ/",
+      "syllables": "short·age",
+      "pos": "n.",
+      "meaning": "短缺，不足，缺乏",
+      "forms": [
+        "short adj. 短的；缺乏的",
+        "shorten v. 缩短"
+      ],
+      "collocations": [
+        "water shortage 水资源短缺",
+        "a shortage of 缺乏……",
+        "food shortage 粮食短缺"
+      ],
+      "example": "Many rural areas in Africa suffer from a severe shortage of clean freshwater.",
+      "exampleCn": "非洲许多农村地区面临严重的清洁淡水短缺问题。",
+      "mnemonic": "short（短缺的）+ -age（名词后缀，表状态）→ 短缺，不足。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u2-004",
+      "book": "b3",
+      "unit": 2,
+      "word": "internal",
+      "phoneticUK": "/ɪnˈtɜːnl/",
+      "phoneticUS": "/ɪnˈtɜːrnl/",
+      "syllables": "in·ter·nal",
+      "pos": "adj.",
+      "meaning": "内部的；国内的",
+      "forms": [
+        "internally adv. 在内部",
+        "反义词：external adj. 外部的"
+      ],
+      "collocations": [
+        "internal affairs 内政，内部事务",
+        "internal organs 内脏",
+        "internal motivation 内在动力"
+      ],
+      "example": "Strong internal motivation kept the young volunteer going despite many difficulties.",
+      "exampleCn": "强大的内在动力支撑着这位年轻的志愿者克服重重困难继续前行。",
+      "mnemonic": "词根 inter（在……内部）+ -nal（形容词后缀）→ 内部的；反义词 external。",
+      "isKey": false
+    },
+    {
+      "id": "b3-u2-005",
+      "book": "b3",
+      "unit": 2,
+      "word": "effective",
+      "phoneticUK": "/ɪˈfektɪv/",
+      "phoneticUS": "/ɪˈfektɪv/",
+      "syllables": "ef·fec·tive",
+      "pos": "adj.",
+      "meaning": "有效的，产生预期效果的",
+      "forms": [
+        "effect n. 效果，影响",
+        "effectively adv. 有效地",
+        "ineffective adj. 无效的"
+      ],
+      "collocations": [
+        "take effective measures 采取有效措施",
+        "an effective solution 有效的解决方案",
+        "cost-effective 性价比高的"
+      ],
+      "example": "Building local wells proved to be a simple yet highly effective way to help the community.",
+      "exampleCn": "在当地打井被证明是一种简单而极其有效的帮扶方式。",
+      "mnemonic": "effect（效果）+ -ive（形容词后缀）→ 有效果的 → 有效的。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u2-006",
+      "book": "b3",
+      "unit": 2,
+      "word": "fund",
+      "phoneticUK": "/fʌnd/",
+      "phoneticUS": "/fʌnd/",
+      "syllables": "fund",
+      "pos": "v. / n.",
+      "meaning": "v. 为……提供资金，资助 n. 基金，专款",
+      "forms": [
+        "funding n. 资金，经费",
+        "fundraising n. 筹款活动"
+      ],
+      "collocations": [
+        "raise funds 筹集资金",
+        "fund a project 资助一个项目",
+        "charity fund 慈善基金"
+      ],
+      "example": "The students organised a charity sale to fund the construction of a school library.",
+      "exampleCn": "学生们组织了一场义卖，为建造一所学校图书馆筹措资金。",
+      "mnemonic": "词根 fund（底部、基础）→ 事业发展的经济基础 → 基金，资助。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u2-007",
+      "book": "b3",
+      "unit": 2,
+      "word": "recycle",
+      "phoneticUK": "/ˌriːˈsaɪkl/",
+      "phoneticUS": "/ˌriːˈsaɪkl/",
+      "syllables": "re·cy·cle",
+      "pos": "v.",
+      "meaning": "再利用，回收利用",
+      "forms": [
+        "recycling n. 回收利用",
+        "recyclable adj. 可回收利用的",
+        "recycled adj. 再生利用的"
+      ],
+      "collocations": [
+        "recycle waste 回收废物",
+        "recycle plastic bottles 回收塑料瓶",
+        "recycling bin 回收箱"
+      ],
+      "example": "We can protect the environment by learning to sort and recycle everyday waste.",
+      "exampleCn": "我们可以通过学会分类和回收日常垃圾来保护环境。",
+      "mnemonic": "前缀 re-（再一次）+ cycle（循环）→ 再次进入循环 → 回收利用。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u2-008",
+      "book": "b3",
+      "unit": 2,
+      "word": "earn",
+      "phoneticUK": "/ɜːn/",
+      "phoneticUS": "/ɜːrn/",
+      "syllables": "earn",
+      "pos": "v.",
+      "meaning": "挣（钱）；赢得，博得",
+      "forms": [
+        "earnings n. 收入，薪水",
+        "earner n. 挣钱的人"
+      ],
+      "collocations": [
+        "earn a living 谋生",
+        "earn one's respect 赢得某人的尊重",
+        "earn money 挣钱"
+      ],
+      "example": "Ryan did extra household chores at home to earn money for building a well in Uganda.",
+      "exampleCn": "瑞安在家里多做家务，用来挣钱在乌干达修建水井。",
+      "mnemonic": "词形联想：l + earn → learn（学习）；学好本领才能 earn（挣钱、赢得尊重）。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u2-009",
+      "book": "b3",
+      "unit": 2,
+      "word": "donate",
+      "phoneticUK": "/dəʊˈneɪt/",
+      "phoneticUS": "/ˈdoʊneɪt/",
+      "syllables": "do·nate",
+      "pos": "v.",
+      "meaning": "捐赠，捐献",
+      "forms": [
+        "donation n. 捐赠物，捐款",
+        "donor n. 捐赠者"
+      ],
+      "collocations": [
+        "donate... to... 向……捐赠……",
+        "donate blood 献血",
+        "make a donation 捐款"
+      ],
+      "example": "Hundreds of warm-hearted citizens decided to donate books and clothes to the mountain school.",
+      "exampleCn": "数百名热心市民决定向山区学校捐赠书籍和衣物。",
+      "mnemonic": "词根 don（给予）+ -ate（动词后缀）→ 无偿给予 → 捐赠，捐献。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u2-010",
+      "book": "b3",
+      "unit": 2,
+      "word": "foundation",
+      "phoneticUK": "/faʊnˈdeɪʃn/",
+      "phoneticUS": "/faʊnˈdeɪʃn/",
+      "syllables": "foun·da·tion",
+      "pos": "n.",
+      "meaning": "基金会；基础，地基；建立",
+      "forms": [
+        "found v. 建立，创办",
+        "founder n. 创办者"
+      ],
+      "collocations": [
+        "set up a foundation 建立基金会",
+        "lay a solid foundation for 为……打下坚实基础",
+        "charity foundation 慈善基金会"
+      ],
+      "example": "He set up a foundation to encourage more people to support clean water projects.",
+      "exampleCn": "他成立了一个基金会，鼓励更多人支持清洁水源项目。",
+      "mnemonic": "found（创办、建立）+ -ation（名词后缀）→ 创立的机构或根基 → 基金会，基础。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u2-011",
+      "book": "b3",
+      "unit": 2,
+      "word": "insight",
+      "phoneticUK": "/ˈɪnsaɪt/",
+      "phoneticUS": "/ˈɪnsaɪt/",
+      "syllables": "in·sight",
+      "pos": "n.",
+      "meaning": "顿悟，猛醒；洞察力，深刻见解",
+      "forms": [
+        "insightful adj. 有深刻见解的"
+      ],
+      "collocations": [
+        "gain insight into 深入了解……",
+        "a sudden insight 突然的顿悟",
+        "provide insight into 提供对……的深刻见解"
+      ],
+      "example": "Volunteering in rural communities gave her valuable insight into the challenges local families face.",
+      "exampleCn": "在农村社区做志愿者的经历，让她深刻理解了当地家庭所面临的挑战。",
+      "mnemonic": "合成词：in（向里）+ sight（看）→ 看透事物内部 → 洞察力，顿悟。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u2-012",
+      "book": "b3",
+      "unit": 2,
+      "word": "perseverance",
+      "phoneticUK": "/ˌpɜːsɪˈvɪərəns/",
+      "phoneticUS": "/ˌpɜːrsəˈvɪrəns/",
+      "syllables": "per·se·ver·ance",
+      "pos": "n.",
+      "meaning": "不屈不挠，坚持不懈",
+      "forms": [
+        "persevere v. 坚持，孜孜以求"
+      ],
+      "collocations": [
+        "with great perseverance 以极大的毅力",
+        "courage and perseverance 勇气和毅力",
+        "show perseverance 表现出坚持不懈的精神"
+      ],
+      "example": "Through years of perseverance, the small boy turned his childhood dream into reality.",
+      "exampleCn": "经过多年的坚持不懈，这个小男孩将自己童年的梦想变成了现实。",
+      "mnemonic": "前缀 per-（始终）+ 词根 sever（严肃、严格）+ -ance → 始终严格要求自己 → 坚持不懈。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u2-013",
+      "book": "b3",
+      "unit": 2,
+      "word": "reality",
+      "phoneticUK": "/riˈæləti/",
+      "phoneticUS": "/riˈæləti/",
+      "syllables": "re·al·i·ty",
+      "pos": "n.",
+      "meaning": "真实，现实",
+      "forms": [
+        "real adj. 真实的",
+        "realise v. 实现；意识到",
+        "realistic adj. 现实的"
+      ],
+      "collocations": [
+        "in reality 实际上，事实上",
+        "turn... into reality 把……变成现实",
+        "face reality 面对现实"
+      ],
+      "example": "With the help of generous supporters, the plan to build a clinic became a reality.",
+      "exampleCn": "在慷慨支持者的帮助下，修建诊所的计划变成了现实。",
+      "mnemonic": "real（真实的）+ -ity（名词后缀）→ 真实，现实。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u2-014",
+      "book": "b3",
+      "unit": 2,
+      "word": "extend",
+      "phoneticUK": "/ɪkˈstend/",
+      "phoneticUS": "/ɪkˈstend/",
+      "syllables": "ex·tend",
+      "pos": "v.",
+      "meaning": "持续；延伸；扩大；提供，给予",
+      "forms": [
+        "extension n. 延伸；延期",
+        "extensive adj. 广泛的，大量的"
+      ],
+      "collocations": [
+        "extend a helping hand 伸出援手",
+        "extend the deadline 延长截止日期",
+        "extend thanks to 向……致谢"
+      ],
+      "example": "We should always be ready to extend a helping hand to those in need.",
+      "exampleCn": "我们应当随时准备向有需要的人伸出援手。",
+      "mnemonic": "前缀 ex-（向外）+ 词根 tend（伸展）→ 向外伸展 → 延伸，持续。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u2-015",
+      "book": "b3",
+      "unit": 2,
+      "word": "mission",
+      "phoneticUK": "/ˈmɪʃn/",
+      "phoneticUS": "/ˈmɪʃn/",
+      "syllables": "mis·sion",
+      "pos": "n.",
+      "meaning": "职责；使命；任务",
+      "forms": [
+        "missionary n. 传教士",
+        "同根词：commission n. 委员会；委托"
+      ],
+      "collocations": [
+        "a rescue mission 救援任务",
+        "accomplish a mission 完成使命",
+        "sense of mission 使命感"
+      ],
+      "example": "The medical team set out on a mission to provide free check-ups in remote villages.",
+      "exampleCn": "这支医疗队出发执行一项使命，为偏远村庄提供免费体检。",
+      "mnemonic": "词根 miss（派遣）+ -ion → 被派遣去完成的事 → 使命，任务。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u2-016",
+      "book": "b3",
+      "unit": 2,
+      "word": "disability",
+      "phoneticUK": "/ˌdɪsəˈbɪləti/",
+      "phoneticUS": "/ˌdɪsəˈbɪləti/",
+      "syllables": "dis·a·bil·i·ty",
+      "pos": "n.",
+      "meaning": "残疾，残障",
+      "forms": [
+        "复数：disabilities",
+        "disabled adj. 残障的，有残疾的",
+        "ability n. 能力"
+      ],
+      "collocations": [
+        "people with disabilities 残障人士",
+        "physical disability 身体残疾",
+        "overcome a disability 克服残障"
+      ],
+      "example": "Public transport should be designed to be accessible for people with disabilities.",
+      "exampleCn": "公共交通的设计应当便于残障人士无障碍出行。",
+      "mnemonic": "前缀 dis-（否定、失去）+ ability（能力）→ 丧失部分身体能力 → 残疾，残障。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u2-017",
+      "book": "b3",
+      "unit": 2,
+      "word": "sensitive",
+      "phoneticUK": "/ˈsensətɪv/",
+      "phoneticUS": "/ˈsensətɪv/",
+      "syllables": "sen·si·tive",
+      "pos": "adj.",
+      "meaning": "敏感的，容易生气的；体贴的，善解人意的",
+      "forms": [
+        "sensitively adv. 敏感地",
+        "sensitivity n. 敏感性",
+        "形近词：sensible adj. 明智的"
+      ],
+      "collocations": [
+        "be sensitive to 对……敏感",
+        "a sensitive topic 敏感话题",
+        "sensitive to others' feelings 体察他人的感受"
+      ],
+      "example": "A good volunteer needs to be patient and sensitive to the feelings of the elderly.",
+      "exampleCn": "一名优秀的志愿者需要对老人的感受充满耐心且体贴入微。",
+      "mnemonic": "词根 sens（感觉）+ -itive（形容词后缀）→ 感觉很敏锐的 → 敏感的；区别于 sensible（明智的）。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u2-018",
+      "book": "b3",
+      "unit": 2,
+      "word": "generous",
+      "phoneticUK": "/ˈdʒenərəs/",
+      "phoneticUS": "/ˈdʒenərəs/",
+      "syllables": "gen·er·ous",
+      "pos": "adj.",
+      "meaning": "慷慨的，大方的",
+      "forms": [
+        "generously adv. 慷慨地",
+        "generosity n. 慷慨，大方",
+        "反义词：mean / selfish adj. 吝啬的/自私的"
+      ],
+      "collocations": [
+        "be generous with 在……方面慷慨",
+        "be generous to sb. 对某人慷慨大方",
+        "generous donation 慷慨捐赠"
+      ],
+      "example": "It was very generous of him to donate half of his prize money to the local orphanage.",
+      "exampleCn": "他把一半奖金捐给当地孤儿院，真是非常慷慨。",
+      "mnemonic": "词根 gener（出身、高贵）+ -ous → 贵族般宽宏大量的 → 慷慨的，大方的。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u2-019",
+      "book": "b3",
+      "unit": 2,
+      "word": "hesitate",
+      "phoneticUK": "/ˈhezɪteɪt/",
+      "phoneticUS": "/ˈhezɪteɪt/",
+      "syllables": "hes·i·tate",
+      "pos": "v.",
+      "meaning": "迟疑，犹豫",
+      "forms": [
+        "hesitation n. 犹豫",
+        "hesitant adj. 犹豫的"
+      ],
+      "collocations": [
+        "hesitate to do sth. 犹豫做某事",
+        "don't hesitate to ask 尽管问，不要犹豫",
+        "without hesitation 毫不犹豫地"
+      ],
+      "example": "When Nicholas Winton saw the children in danger, he did not hesitate to take action.",
+      "exampleCn": "当尼古拉斯·温顿看到孩子们身处险境时，他毫不犹豫地采取了行动。",
+      "mnemonic": "词根 hes（粘住）+ -itate → 脚步像粘在地上走不动 → 迟疑，犹豫。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u2-020",
+      "book": "b3",
+      "unit": 2,
+      "word": "assistance",
+      "phoneticUK": "/əˈsɪstəns/",
+      "phoneticUS": "/əˈsɪstəns/",
+      "syllables": "as·sis·tance",
+      "pos": "n.",
+      "meaning": "帮助，援助",
+      "forms": [
+        "assist v. 帮助，协助",
+        "assistant n. 助手，助理"
+      ],
+      "collocations": [
+        "come to one's assistance 前来帮助某人",
+        "with the assistance of 在……的帮助下",
+        "financial assistance 经济援助"
+      ],
+      "example": "With the assistance of local volunteers, the rescued families quickly settled into safe homes.",
+      "exampleCn": "在当地志愿者的协助下，获救的家庭很快安顿进了安全的住所。",
+      "mnemonic": "assist（帮助）+ -ance（名词后缀）→ 帮助，援助。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u3-001",
+      "book": "b3",
+      "unit": 3,
+      "word": "press",
+      "phoneticUK": "/pres/",
+      "phoneticUS": "/pres/",
+      "syllables": "press",
+      "pos": "v. / n.",
+      "meaning": "v. 按，压；敦促 n. 新闻界；印刷机",
+      "forms": [
+        "pressure n. 压力",
+        "pressing adj. 紧迫的"
+      ],
+      "collocations": [
+        "press a button 按下按钮",
+        "printing press 印刷机",
+        "press conference 新闻发布会"
+      ],
+      "example": "Simply press the start button on the screen and the robot will begin scanning the room.",
+      "exampleCn": "只需按下屏幕上的启动按钮，机器人就会开始扫描房间。",
+      "mnemonic": "词根 press（压）→ 用力按压；新闻界用印刷机压印报纸，故也有“新闻界”之意。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u3-002",
+      "book": "b3",
+      "unit": 3,
+      "word": "shoot",
+      "phoneticUK": "/ʃuːt/",
+      "phoneticUS": "/ʃuːt/",
+      "syllables": "shoot",
+      "pos": "v.",
+      "meaning": "射出（光、亮等），放射；射击；拍摄",
+      "forms": [
+        "过去式/过去分词：shot",
+        "shooting n. 射击；拍摄"
+      ],
+      "collocations": [
+        "shoot up 迅速上升，猛增",
+        "shoot a film 拍摄电影",
+        "shoot at 朝……射击"
+      ],
+      "example": "A bright beam of laser light can shoot across the laboratory in an instant.",
+      "exampleCn": "一束明亮的激光瞬间就能射穿整个实验室。",
+      "mnemonic": "注意不规则变化：shoot - shot - shot；别与 shout（大喊）混淆。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u3-003",
+      "book": "b3",
+      "unit": 3,
+      "word": "virtual",
+      "phoneticUK": "/ˈvɜːtʃuəl/",
+      "phoneticUS": "/ˈvɜːrtʃuəl/",
+      "syllables": "vir·tu·al",
+      "pos": "adj.",
+      "meaning": "虚拟的，模拟的；事实上的",
+      "forms": [
+        "virtually adv. 几乎；实际上"
+      ],
+      "collocations": [
+        "virtual reality (VR) 虚拟现实",
+        "virtual classroom 虚拟课堂",
+        "virtual tour 虚拟游览"
+      ],
+      "example": "Virtual reality headsets allow students to explore ancient cities without leaving the classroom.",
+      "exampleCn": "虚拟现实头显设备让学生足不出户就能探索古城。",
+      "mnemonic": "科技高频缩略词 VR 即 Virtual Reality（虚拟现实）。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u3-004",
+      "book": "b3",
+      "unit": 3,
+      "word": "flexible",
+      "phoneticUK": "/ˈfleksəbl/",
+      "phoneticUS": "/ˈfleksəbl/",
+      "syllables": "flex·i·ble",
+      "pos": "adj.",
+      "meaning": "易弯曲的，柔韧的；灵活的",
+      "forms": [
+        "flexibility n. 灵活性，柔韧性",
+        "inflexible adj. 僵化的，不灵活的"
+      ],
+      "collocations": [
+        "flexible battery 柔性电池",
+        "flexible working hours 弹性工作时间",
+        "be flexible about 对……灵活变通"
+      ],
+      "example": "Engineers have developed a flexible screen that can be folded like a piece of paper.",
+      "exampleCn": "工程师们研发出一种可以像纸一样折叠的柔性屏幕。",
+      "mnemonic": "词根 flex（弯曲）+ -ible（能……的）→ 能够弯曲的 → 柔韧的，灵活的。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u3-005",
+      "book": "b3",
+      "unit": 3,
+      "word": "battery",
+      "phoneticUK": "/ˈbætri/",
+      "phoneticUS": "/ˈbætəri/",
+      "syllables": "bat·ter·y",
+      "pos": "n.",
+      "meaning": "电池",
+      "forms": [
+        "复数：batteries"
+      ],
+      "collocations": [
+        "charge a battery 给电池充电",
+        "battery life 电池续航时间",
+        "flat / dead battery 没电的电池"
+      ],
+      "example": "New technology is making electric vehicle batteries lighter and faster to charge.",
+      "exampleCn": "新技术正让电动汽车的电池更轻便、充电更快。",
+      "mnemonic": "bat（拍打）+ -tery → 早期的电池由一排排金属片组成；日常高频词。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u3-006",
+      "book": "b3",
+      "unit": 3,
+      "word": "compute",
+      "phoneticUK": "/kəmˈpjuːt/",
+      "phoneticUS": "/kəmˈpjuːt/",
+      "syllables": "com·pute",
+      "pos": "v.",
+      "meaning": "计算，估算",
+      "forms": [
+        "computer n. 计算机",
+        "computation n. 计算",
+        "computing n. 计算机技术"
+      ],
+      "collocations": [
+        "compute the distance 计算距离",
+        "cloud computing 云计算",
+        "compute accurately 精确计算"
+      ],
+      "example": "Modern supercomputers can compute complex weather models in just a few seconds.",
+      "exampleCn": "现代超级计算机只需几秒钟就能计算出复杂的气象模型。",
+      "mnemonic": "熟词反推：computer（计算机）去掉 -r 就是动词 compute（计算）。",
+      "isKey": false
+    },
+    {
+      "id": "b3-u3-007",
+      "book": "b3",
+      "unit": 3,
+      "word": "capable",
+      "phoneticUK": "/ˈkeɪpəbl/",
+      "phoneticUS": "/ˈkeɪpəbl/",
+      "syllables": "ca·pa·ble",
+      "pos": "adj.",
+      "meaning": "有能力的，能干的",
+      "forms": [
+        "capability n. 能力，才能",
+        "incapable adj. 无能力的"
+      ],
+      "collocations": [
+        "be capable of (doing) sth. 有能力做某事",
+        "a capable scientist 有能力的科学家",
+        "beyond one's capability 超出某人的能力"
+      ],
+      "example": "Artificial intelligence is now capable of analysing vast amounts of medical data.",
+      "exampleCn": "人工智能如今有能力分析海量的医疗数据。",
+      "mnemonic": "词根 cap（抓、拿得住）+ -able（能……的）→ 能拿得住事情的 → 有能力的。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u3-008",
+      "book": "b3",
+      "unit": 3,
+      "word": "desire",
+      "phoneticUK": "/dɪˈzaɪə(r)/",
+      "phoneticUS": "/dɪˈzaɪər/",
+      "syllables": "de·sire",
+      "pos": "n. / v.",
+      "meaning": "n. 渴望，欲望 v. 渴望，期望",
+      "forms": [
+        "desirable adj. 令人向往的；可取的",
+        "desired adj. 期望的"
+      ],
+      "collocations": [
+        "have a strong desire to do sth. 强烈渴望做某事",
+        "satisfy one's desire 满足某人的愿望",
+        "desire for knowledge 求知欲"
+      ],
+      "example": "Human curiosity and the desire to solve real-world problems drive scientific invention.",
+      "exampleCn": "人类的好奇心以及解决现实问题的渴望推动着科学发明。",
+      "mnemonic": "词根 de- + sire（星星，拉丁语 sidus）→ 望着星星许愿 → 渴望。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u3-009",
+      "book": "b3",
+      "unit": 3,
+      "word": "passive",
+      "phoneticUK": "/ˈpæsɪv/",
+      "phoneticUS": "/ˈpæsɪv/",
+      "syllables": "pas·sive",
+      "pos": "adj.",
+      "meaning": "被动的；消极的",
+      "forms": [
+        "passively adv. 被动地",
+        "反义词：active adj. 主动的，积极的"
+      ],
+      "collocations": [
+        "passive voice 被动语态",
+        "play a passive role 扮演被动角色",
+        "passive attitude 消极态度"
+      ],
+      "example": "Students should be active explorers in the lab rather than passive listeners.",
+      "exampleCn": "学生在实验室里应当是主动的探索者，而非被动的听众。",
+      "mnemonic": "词根 pass（承受）+ -ive → 只是一味承受的 → 被动的；反义词 active。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u3-010",
+      "book": "b3",
+      "unit": 3,
+      "word": "significant",
+      "phoneticUK": "/sɪɡˈnɪfɪkənt/",
+      "phoneticUS": "/sɪɡˈnɪfɪkənt/",
+      "syllables": "sig·nif·i·cant",
+      "pos": "adj.",
+      "meaning": "重要的，影响深远的；显著的",
+      "forms": [
+        "significantly adv. 显著地，重大地",
+        "significance n. 重要性，意义",
+        "insignificant adj. 微不足道的"
+      ],
+      "collocations": [
+        "play a significant role in 在……中起重要作用",
+        "significant progress 显著进步",
+        "be of great significance 具有重要意义"
+      ],
+      "example": "The discovery of penicillin marked a significant turning point in modern medicine.",
+      "exampleCn": "青霉素的发现标志着现代医学的一个重要转折点。",
+      "mnemonic": "词根 sign（记号）+ fic（做）+ -ant → 值得做记号标出来的 → 重要的，显著的。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u3-011",
+      "book": "b3",
+      "unit": 3,
+      "word": "injure",
+      "phoneticUK": "/ˈɪndʒə(r)/",
+      "phoneticUS": "/ˈɪndʒər/",
+      "syllables": "in·jure",
+      "pos": "v.",
+      "meaning": "使受伤，弄伤",
+      "forms": [
+        "injured adj. 受伤的",
+        "injury n. 伤害，损伤"
+      ],
+      "collocations": [
+        "seriously injured 重伤",
+        "injure oneself 弄伤自己",
+        "the injured 伤者"
+      ],
+      "example": "Wear safety goggles during the experiment so you do not injure your eyes.",
+      "exampleCn": "做实验时请戴上护目镜，以免伤到眼睛。",
+      "mnemonic": "前缀 in-（不）+ 词根 jur（公正、法律）→ 造成不公的损害 → 使受伤。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u3-012",
+      "book": "b3",
+      "unit": 3,
+      "word": "accurate",
+      "phoneticUK": "/ˈækjərət/",
+      "phoneticUS": "/ˈækjərət/",
+      "syllables": "ac·cu·rate",
+      "pos": "adj.",
+      "meaning": "精确的，准确的",
+      "forms": [
+        "accurately adv. 精确地",
+        "accuracy n. 精确性，准确性",
+        "inaccurate adj. 不准确的"
+      ],
+      "collocations": [
+        "accurate data 精确的数据",
+        "accurate measurement 准确测量",
+        "be accurate to 精确到……"
+      ],
+      "example": "Scientists repeated the test three times to ensure the measurements were completely accurate.",
+      "exampleCn": "科学家们重复测试了三次，以确保测量结果完全准确。",
+      "mnemonic": "前缀 ac-（加强）+ 词根 cur（关心、细心）+ -ate → 做得十分细心 → 精确的。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u3-013",
+      "book": "b3",
+      "unit": 3,
+      "word": "minor",
+      "phoneticUK": "/ˈmaɪnə(r)/",
+      "phoneticUS": "/ˈmaɪnər/",
+      "syllables": "mi·nor",
+      "pos": "adj. / n.",
+      "meaning": "adj. 小的；次要的；轻微的 n. 未成年人",
+      "forms": [
+        "minority n. 少数；少数民族",
+        "反义词：major adj. 主要的，重大的"
+      ],
+      "collocations": [
+        "minor injury 轻伤",
+        "minor detail 细枝末节",
+        "make minor adjustments 做微调"
+      ],
+      "example": "Only a few minor adjustments were needed before the prototype worked smoothly.",
+      "exampleCn": "只需做几处微调，这个原型机就能顺畅运转了。",
+      "mnemonic": "词根 min（小，如 mini）+ -or → 较小的，次要的；反义词 major。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u3-014",
+      "book": "b3",
+      "unit": 3,
+      "word": "origin",
+      "phoneticUK": "/ˈɒrɪdʒɪn/",
+      "phoneticUS": "/ˈɔːrɪdʒɪn/",
+      "syllables": "or·i·gin",
+      "pos": "n.",
+      "meaning": "起源，起因；出身",
+      "forms": [
+        "original adj. 最初的；原创的",
+        "originally adv. 最初，原本",
+        "originate v. 起源于"
+      ],
+      "collocations": [
+        "the origin of species 物种起源",
+        "trace the origin of 追溯……的起源",
+        "country of origin 原产国"
+      ],
+      "example": "Astronomers continue to study distant galaxies to uncover the origin of the universe.",
+      "exampleCn": "天文学家不断研究遥远的星系，以揭示宇宙的起源。",
+      "mnemonic": "词根 ori（升起、开始）+ -gin → 事物升起开始的地方 → 起源。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u3-015",
+      "book": "b3",
+      "unit": 3,
+      "word": "extraordinary",
+      "phoneticUK": "/ɪkˈstrɔːdnri/",
+      "phoneticUS": "/ɪkˈstrɔːrdəneri/",
+      "syllables": "ex·traor·di·nar·y",
+      "pos": "adj.",
+      "meaning": "非凡的，出色的；意想不到的",
+      "forms": [
+        "extraordinarily adv. 极其，非凡地",
+        "ordinary adj. 普通的，平凡的"
+      ],
+      "collocations": [
+        "extraordinary achievement 非凡成就",
+        "extraordinary talent 出众的才华",
+        "an extraordinary discovery 惊人的发现"
+      ],
+      "example": "Marie Curie showed extraordinary determination throughout her scientific career.",
+      "exampleCn": "居里夫人在她的整个科研生涯中都展现出非凡的毅力。",
+      "mnemonic": "前缀 extra-（超出）+ ordinary（普通的）→ 超出寻常的 → 非凡的。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u3-016",
+      "book": "b3",
+      "unit": 3,
+      "word": "brilliant",
+      "phoneticUK": "/ˈbrɪliənt/",
+      "phoneticUS": "/ˈbrɪliənt/",
+      "syllables": "bril·liant",
+      "pos": "adj.",
+      "meaning": "聪颖的，才华横溢的；灿烂的，绝妙的",
+      "forms": [
+        "brilliantly adv. 辉煌地，出色地",
+        "brilliance n. 才华；光辉"
+      ],
+      "collocations": [
+        "a brilliant idea 绝妙的主意",
+        "a brilliant scientist 才华横溢的科学家",
+        "brilliant sunshine 灿烂的阳光"
+      ],
+      "example": "Newton was one of the most brilliant physicists in human history.",
+      "exampleCn": "牛顿是人类历史上最才华横溢的物理学家之一。",
+      "mnemonic": "词根 brill（闪耀）+ -iant → 如宝石般闪闪发光的 → 才华横溢的，灿烂的。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u3-017",
+      "book": "b3",
+      "unit": 3,
+      "word": "theory",
+      "phoneticUK": "/ˈθɪəri/",
+      "phoneticUS": "/ˈθiːəri/",
+      "syllables": "the·o·ry",
+      "pos": "n.",
+      "meaning": "学说，理论",
+      "forms": [
+        "复数：theories",
+        "theoretical adj. 理论上的"
+      ],
+      "collocations": [
+        "in theory 理论上",
+        "put forward a theory 提出一个理论",
+        "theory of relativity 相对论"
+      ],
+      "example": "Every scientific theory must be tested repeatedly through careful experiments.",
+      "exampleCn": "每一个科学理论都必须通过严谨的实验反复检验。",
+      "mnemonic": "词根 theor（观看、思考）+ -y → 深入观察思考后总结出的规律 → 理论。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u3-018",
+      "book": "b3",
+      "unit": 3,
+      "word": "cure",
+      "phoneticUK": "/kjʊə(r)/",
+      "phoneticUS": "/kjʊr/",
+      "syllables": "cure",
+      "pos": "n. / v.",
+      "meaning": "n. 药剂；疗法 v. 治愈；解决（问题）",
+      "forms": [
+        "curable adj. 可治愈的",
+        "incurable adj. 无法治愈的"
+      ],
+      "collocations": [
+        "a cure for ……的疗法/药物",
+        "cure sb. of sth. 治愈某人的某种疾病或坏习惯",
+        "prevention is better than cure 预防胜于治疗"
+      ],
+      "example": "Medical researchers are working around the clock to find an effective cure for the disease.",
+      "exampleCn": "医学研究人员正夜以继日地工作，寻找治疗这种疾病的有效方法。",
+      "mnemonic": "词根 cur（关心、照料）+ e → 细心照料病人使其康复 → 治愈，疗法。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u3-019",
+      "book": "b3",
+      "unit": 3,
+      "word": "attach",
+      "phoneticUK": "/əˈtætʃ/",
+      "phoneticUS": "/əˈtætʃ/",
+      "syllables": "at·tach",
+      "pos": "v.",
+      "meaning": "系，绑，贴；重视；附上",
+      "forms": [
+        "attached adj. 附属于；依恋的",
+        "attachment n. 附件；依恋"
+      ],
+      "collocations": [
+        "attach... to... 把……系在/贴在……上",
+        "attach great importance to 高度重视",
+        "be attached to 附属于；喜爱"
+      ],
+      "example": "In the famous story, Franklin attached a metal key to the string of his kite.",
+      "exampleCn": "在那个著名的故事里，富兰克林在风筝线上系了一把金属钥匙。",
+      "mnemonic": "前缀 at-（朝向）+ tach（钉子、扣子）→ 用扣子扣在一起 → 系，贴，附上。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u3-020",
+      "book": "b3",
+      "unit": 3,
+      "word": "conduct",
+      "phoneticUK": "/kənˈdʌkt/",
+      "phoneticUS": "/kənˈdʌkt/",
+      "syllables": "con·duct",
+      "pos": "v. / n.",
+      "meaning": "v. 传导（热、电）；实施，进行；指挥 n. 行为，举止",
+      "forms": [
+        "conductor n. 导体；指挥；售票员",
+        "名词读音：/ˈkɒndʌkt/"
+      ],
+      "collocations": [
+        "conduct an experiment 进行实验",
+        "conduct electricity 导电",
+        "conduct a survey 开展调查"
+      ],
+      "example": "Copper is widely used in electrical cables because it can conduct electricity very well.",
+      "exampleCn": "铜被广泛用于电缆中，因为它的导电性能非常好。",
+      "mnemonic": "前缀 con-（共同）+ 词根 duct（引导）→ 引导电流通过或引导实验进行 → 传导，实施。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u4-001",
+      "book": "b3",
+      "unit": 4,
+      "word": "greet",
+      "phoneticUK": "/ɡriːt/",
+      "phoneticUS": "/ɡriːt/",
+      "syllables": "greet",
+      "pos": "v.",
+      "meaning": "问候，迎接，招呼",
+      "forms": [
+        "greeting n. 问候，招呼",
+        "形近词：great adj. 伟大的"
+      ],
+      "collocations": [
+        "greet sb. with a smile 微笑着迎接某人",
+        "be greeted by 映入……眼帘；受到……的欢迎",
+        "send greetings to 向……致意"
+      ],
+      "example": "Visitors entering the Louvre are greeted by magnificent sculptures at the top of the stairs.",
+      "exampleCn": "走进卢浮宫的游客在楼梯顶端便会迎来宏伟雕塑的视觉震撼。",
+      "mnemonic": "联想：green（绿色）+ meet（遇见）→ 在绿树成荫处遇见朋友互相“问候”。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u4-002",
+      "book": "b3",
+      "unit": 4,
+      "word": "broadcast",
+      "phoneticUK": "/ˈbrɔːdkɑːst/",
+      "phoneticUS": "/ˈbrɔːdkæst/",
+      "syllables": "broad·cast",
+      "pos": "n. / v.",
+      "meaning": "n. 广播节目，电视节目 v. 广播，播送",
+      "forms": [
+        "过去式/过去分词：broadcast / broadcasted",
+        "broadcaster n. 广播员，播音员"
+      ],
+      "collocations": [
+        "live broadcast 现场直播",
+        "broadcast live 进行直播",
+        "news broadcast 新闻广播"
+      ],
+      "example": "The art museum launched a live broadcast so audiences around the world could admire the masterpieces.",
+      "exampleCn": "美术馆开启了现场直播，让世界各地的观众都能欣赏这些杰作。",
+      "mnemonic": "合成词：broad（宽广的）+ cast（投掷、撒播）→ 向广大范围撒播信号 → 广播，播送。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u4-003",
+      "book": "b3",
+      "unit": 4,
+      "word": "load",
+      "phoneticUK": "/ləʊd/",
+      "phoneticUS": "/loʊd/",
+      "syllables": "load",
+      "pos": "n. / v.",
+      "meaning": "n. 某物的量；负担，负荷 v. 装载，加载",
+      "forms": [
+        "download v. 下载",
+        "upload v. 上传",
+        "overload v. 超载"
+      ],
+      "collocations": [
+        "loads of / a load of 大量，许多",
+        "take a load off one's mind 如释重负",
+        "load... onto... 把……装上……"
+      ],
+      "example": "There are loads of fascinating artworks inside the gallery waiting to be discovered.",
+      "exampleCn": "画廊里有大量迷人的艺术品等待人们去发掘。",
+      "mnemonic": "联想：road（道路）上的卡车装着沉重的 load（货物、负荷）。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u4-004",
+      "book": "b3",
+      "unit": 4,
+      "word": "battle",
+      "phoneticUK": "/ˈbætl/",
+      "phoneticUS": "/ˈbætl/",
+      "syllables": "bat·tle",
+      "pos": "n. / v.",
+      "meaning": "n. 战斗，战役 v. 搏斗，奋斗",
+      "forms": [
+        "battlefield n. 战场",
+        "近义词：fight / struggle"
+      ],
+      "collocations": [
+        "win / lose a battle 赢得/输掉一场战斗",
+        "battle against 与……作斗争",
+        "a battle of wits 斗智"
+      ],
+      "example": "The marble statue looks as if the goddess has just won a fierce battle at sea.",
+      "exampleCn": "这座大理石雕像看起来仿佛女神刚刚赢得了一场激烈的海战。",
+      "mnemonic": "bat（打，如球拍）+ -tle → 互相击打的场面 → 战斗，战役。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u4-005",
+      "book": "b3",
+      "unit": 4,
+      "word": "fold",
+      "phoneticUK": "/fəʊld/",
+      "phoneticUS": "/foʊld/",
+      "syllables": "fold",
+      "pos": "v. / n.",
+      "meaning": "v. 折起，折叠 n. 褶皱",
+      "forms": [
+        "unfold v. 展开，打开",
+        "folding adj. 可折叠的"
+      ],
+      "collocations": [
+        "fold up 折叠起来",
+        "fold one's arms 双臂交叉",
+        "paper folding 折纸"
+      ],
+      "example": "Look at how skillfully the sculptor carved every single fold in the stone dress.",
+      "exampleCn": "看看雕塑家把石雕衣裙上的每一道褶皱雕刻得多么精妙。",
+      "mnemonic": "对比记忆：hold（拿住）→ fold（折叠）；加前缀 un- 变为 unfold（展开）。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u4-006",
+      "book": "b3",
+      "unit": 4,
+      "word": "sculptor",
+      "phoneticUK": "/ˈskʌlptə(r)/",
+      "phoneticUS": "/ˈskʌlptər/",
+      "syllables": "sculp·tor",
+      "pos": "n.",
+      "meaning": "雕刻家，雕塑家",
+      "forms": [
+        "sculpture n. 雕塑，雕像",
+        "sculpt v. 雕刻，塑造"
+      ],
+      "collocations": [
+        "a famous sculptor 著名雕塑家",
+        "stone sculpture 石雕",
+        "modern sculptor 现代雕塑家"
+      ],
+      "example": "The sculptor spent nearly three years shaping the giant block of marble into a lifelike figure.",
+      "exampleCn": "这位雕塑家花了近三年时间，把一块巨型大理石雕琢成栩栩如生的人物。",
+      "mnemonic": "词根 sculpt（雕刻）+ -or（表人）→ 雕刻家，雕塑家。",
+      "isKey": false
+    },
+    {
+      "id": "b3-u4-007",
+      "book": "b3",
+      "unit": 4,
+      "word": "portrait",
+      "phoneticUK": "/ˈpɔːtrət/",
+      "phoneticUS": "/ˈpɔːrtrət/",
+      "syllables": "por·trait",
+      "pos": "n.",
+      "meaning": "人物照片；肖像，画像",
+      "forms": [
+        "portray v. 描绘，刻画",
+        "self-portrait n. 自画像"
+      ],
+      "collocations": [
+        "paint a portrait 画肖像",
+        "a family portrait 全家福",
+        "portrait painting 肖像画"
+      ],
+      "example": "The Mona Lisa is perhaps the most widely recognised portrait in the world.",
+      "exampleCn": "《蒙娜丽莎》或许是世界上最广为人知的肖像画。",
+      "mnemonic": "词根 por-（向前）+ trait（拉、画）→ 把人物特征画出来 → 肖像。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u4-008",
+      "book": "b3",
+      "unit": 4,
+      "word": "exhibition",
+      "phoneticUK": "/ˌeksɪˈbɪʃn/",
+      "phoneticUS": "/ˌeksɪˈbɪʃn/",
+      "syllables": "ex·hi·bi·tion",
+      "pos": "n.",
+      "meaning": "展出，展览；展览会",
+      "forms": [
+        "exhibit v. 展览，展出 n. 展品"
+      ],
+      "collocations": [
+        "art exhibition 艺术展",
+        "on exhibition 正在展出",
+        "hold an exhibition 举办展览"
+      ],
+      "example": "Our school is holding a student painting exhibition in the main hall this weekend.",
+      "exampleCn": "我们学校本周末将在主大厅举办一场学生画展。",
+      "mnemonic": "exhibit（展出，ex-向外 + hibit拿住 → 拿出来给人看）+ -ion → 展览。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u4-009",
+      "book": "b3",
+      "unit": 4,
+      "word": "neighbourhood",
+      "phoneticUK": "/ˈneɪbəhʊd/",
+      "phoneticUS": "/ˈneɪbərhʊd/",
+      "syllables": "neigh·bour·hood",
+      "pos": "n.",
+      "meaning": "社区，街坊；附近地区",
+      "forms": [
+        "美式拼写：neighborhood",
+        "neighbour n. 邻居"
+      ],
+      "collocations": [
+        "in the neighbourhood 在附近",
+        "quiet neighbourhood 安静的社区",
+        "neighbourhood community 街坊社区"
+      ],
+      "example": "Colourful murals painted by local artists have brought new life to the old neighbourhood.",
+      "exampleCn": "当地艺术家绘制的绚丽壁画为这个老街区注入了新的活力。",
+      "mnemonic": "neighbour（邻居）+ -hood（表区域、集合名词后缀）→ 邻里所在的社区，街坊。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u4-010",
+      "book": "b3",
+      "unit": 4,
+      "word": "calligraphy",
+      "phoneticUK": "/kəˈlɪɡrəfi/",
+      "phoneticUS": "/kəˈlɪɡrəfi/",
+      "syllables": "cal·lig·ra·phy",
+      "pos": "n.",
+      "meaning": "书法",
+      "forms": [
+        "calligrapher n. 书法家"
+      ],
+      "collocations": [
+        "Chinese calligraphy 中国书法",
+        "practise calligraphy 练习书法",
+        "calligraphy brush 毛笔"
+      ],
+      "example": "Practising Chinese calligraphy requires patience, concentration, and steady brush control.",
+      "exampleCn": "练习中国书法需要耐心、专注以及稳健的运笔控制力。",
+      "mnemonic": "词根 calli（美丽的）+ graph（写）+ -y → 美丽的书写艺术 → 书法。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u4-011",
+      "book": "b3",
+      "unit": 4,
+      "word": "porcelain",
+      "phoneticUK": "/ˈpɔːsəlɪn/",
+      "phoneticUS": "/ˈpɔːrsəlɪn/",
+      "syllables": "por·ce·lain",
+      "pos": "n.",
+      "meaning": "瓷器",
+      "forms": [
+        "近义词：china n. 瓷器"
+      ],
+      "collocations": [
+        "blue-and-white porcelain 青花瓷",
+        "porcelain vase 瓷花瓶",
+        "fine porcelain 精美瓷器"
+      ],
+      "example": "Jingdezhen has been celebrated for centuries as the capital of fine Chinese porcelain.",
+      "exampleCn": "景德镇数百年来一直被誉为中国精美瓷器之都。",
+      "mnemonic": "词源来自意大利语 porcellana（白润光滑的贝壳）→ 如贝壳般洁白细腻的“瓷器”。",
+      "isKey": false
+    },
+    {
+      "id": "b3-u4-012",
+      "book": "b3",
+      "unit": 4,
+      "word": "demonstrate",
+      "phoneticUK": "/ˈdemənstreɪt/",
+      "phoneticUS": "/ˈdemənstreɪt/",
+      "syllables": "dem·on·strate",
+      "pos": "v.",
+      "meaning": "示范，演示；证明；表达",
+      "forms": [
+        "demonstration n. 示范；证明；游行",
+        "demonstrator n. 演示者"
+      ],
+      "collocations": [
+        "demonstrate how to do sth. 示范如何做某事",
+        "demonstrate one's skill 展示技艺",
+        "clearly demonstrate 清楚地证明"
+      ],
+      "example": "The master artist used a fine brush to demonstrate traditional ink-wash painting techniques.",
+      "exampleCn": "这位艺术大师用一支细毛笔示范了传统水墨画技法。",
+      "mnemonic": "前缀 de-（完全）+ 词根 monstr（展示）+ -ate → 完整地展示出来 → 示范，证明。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u4-013",
+      "book": "b3",
+      "unit": 4,
+      "word": "vividly",
+      "phoneticUK": "/ˈvɪvɪdli/",
+      "phoneticUS": "/ˈvɪvɪdli/",
+      "syllables": "viv·id·ly",
+      "pos": "adv.",
+      "meaning": "生动地，逼真地",
+      "forms": [
+        "vivid adj. 生动的，逼真的；鲜艳的",
+        "vividness n. 生动性"
+      ],
+      "collocations": [
+        "remember vividly 清晰地记得",
+        "describe vividly 生动地描绘",
+        "vividly capture 逼真地捕捉"
+      ],
+      "example": "Han Gan's paintings vividly capture the strength and spirit of the imperial horses.",
+      "exampleCn": "韩干的画作生动地捕捉到了皇家骏马的力量与神韵。",
+      "mnemonic": "vivid（生动的，词根 viv 表生命）+ -ly（副词后缀）→ 栩栩如生地，生动地。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u4-014",
+      "book": "b3",
+      "unit": 4,
+      "word": "elegant",
+      "phoneticUK": "/ˈelɪɡənt/",
+      "phoneticUS": "/ˈelɪɡənt/",
+      "syllables": "el·e·gant",
+      "pos": "adj.",
+      "meaning": "高雅的，优美的，雅致的",
+      "forms": [
+        "elegantly adv. 优雅地",
+        "elegance n. 优雅，高雅"
+      ],
+      "collocations": [
+        "an elegant design 雅致的设计",
+        "elegant movement 优美的动作",
+        "simple and elegant 简洁大方"
+      ],
+      "example": "The pavilion stands beside the lake with an elegant roof that curves gently upward.",
+      "exampleCn": "那座亭子矗立在湖畔，飞檐优雅地微微上翘。",
+      "mnemonic": "前缀 e-（出）+ 词根 leg（挑选）+ -ant → 精挑细选出来的 → 高雅的，优美的。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u4-015",
+      "book": "b3",
+      "unit": 4,
+      "word": "carve",
+      "phoneticUK": "/kɑːv/",
+      "phoneticUS": "/kɑːrv/",
+      "syllables": "carve",
+      "pos": "v.",
+      "meaning": "刻，雕刻；切开",
+      "forms": [
+        "carving n. 雕刻品，雕刻术",
+        "carved adj. 雕刻的"
+      ],
+      "collocations": [
+        "carve... out of... 用……雕刻出……",
+        "carve one's name on 在……上刻下名字",
+        "wood carving 木雕"
+      ],
+      "example": "Skilled craftsmen can carve delicate patterns out of bamboo, wood, or jade.",
+      "exampleCn": "技艺精湛的工匠可以用竹子、木头或玉石雕刻出精巧的图案。",
+      "mnemonic": "形近词联想：curve（弯曲）vs. carve（雕刻，一刀一刀刻出线条）。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u4-016",
+      "book": "b3",
+      "unit": 4,
+      "word": "contemporary",
+      "phoneticUK": "/kənˈtemprəri/",
+      "phoneticUS": "/kənˈtempəreri/",
+      "syllables": "con·tem·po·rar·y",
+      "pos": "adj. / n.",
+      "meaning": "adj. 当代的；同时代的 n. 同代人",
+      "forms": [
+        "复数：contemporaries"
+      ],
+      "collocations": [
+        "contemporary art 当代艺术",
+        "contemporary society 当代社会",
+        "one's contemporaries 某人的同代人"
+      ],
+      "example": "The gallery blends traditional folk craft with bold contemporary art installations.",
+      "exampleCn": "这家美术馆将传统民间工艺与大胆的当代艺术装置融为一体。",
+      "mnemonic": "前缀 con-（共同）+ 词根 tempor（时间）+ -ary → 处于同一时代的 → 当代的，同时代的。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u4-017",
+      "book": "b3",
+      "unit": 4,
+      "word": "lack",
+      "phoneticUK": "/læk/",
+      "phoneticUS": "/læk/",
+      "syllables": "lack",
+      "pos": "v. / n.",
+      "meaning": "v. 没有，缺乏 n. 缺乏，不足",
+      "forms": [
+        "lacking adj. 缺乏的，不足的"
+      ],
+      "collocations": [
+        "a lack of 缺乏……",
+        "for lack of 因为缺乏……",
+        "be lacking in 在……方面缺乏"
+      ],
+      "example": "Though his early studio was modest, the painter never lacked imagination or passion.",
+      "exampleCn": "尽管早年的画室十分简陋，这位画家却从未缺乏想象力和热情。",
+      "mnemonic": "对比记忆：luck（运气）vs. lack（缺乏）→ 缺乏（lack）努力光靠运气（luck）是不行的。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u4-018",
+      "book": "b3",
+      "unit": 4,
+      "word": "stimulate",
+      "phoneticUK": "/ˈstɪmjuleɪt/",
+      "phoneticUS": "/ˈstɪmjuleɪt/",
+      "syllables": "stim·u·late",
+      "pos": "v.",
+      "meaning": "刺激，促使，促进，激发",
+      "forms": [
+        "stimulation n. 刺激，激励",
+        "stimulating adj. 令人振奋的，启发思考的"
+      ],
+      "collocations": [
+        "stimulate interest in 激发对……的兴趣",
+        "stimulate creativity 激发创造力",
+        "stimulate economic growth 刺激经济增长"
+      ],
+      "example": "Visiting art museums can stimulate students' creativity and broaden their cultural horizons.",
+      "exampleCn": "参观美术馆能够激发学生的创造力，拓宽他们的文化视野。",
+      "mnemonic": "词根 stimul（刺、赶牲口的刺棒）+ -ate → 刺一下以促使前进 → 刺激，激发。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u4-019",
+      "book": "b3",
+      "unit": 4,
+      "word": "magnificent",
+      "phoneticUK": "/mæɡˈnɪfɪsnt/",
+      "phoneticUS": "/mæɡˈnɪfɪsnt/",
+      "syllables": "mag·nif·i·cent",
+      "pos": "adj.",
+      "meaning": "宏伟的，壮丽的，极好的",
+      "forms": [
+        "magnificently adv. 宏伟地，壮丽地",
+        "magnificence n. 宏伟，壮丽"
+      ],
+      "collocations": [
+        "a magnificent view 壮丽的景色",
+        "magnificent architecture 宏伟的建筑",
+        "magnificent performance 精彩绝伦的表演"
+      ],
+      "example": "Standing before the magnificent painting, everyone fell silent in admiration.",
+      "exampleCn": "站在这幅气势恢宏的画作前，所有人都由衷赞叹，陷入了静默。",
+      "mnemonic": "词根 magn（大）+ fic（做）+ -ent → 做得极其宏大的 → 宏伟的，壮丽的。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u4-020",
+      "book": "b3",
+      "unit": 4,
+      "word": "sponsor",
+      "phoneticUK": "/ˈspɒnsə(r)/",
+      "phoneticUS": "/ˈspɑːnsər/",
+      "syllables": "spon·sor",
+      "pos": "v. / n.",
+      "meaning": "v. 资助，赞助 n. 赞助商，资助者",
+      "forms": [
+        "sponsorship n. 赞助，资助"
+      ],
+      "collocations": [
+        "sponsor an exhibition 赞助一场展览",
+        "main sponsor 主要赞助商",
+        "sponsored by 由……赞助"
+      ],
+      "example": "A local cultural foundation agreed to sponsor the young painter's studies in the capital.",
+      "exampleCn": "当地一家文化基金会同意资助这位年轻画家前往京城深造。",
+      "mnemonic": "词根 spons（承诺、担保，同 response）+ -or → 承诺出钱支持的人 → 赞助商，资助。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u5-001",
+      "book": "b3",
+      "unit": 5,
+      "word": "initial",
+      "phoneticUK": "/ɪˈnɪʃl/",
+      "phoneticUS": "/ɪˈnɪʃl/",
+      "syllables": "in·i·tial",
+      "pos": "adj. / n.",
+      "meaning": "adj. 开始的，最初的 n. 首字母",
+      "forms": [
+        "initially adv. 最初，起初",
+        "initiate v. 发起，开始"
+      ],
+      "collocations": [
+        "initial stage 初始阶段",
+        "initial reaction 最初的反应",
+        "initial plan 初步计划"
+      ],
+      "example": "Despite initial doubts, the climbing team successfully reached the base camp on schedule.",
+      "exampleCn": "尽管起初有过疑虑，登山队还是按计划顺利抵达了大本营。",
+      "mnemonic": "前缀 in-（进入）+ 词根 it（走）+ -ial → 刚走进去的时候 → 最初的。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u5-002",
+      "book": "b3",
+      "unit": 5,
+      "word": "thus",
+      "phoneticUK": "/ðʌs/",
+      "phoneticUS": "/ðʌs/",
+      "syllables": "thus",
+      "pos": "adv.",
+      "meaning": "因此，从而；如此",
+      "forms": [
+        "近义词：therefore adv. 因此"
+      ],
+      "collocations": [
+        "thus far 到目前为止",
+        "and thus 从而，因此",
+        "thus making it possible 从而使之成为可能"
+      ],
+      "example": "The weather suddenly worsened, thus forcing the explorers to delay their final push.",
+      "exampleCn": "天气突然恶化，从而迫使探险者推迟了最后的冲顶。",
+      "mnemonic": "写作高级衔接副词，相当于 therefore，常接现在分词短语表自然结果。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u5-003",
+      "book": "b3",
+      "unit": 5,
+      "word": "zone",
+      "phoneticUK": "/zəʊn/",
+      "phoneticUS": "/zoʊn/",
+      "syllables": "zone",
+      "pos": "n.",
+      "meaning": "地区，地带，区域",
+      "forms": [
+        "近义词：area / region n. 地区"
+      ],
+      "collocations": [
+        "comfort zone 舒适区",
+        "time zone 时区",
+        "death zone 死亡地带（高海拔缺氧区）"
+      ],
+      "example": "Adventure often begins the moment you dare to step out of your comfort zone.",
+      "exampleCn": "冒险往往始于你敢于走出舒适区的那一刻。",
+      "mnemonic": "谐音“纵”→ 纵横划分出来的地理区域 → 地区，地带。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u5-004",
+      "book": "b3",
+      "unit": 5,
+      "word": "oxygen",
+      "phoneticUK": "/ˈɒksɪdʒən/",
+      "phoneticUS": "/ˈɑːksɪdʒən/",
+      "syllables": "ox·y·gen",
+      "pos": "n.",
+      "meaning": "氧气",
+      "forms": [
+        "化学符号：O2"
+      ],
+      "collocations": [
+        "lack of oxygen 缺氧",
+        "oxygen mask 氧气面罩",
+        "oxygen tank 氧气瓶"
+      ],
+      "example": "At extremely high altitudes, climbers must carry extra oxygen to breathe safely.",
+      "exampleCn": "在极高海拔地区，登山者必须携带额外氧气才能安全呼吸。",
+      "mnemonic": "词根 oxy（氧、酸）+ gen（产生）→ 氧气（化学符号 O₂）。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u5-005",
+      "book": "b3",
+      "unit": 5,
+      "word": "border",
+      "phoneticUK": "/ˈbɔːdə(r)/",
+      "phoneticUS": "/ˈbɔːrdər/",
+      "syllables": "bor·der",
+      "pos": "n. / v.",
+      "meaning": "n. 国界，边界；边缘 v. 与……接壤",
+      "forms": [
+        "borderline n. 边界线"
+      ],
+      "collocations": [
+        "cross the border 越过边境",
+        "on the border of 在……边界上；濒临",
+        "border on 接壤；接近"
+      ],
+      "example": "Mount Qomolangma lies on the border between China and Nepal.",
+      "exampleCn": "珠穆朗玛峰坐落于中国与尼泊尔的边境线上。",
+      "mnemonic": "词根 bord（边缘、木板边）+ -er → 国家的边缘线 → 国界，边界。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u5-006",
+      "book": "b3",
+      "unit": 5,
+      "word": "confirm",
+      "phoneticUK": "/kənˈfɜːm/",
+      "phoneticUS": "/kənˈfɜːrm/",
+      "syllables": "con·firm",
+      "pos": "v.",
+      "meaning": "证实，证明；确认",
+      "forms": [
+        "confirmation n. 证实，确认",
+        "confirmed adj. 经证实的"
+      ],
+      "collocations": [
+        "confirm a booking 确认预订",
+        "it is confirmed that... 已证实……",
+        "confirm one's suspicion 证实某人的怀疑"
+      ],
+      "example": "Historians still cannot confirm whether George Mallory reached the summit before he disappeared.",
+      "exampleCn": "历史学家至今仍无法证实乔治·马洛里在失踪前是否成功登顶。",
+      "mnemonic": "前缀 con-（加强）+ firm（坚固的、确定的）→ 使之更加确定 → 证实，确认。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u5-007",
+      "book": "b3",
+      "unit": 5,
+      "word": "crowd",
+      "phoneticUK": "/kraʊd/",
+      "phoneticUS": "/kraʊd/",
+      "syllables": "crowd",
+      "pos": "n. / v.",
+      "meaning": "n. 人群，群众 v. 拥挤，挤满；聚集",
+      "forms": [
+        "crowded adj. 拥挤的",
+        "overcrowded adj. 过于拥挤的"
+      ],
+      "collocations": [
+        "a crowd of 一群……",
+        "be crowded with 挤满了……",
+        "stand out from the crowd 脱颖而出"
+      ],
+      "example": "Despite the dangers, growing crowds of climbers gather at the foot of the mountain every spring.",
+      "exampleCn": "尽管危险重重，每年春天仍有越来越多的人群聚集在山脚下准备攀登。",
+      "mnemonic": "形近词对比：cloud（云）vs. crowd（人群）→ 人山人海像云一样聚在一起。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u5-008",
+      "book": "b3",
+      "unit": 5,
+      "word": "sheer",
+      "phoneticUK": "/ʃɪə(r)/",
+      "phoneticUS": "/ʃɪr/",
+      "syllables": "sheer",
+      "pos": "adj.",
+      "meaning": "纯粹的，十足的；陡峭的",
+      "forms": [
+        "形近词：cheer v. 欢呼"
+      ],
+      "collocations": [
+        "sheer joy 纯粹的喜悦",
+        "by sheer luck 纯属侥幸",
+        "a sheer cliff 陡峭的悬崖"
+      ],
+      "example": "For many explorers, the reward is the sheer joy of standing atop an untouched peak.",
+      "exampleCn": "对许多探险者而言，最大的回报就是站上未曾有人涉足的山峰时那份纯粹的喜悦。",
+      "mnemonic": "对比记忆：cheer（欢呼）把 c 换成 s 变为 sheer（纯粹的、陡峭的）。",
+      "isKey": false
+    },
+    {
+      "id": "b3-u5-009",
+      "book": "b3",
+      "unit": 5,
+      "word": "attempt",
+      "phoneticUK": "/əˈtempt/",
+      "phoneticUS": "/əˈtempt/",
+      "syllables": "at·tempt",
+      "pos": "n. / v.",
+      "meaning": "n. 努力，尝试，企图 v. 尝试，试图",
+      "forms": [
+        "attempted adj. 未遂的，企图的"
+      ],
+      "collocations": [
+        "make an attempt to do sth. 试图做某事",
+        "in an attempt to 为了，企图",
+        "attempt to do sth. 尝试做某事"
+      ],
+      "example": "She made a brave attempt to sail across the Pacific Ocean alone.",
+      "exampleCn": "她勇敢地尝试独自驾船横渡太平洋。",
+      "mnemonic": "前缀 at-（朝向）+ 词根 tempt（尝试）→ 朝目标去尝试 → 努力，尝试。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u5-010",
+      "book": "b3",
+      "unit": 5,
+      "word": "failure",
+      "phoneticUK": "/ˈfeɪljə(r)/",
+      "phoneticUS": "/ˈfeɪljər/",
+      "syllables": "fail·ure",
+      "pos": "n.",
+      "meaning": "失败；失败的人或事物；故障",
+      "forms": [
+        "fail v. 失败；未能",
+        "反义词：success n. 成功"
+      ],
+      "collocations": [
+        "end in failure 以失败告终",
+        "power failure 停电",
+        "a complete failure 彻底的失败"
+      ],
+      "example": "Even when an expedition ends in failure, the experience teaches valuable lessons about survival.",
+      "exampleCn": "即使一次探险以失败告终，这段经历也能教会人们宝贵的生存经验。",
+      "mnemonic": "fail（失败）+ -ure（名词后缀）→ 失败。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u5-011",
+      "book": "b3",
+      "unit": 5,
+      "word": "thrill",
+      "phoneticUK": "/θrɪl/",
+      "phoneticUS": "/θrɪl/",
+      "syllables": "thrill",
+      "pos": "n. / v.",
+      "meaning": "n. 惊险，刺激；兴奋 v. 使非常兴奋，使激动",
+      "forms": [
+        "thrilled adj. 非常兴奋的",
+        "thrilling adj. 令人激动的，惊险的",
+        "thriller n. 惊悚片"
+      ],
+      "collocations": [
+        "a thrill of excitement 一阵兴奋感",
+        "be thrilled to do sth. 做某事很激动",
+        "for the thrill of it 为了寻求刺激"
+      ],
+      "example": "Type T personalities often enjoy the thrill of extreme sports and outdoor exploration.",
+      "exampleCn": "T型人格的人往往喜欢极限运动和户外探险带来的刺激感。",
+      "mnemonic": "谐音联想：drill（钻孔）→ 像电钻般直击心头的颤动 → 刺激，激动。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u5-012",
+      "book": "b3",
+      "unit": 5,
+      "word": "unaware",
+      "phoneticUK": "/ˌʌnəˈweə(r)/",
+      "phoneticUS": "/ˌʌnəˈwer/",
+      "syllables": "un·a·ware",
+      "pos": "adj.",
+      "meaning": "未觉察到的，未意识到的",
+      "forms": [
+        "aware adj. 意识到的",
+        "awareness n. 意识"
+      ],
+      "collocations": [
+        "be unaware of 未意识到……",
+        "be unaware that... 没有察觉到……",
+        "completely unaware 毫不知情"
+      ],
+      "example": "Many hikers were unaware of the sudden drop in temperature until snow began to fall.",
+      "exampleCn": "许多徒步者直到开始下雪才意识到气温骤降。",
+      "mnemonic": "否定前缀 un- + aware（意识到的）→ 未意识到的。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u5-013",
+      "book": "b3",
+      "unit": 5,
+      "word": "stretch",
+      "phoneticUK": "/stretʃ/",
+      "phoneticUS": "/stretʃ/",
+      "syllables": "stretch",
+      "pos": "v. / n.",
+      "meaning": "v. 延伸，绵延；伸展，拉长 n. 一段，一片",
+      "forms": [
+        "stretcher n. 担架"
+      ],
+      "collocations": [
+        "stretch out 伸展；绵延",
+        "stretch one's legs 舒展双腿，活动一下",
+        "a stretch of 一片/一段……"
+      ],
+      "example": "Endless snow-covered ridges stretch as far as the eye can see.",
+      "exampleCn": "白雪皑皑的山脊一望无际地绵延向远方。",
+      "mnemonic": "谐音“死拽扯”→ 使劲拉长 → 伸展，绵延。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u5-014",
+      "book": "b3",
+      "unit": 5,
+      "word": "charge",
+      "phoneticUK": "/tʃɑːdʒ/",
+      "phoneticUS": "/tʃɑːrdʒ/",
+      "syllables": "charge",
+      "pos": "n. / v.",
+      "meaning": "n. 主管，负责；费用 v. 收费；充电；控告",
+      "forms": [
+        "recharge v. 再充电"
+      ],
+      "collocations": [
+        "in charge of 负责，主管",
+        "take charge of 接管，负责",
+        "free of charge 免费"
+      ],
+      "example": "Captain Nemo was in charge of the mysterious submarine sailing deep beneath the waves.",
+      "exampleCn": "尼摩船长掌管着那艘在深海巨浪下航行的神秘潜艇。",
+      "mnemonic": "一词多义核心：装载重担 → 承担责任（主管）、索取费用（收费）、装入电量（充电）。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u5-015",
+      "book": "b3",
+      "unit": 5,
+      "word": "permit",
+      "phoneticUK": "/pəˈmɪt/",
+      "phoneticUS": "/pərˈmɪt/",
+      "syllables": "per·mit",
+      "pos": "v. / n.",
+      "meaning": "v. 允许，准许，许可 n. 许可证",
+      "forms": [
+        "过去式/过去分词：permitted",
+        "permission n. 允许，许可",
+        "名词读音：/ˈpɜːmɪt/"
+      ],
+      "collocations": [
+        "permit sb. to do sth. 允许某人做某事",
+        "weather permitting 如果天气允许",
+        "entry permit 入境许可证"
+      ],
+      "example": "Weather permitting, our team will set off for the glacier early tomorrow morning.",
+      "exampleCn": "如果天气允许，我们队将在明天清晨出发前往冰川。",
+      "mnemonic": "前缀 per-（通过）+ 词根 mit（送、放）→ 放行通过 → 允许，许可证。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u5-016",
+      "book": "b3",
+      "unit": 5,
+      "word": "fascinated",
+      "phoneticUK": "/ˈfæsɪneɪtɪd/",
+      "phoneticUS": "/ˈfæsɪneɪtɪd/",
+      "syllables": "fas·ci·nat·ed",
+      "pos": "adj.",
+      "meaning": "被迷住的，被吸引住的",
+      "forms": [
+        "fascinate v. 使着迷",
+        "fascinating adj. 迷人的，极有吸引力的",
+        "fascination n. 魅力，着迷"
+      ],
+      "collocations": [
+        "be fascinated by 被……深深吸引",
+        "fascinated with 对……入迷",
+        "watch in fascination 着迷地观看"
+      ],
+      "example": "Walking on the ocean floor, the narrator was fascinated by the glowing underwater forest.",
+      "exampleCn": "漫步在海底，叙述者被那片熠熠生辉的水下森林深深迷住了。",
+      "mnemonic": "fascinate（使着迷）+ -ed（表人的感受）→ 被迷住的。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u5-017",
+      "book": "b3",
+      "unit": 5,
+      "word": "relate",
+      "phoneticUK": "/rɪˈleɪt/",
+      "phoneticUS": "/rɪˈleɪt/",
+      "syllables": "re·late",
+      "pos": "v.",
+      "meaning": "相联系，有关联；讲述，叙述",
+      "forms": [
+        "related adj. 相关的",
+        "relation n. 关系",
+        "relationship n. 关系，联系"
+      ],
+      "collocations": [
+        "relate to 与……有关；理解并产生共鸣",
+        "relate A to B 把A与B联系起来",
+        "be closely related to 与……密切相关"
+      ],
+      "example": "In his travel journal, the explorer tried to relate every detail of the underwater voyage.",
+      "exampleCn": "在旅行日志中，探险家努力讲述这次水下航行的每一个细节。",
+      "mnemonic": "前缀 re-（回）+ 词根 lat（带）+ e → 把事情带回来讲或联系起来 → 讲述，相联系。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u5-018",
+      "book": "b3",
+      "unit": 5,
+      "word": "astonish",
+      "phoneticUK": "/əˈstɒnɪʃ/",
+      "phoneticUS": "/əˈstɑːnɪʃ/",
+      "syllables": "as·ton·ish",
+      "pos": "v.",
+      "meaning": "使吃惊，使惊讶",
+      "forms": [
+        "astonished adj. 感到惊讶的",
+        "astonishing adj. 令人惊讶的",
+        "astonishment n. 惊讶"
+      ],
+      "collocations": [
+        "be astonished at / by 对……感到震惊",
+        "to one's astonishment 令某人吃惊的是",
+        "in astonishment 惊讶地"
+      ],
+      "example": "The vivid colours of the deep-sea creatures never fail to astonish first-time divers.",
+      "exampleCn": "深海生物绚丽的色彩总能让初次潜水的人惊叹不已。",
+      "mnemonic": "前缀 a- + 词根 ston（石头，同 stone）+ -ish → 惊讶得像石头一样呆住 → 使吃惊。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u5-019",
+      "book": "b3",
+      "unit": 5,
+      "word": "consume",
+      "phoneticUK": "/kənˈsjuːm/",
+      "phoneticUS": "/kənˈsuːm/",
+      "syllables": "con·sume",
+      "pos": "v.",
+      "meaning": "消耗；吃，喝；耗费",
+      "forms": [
+        "consumer n. 消费者",
+        "consumption n. 消费，消耗量"
+      ],
+      "collocations": [
+        "consume energy 消耗能量",
+        "time-consuming 耗时的",
+        "consume food and water 消耗食物和水"
+      ],
+      "example": "Climbing in freezing air consumes far more energy than walking at sea level.",
+      "exampleCn": "在严寒的空气中攀登比在海平面行走消耗的能量多得多。",
+      "mnemonic": "前缀 con-（全部）+ 词根 sum（拿、取）+ e → 全部拿光用完 → 消耗，吃喝。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u5-020",
+      "book": "b3",
+      "unit": 5,
+      "word": "distinguish",
+      "phoneticUK": "/dɪˈstɪŋɡwɪʃ/",
+      "phoneticUS": "/dɪˈstɪŋɡwɪʃ/",
+      "syllables": "dis·tin·guish",
+      "pos": "v.",
+      "meaning": "看清，认出；区分，辨别",
+      "forms": [
+        "distinguished adj. 卓越的，杰出的",
+        "distinguishable adj. 可区分的"
+      ],
+      "collocations": [
+        "distinguish A from B 把A与B区分开",
+        "distinguish between A and B 区分A和B",
+        "distinguish oneself 使自己出众"
+      ],
+      "example": "Through the clear ocean water, we could easily distinguish the outlines of coral reefs below.",
+      "exampleCn": "透过清澈的海水，我们可以轻松辨认出下方珊瑚礁的轮廓。",
+      "mnemonic": "前缀 dis-（分开）+ 词根 stingu（刺、标记）+ -ish → 分别做记号加以分辨 → 区分，看清。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u6-001",
+      "book": "b3",
+      "unit": 6,
+      "word": "disaster",
+      "phoneticUK": "/dɪˈzɑːstə(r)/",
+      "phoneticUS": "/dɪˈzæstər/",
+      "syllables": "di·sas·ter",
+      "pos": "n.",
+      "meaning": "灾难，灾祸",
+      "forms": [
+        "disastrous adj. 灾难性的"
+      ],
+      "collocations": [
+        "natural disaster 自然灾害",
+        "disaster area 灾区",
+        "prevent a disaster 防止灾难发生"
+      ],
+      "example": "Learning basic first aid can save lives when a sudden natural disaster strikes.",
+      "exampleCn": "当突如其来的自然灾害降临时，掌握基本急救知识可以挽救生命。",
+      "mnemonic": "前缀 dis-（坏）+ 词根 aster（星星）→ 古人认为星象不佳会带来灾祸 → 灾难。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u6-002",
+      "book": "b3",
+      "unit": 6,
+      "word": "erupt",
+      "phoneticUK": "/ɪˈrʌpt/",
+      "phoneticUS": "/ɪˈrʌpt/",
+      "syllables": "e·rupt",
+      "pos": "v.",
+      "meaning": "（火山）爆发，喷发；突然发生",
+      "forms": [
+        "eruption n. 爆发，喷发"
+      ],
+      "collocations": [
+        "volcano erupts 火山爆发",
+        "erupt into cheers 爆发出欢呼声",
+        "volcanic eruption 火山喷发"
+      ],
+      "example": "Geologists closely monitor active volcanoes to warn residents before they erupt.",
+      "exampleCn": "地质学家密切监测活火山，以便在喷发前向居民发出警报。",
+      "mnemonic": "前缀 e-（向外）+ 词根 rupt（破裂，同 interrupt）→ 岩浆破土向外喷出 → 爆发，喷发。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u6-003",
+      "book": "b3",
+      "unit": 6,
+      "word": "immediately",
+      "phoneticUK": "/ɪˈmiːdiətli/",
+      "phoneticUS": "/ɪˈmiːdiətli/",
+      "syllables": "im·me·di·ate·ly",
+      "pos": "adv. / conj.",
+      "meaning": "adv. 即刻，马上 conj. 一……就……",
+      "forms": [
+        "immediate adj. 立即的，眼前的"
+      ],
+      "collocations": [
+        "take action immediately 立即采取行动",
+        "immediately after 紧接在……之后",
+        "respond immediately 立即回应"
+      ],
+      "example": "When the earthquake alarm sounded, all the students moved to the open playground immediately.",
+      "exampleCn": "地震警报响起时，所有学生立刻转移到了开阔的操场上。",
+      "mnemonic": "前缀 im-（无）+ 词根 medi（中间）+ -ately → 中间毫无间隔 → 即刻，马上。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u6-004",
+      "book": "b3",
+      "unit": 6,
+      "word": "hurricane",
+      "phoneticUK": "/ˈhʌrɪkən/",
+      "phoneticUS": "/ˈhɜːrəkeɪn/",
+      "syllables": "hur·ri·cane",
+      "pos": "n.",
+      "meaning": "飓风",
+      "forms": [
+        "同类词：typhoon n. 台风"
+      ],
+      "collocations": [
+        "hurricane warning 飓风警报",
+        "hit by a hurricane 遭到飓风袭击",
+        "eye of the hurricane 飓风眼"
+      ],
+      "example": "After Hurricane Katrina flooded New Orleans, neighbours worked together to keep hope alive.",
+      "exampleCn": "卡特里娜飓风淹没新奥尔良后，邻里们齐心协力，让希望之火不灭。",
+      "mnemonic": "谐音联想：hurry（快跑）+ cane（拐杖）→ 飓风来了，拄着拐杖都要赶紧跑。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u6-005",
+      "book": "b3",
+      "unit": 6,
+      "word": "landslide",
+      "phoneticUK": "/ˈlændslaɪd/",
+      "phoneticUS": "/ˈlændslaɪd/",
+      "syllables": "land·slide",
+      "pos": "n.",
+      "meaning": "山崩，滑坡",
+      "forms": [
+        "合成词：land + slide"
+      ],
+      "collocations": [
+        "trigger a landslide 引发山体滑坡",
+        "blocked by a landslide 被滑坡阻断",
+        "landslide victory 压倒性胜利"
+      ],
+      "example": "Days of heavy rainfall caused a dangerous landslide that blocked the mountain highway.",
+      "exampleCn": "连日暴雨引发了危险的山体滑坡，阻断了山区公路。",
+      "mnemonic": "合成词：land（土地、山体）+ slide（滑动）→ 山体向下滑动 → 山崩，滑坡。",
+      "isKey": false
+    },
+    {
+      "id": "b3-u6-006",
+      "book": "b3",
+      "unit": 6,
+      "word": "occur",
+      "phoneticUK": "/əˈkɜː(r)/",
+      "phoneticUS": "/əˈkɜːr/",
+      "syllables": "oc·cur",
+      "pos": "v.",
+      "meaning": "发生；出现；（想法）浮现",
+      "forms": [
+        "过去式/过去分词：occurred",
+        "现在分词：occurring",
+        "occurrence n. 发生的事情"
+      ],
+      "collocations": [
+        "It occurs to sb. that... 某人突然想到……",
+        "occur frequently 频繁发生",
+        "occur naturally 自然发生"
+      ],
+      "example": "It suddenly occurred to me that extreme heatwaves are becoming more frequent worldwide.",
+      "exampleCn": "我突然意识到，极端热浪在全球范围内正变得越来越频繁。",
+      "mnemonic": "前缀 oc-（朝向）+ 词根 cur（跑）→ 跑到眼前来 → 发生，突然想到；注意双写 r。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u6-007",
+      "book": "b3",
+      "unit": 6,
+      "word": "announcement",
+      "phoneticUK": "/əˈnaʊnsmənt/",
+      "phoneticUS": "/əˈnaʊnsmənt/",
+      "syllables": "an·nounce·ment",
+      "pos": "n.",
+      "meaning": "通告，公告，声明",
+      "forms": [
+        "announce v. 宣布，通告",
+        "announcer n. 播音员"
+      ],
+      "collocations": [
+        "make an announcement 发布通告",
+        "public announcement 公共广播/公告",
+        "official announcement 官方声明"
+      ],
+      "example": "Passengers listened closely to the station announcement about the delayed subway train.",
+      "exampleCn": "乘客们仔细聆听车站关于地铁晚点的广播通告。",
+      "mnemonic": "announce（宣布）+ -ment（名词后缀）→ 通告，公告。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u6-008",
+      "book": "b3",
+      "unit": 6,
+      "word": "forecast",
+      "phoneticUK": "/ˈfɔːkɑːst/",
+      "phoneticUS": "/ˈfɔːrkæst/",
+      "syllables": "fore·cast",
+      "pos": "v. / n.",
+      "meaning": "v. 预测，预报 n. 预测，预报",
+      "forms": [
+        "过去式/过去分词：forecast / forecasted",
+        "forecaster n. 预报员"
+      ],
+      "collocations": [
+        "weather forecast 天气预报",
+        "forecast a storm 预报暴风雨",
+        "accurate forecast 精准预测"
+      ],
+      "example": "According to the weather forecast, temperatures will soar to over 38 degrees tomorrow.",
+      "exampleCn": "根据天气预报，明天气温将飙升至38摄氏度以上。",
+      "mnemonic": "前缀 fore-（提前）+ cast（投掷、计算）→ 提前推算出来 → 预测，预报。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u6-009",
+      "book": "b3",
+      "unit": 6,
+      "word": "grab",
+      "phoneticUK": "/ɡræb/",
+      "phoneticUS": "/ɡræb/",
+      "syllables": "grab",
+      "pos": "v.",
+      "meaning": "攫取，抓住；抓紧时间做",
+      "forms": [
+        "过去式/过去分词：grabbed",
+        "现在分词：grabbing"
+      ],
+      "collocations": [
+        "grab a bite to eat 随便吃点东西",
+        "grab the opportunity 抓住机会",
+        "grab one's arm 抓住某人的手臂"
+      ],
+      "example": "I quickly grabbed my emergency kit and hurried out of the shaking building.",
+      "exampleCn": "我迅速抓起应急包，匆忙跑出摇晃的大楼。",
+      "mnemonic": "对比记忆：grasp（紧握）与 grab（猛地抓住）；注意过去式双写 b。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u6-010",
+      "book": "b3",
+      "unit": 6,
+      "word": "tsunami",
+      "phoneticUK": "/tsuːˈnɑːmi/",
+      "phoneticUS": "/tsuːˈnɑːmi/",
+      "syllables": "tsu·na·mi",
+      "pos": "n.",
+      "meaning": "海啸",
+      "forms": [
+        "复数：tsunamis"
+      ],
+      "collocations": [
+        "tsunami warning 海啸预警",
+        "tsunami waves 海啸巨浪",
+        "hit by a tsunami 遭受海啸袭击"
+      ],
+      "example": "Early tsunami warning systems along the coast give people precious minutes to reach higher ground.",
+      "exampleCn": "沿海地区的早期海啸预警系统为人们争取了前往高地的宝贵时间。",
+      "mnemonic": "源自日语津波（tsunami），意为“港口巨浪” → 海啸。",
+      "isKey": false
+    },
+    {
+      "id": "b3-u6-011",
+      "book": "b3",
+      "unit": 6,
+      "word": "reliable",
+      "phoneticUK": "/rɪˈlaɪəbl/",
+      "phoneticUS": "/rɪˈlaɪəbl/",
+      "syllables": "re·li·a·ble",
+      "pos": "adj.",
+      "meaning": "可信赖的，可靠的",
+      "forms": [
+        "rely v. 依赖，依靠",
+        "reliability n. 可靠性",
+        "unreliable adj. 不可靠的"
+      ],
+      "collocations": [
+        "a reliable source 可靠的消息来源",
+        "reliable information 可靠的信息",
+        "reliable partner 可信赖的伙伴"
+      ],
+      "example": "During a crisis, staying tuned to reliable official news channels is essential.",
+      "exampleCn": "在危机期间，持续关注可靠的官方新闻渠道至关重要。",
+      "mnemonic": "rely（依靠，变 y 为 i）+ -able（能够……的）→ 值得依靠的 → 可信赖的。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u6-012",
+      "book": "b3",
+      "unit": 6,
+      "word": "rescue",
+      "phoneticUK": "/ˈreskjuː/",
+      "phoneticUS": "/ˈreskjuː/",
+      "syllables": "res·cue",
+      "pos": "n. / v.",
+      "meaning": "n. 营救，解救 v. 营救，援救",
+      "forms": [
+        "rescuer n. 救援人员"
+      ],
+      "collocations": [
+        "come to one's rescue 前来营救某人",
+        "rescue team 救援队",
+        "rescue sb. from 从……中救出某人"
+      ],
+      "example": "Rescue workers braved the floodwaters by boat to bring trapped families to safety.",
+      "exampleCn": "救援人员冒着洪水乘船前行，将被困家庭转移到安全地带。",
+      "mnemonic": "谐音“来救”→ 危急关头前来“营救，解救”。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u6-013",
+      "book": "b3",
+      "unit": 6,
+      "word": "emergency",
+      "phoneticUK": "/ɪˈmɜːdʒənsi/",
+      "phoneticUS": "/ɪˈmɜːrdʒənsi/",
+      "syllables": "e·mer·gen·cy",
+      "pos": "n.",
+      "meaning": "紧急情况，不测事件",
+      "forms": [
+        "复数：emergencies",
+        "emerge v. 出现，浮现"
+      ],
+      "collocations": [
+        "in case of emergency 万一发生紧急情况",
+        "emergency exit 紧急出口",
+        "emergency supplies 应急物资"
+      ],
+      "example": "Every household should keep a flashlight, bottled water, and a first-aid kit for emergencies.",
+      "exampleCn": "每个家庭都应常备手电筒、瓶装水和急救箱以应对紧急情况。",
+      "mnemonic": "emerge（突然出现）+ -ency → 突然冒出来的危急状况 → 紧急情况。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u6-014",
+      "book": "b3",
+      "unit": 6,
+      "word": "exceptionally",
+      "phoneticUK": "/ɪkˈsepʃənəli/",
+      "phoneticUS": "/ɪkˈsepʃənəli/",
+      "syllables": "ex·cep·tion·al·ly",
+      "pos": "adv.",
+      "meaning": "极其，非常，例外地",
+      "forms": [
+        "exceptional adj. 杰出的；异常的",
+        "exception n. 例外"
+      ],
+      "collocations": [
+        "exceptionally hot 异常炎热",
+        "exceptionally well 格外好",
+        "exceptionally brave 极其勇敢"
+      ],
+      "example": "This summer has been exceptionally dry, increasing the risk of forest fires.",
+      "exampleCn": "今年夏天异常干旱，增加了森林火灾的风险。",
+      "mnemonic": "exception（例外）+ -al + -ly → 超出常例的程度 → 极其，非常。",
+      "isKey": false
+    },
+    {
+      "id": "b3-u6-015",
+      "book": "b3",
+      "unit": 6,
+      "word": "claim",
+      "phoneticUK": "/kleɪm/",
+      "phoneticUS": "/kleɪm/",
+      "syllables": "claim",
+      "pos": "v. / n.",
+      "meaning": "v. （战争、事故等）夺去（生命）；声称；索取 n. 声称，索赔",
+      "forms": [
+        "同根词：exclaim v. 惊呼",
+        "同根词：proclaim v. 宣告"
+      ],
+      "collocations": [
+        "claim lives 夺去生命",
+        "claim to do sth. 声称做某事",
+        "make a claim 提出索赔/声称"
+      ],
+      "example": "The sudden flood claimed dozens of lives and damaged hundreds of homes.",
+      "exampleCn": "这场突如其来的洪水夺去了数十人的生命，并损毁了数百座房屋。",
+      "mnemonic": "词根 claim（呼喊、宣称）→ 灾害报道中高频考义：claim lives（夺去生命）。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u6-016",
+      "book": "b3",
+      "unit": 6,
+      "word": "crisis",
+      "phoneticUK": "/ˈkraɪsɪs/",
+      "phoneticUS": "/ˈkraɪsɪs/",
+      "syllables": "cri·sis",
+      "pos": "n.",
+      "meaning": "危机，紧要关头",
+      "forms": [
+        "复数：crises /ˈkraɪsiːz/"
+      ],
+      "collocations": [
+        "in times of crisis 在危机时刻",
+        "climate crisis 气候危机",
+        "overcome a crisis 渡过危机"
+      ],
+      "example": "In times of crisis, unity and compassion help people endure the darkest days.",
+      "exampleCn": "在危机时刻，团结与同情心能帮助人们熬过最艰难的日子。",
+      "mnemonic": "注意不规则复数变化：crisis → crises（对比 basis → bases）。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u6-017",
+      "book": "b3",
+      "unit": 6,
+      "word": "threaten",
+      "phoneticUK": "/ˈθretn/",
+      "phoneticUS": "/ˈθretn/",
+      "syllables": "threat·en",
+      "pos": "v.",
+      "meaning": "威胁到，危及；威胁，恐吓",
+      "forms": [
+        "threat n. 威胁",
+        "threatening adj. 威胁性的，险恶的"
+      ],
+      "collocations": [
+        "threaten to do sth. 威胁要做某事；有……的危险",
+        "threaten one's life 危及某人的生命",
+        "pose a threat to 对……构成威胁"
+      ],
+      "example": "Rising sea levels threaten coastal cities and low-lying islands across the globe.",
+      "exampleCn": "海平面上升正威胁着全球的沿海城市和低洼岛屿。",
+      "mnemonic": "threat（n. 威胁）+ -en（动词后缀，表使……）→ 威胁到，危及。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u6-018",
+      "book": "b3",
+      "unit": 6,
+      "word": "precisely",
+      "phoneticUK": "/prɪˈsaɪsli/",
+      "phoneticUS": "/prɪˈsaɪsli/",
+      "syllables": "pre·cise·ly",
+      "pos": "adv.",
+      "meaning": "精确地，准确地；恰恰，正是",
+      "forms": [
+        "precise adj. 精确的，准确的",
+        "precision n. 精确度"
+      ],
+      "collocations": [
+        "know precisely 确切知道",
+        "more precisely 更确切地说",
+        "precisely because 正是因为"
+      ],
+      "example": "Satellite technology allows meteorologists to track the path of a typhoon more precisely.",
+      "exampleCn": "卫星技术让气象学家能够更精确地追踪台风的路径。",
+      "mnemonic": "precise（精确的，pre-提前 + cise切 → 剪裁得恰到好处）+ -ly → 精确地。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u6-019",
+      "book": "b3",
+      "unit": 6,
+      "word": "sufficient",
+      "phoneticUK": "/səˈfɪʃnt/",
+      "phoneticUS": "/səˈfɪʃnt/",
+      "syllables": "suf·fi·cient",
+      "pos": "adj.",
+      "meaning": "足够的，充足的",
+      "forms": [
+        "sufficiently adv. 足够地",
+        "insufficient adj. 不足的",
+        "sufficiency n. 充足"
+      ],
+      "collocations": [
+        "be sufficient for 对……足够",
+        "sufficient food and water 充足的食物和水",
+        "sufficient time 足够的时间"
+      ],
+      "example": "Make sure the community shelter has sufficient drinking water and blankets for everyone.",
+      "exampleCn": "请确保社区避难所有足够大家使用的饮用水和毛毯。",
+      "mnemonic": "前缀 suf-（在下面）+ 词根 fic（做）+ -ient → 下面垫得满满的 → 足够的，充足的。",
+      "isKey": true
+    },
+    {
+      "id": "b3-u6-020",
+      "book": "b3",
+      "unit": 6,
+      "word": "shelter",
+      "phoneticUK": "/ˈʃeltə(r)/",
+      "phoneticUS": "/ˈʃeltər/",
+      "syllables": "shel·ter",
+      "pos": "n. / v.",
+      "meaning": "n. 庇护，掩蔽；避难所 v. 掩蔽，庇护，躲避",
+      "forms": [
+        "sheltered adj. 受保护的，避风的"
+      ],
+      "collocations": [
+        "take shelter from 躲避……",
+        "emergency shelter 紧急避难所",
+        "shelter sb. from 庇护某人免受……"
+      ],
+      "example": "The school gymnasium served as a temporary shelter for residents displaced by the storm.",
+      "exampleCn": "学校体育馆成了因风暴而流离失所的居民们的临时避难所。",
+      "mnemonic": "联想：shell（贝壳）像坚硬的保护罩，提供 shelter（庇护，避难所）。",
+      "isKey": true
+    }
+  ]
 }
